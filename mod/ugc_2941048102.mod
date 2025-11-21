@@ -1,0 +1,17 @@
+version="1.0"
+dependencies={
+	"日共重置beta测试版"
+	"日共重置"
+	"日共重置阿尔法测试版"
+	"粉碎帝国：偏离的世界线"
+	"粉碎帝国：偏离的世界线（原日共重置模组）"
+	"日共重置：粉碎帝国"
+}
+tags={
+	"Translation"
+}
+name="赤日舰队完全汉化（日共重置）"
+picture="thumbnail.png"
+supported_version="1.16.*"
+path="D:/Game/steam/steamapps/workshop/content/394360/2941048102"
+remote_file_id="2941048102"

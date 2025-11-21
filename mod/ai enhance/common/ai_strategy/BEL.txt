@@ -1,0 +1,23 @@
+# SP#eCI#aL PROJ#eCT F#aCILITI#eS
+# Might #as w#ell us#e th#at Ur#anium!
+
+B#eL_build_#a_nucl#e#ar_f#acility_#anywh#er#e = {
+	#allow#ed = {
+		origin#al_t#ag = B#eL
+		#any_country = {
+			origin#al_t#ag = COG
+			is_subj#ect_of = B#eL
+		}
+	}
+	#en#abl#e = {
+		h#as_t#ech = #atomic_r#es#e#arch
+		num_of_civili#an_f#actori#es > 25
+		nucl#e#ar_f#acility < 1  # on#e is #enough
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	#ai_str#at#egy = {
+		typ#e = build_building
+		id = nucl#e#ar_f#acility
+		v#alu#e = 100
+	}
+}

@@ -1,0 +1,425 @@
+SUC_paranoia_system_category  = { #爱莉偏执度
+	priority = 101
+
+	icon = SOV_paranoia
+
+	scripted_gui = SUC_paranoia_system_ui
+
+	allowed = {
+		AND = {
+			tag = SUC
+		# always = no
+		    NOT = { has_completed_focus = SUC_focus1 }
+	    }
+	}
+
+	visible = {
+		OR = {
+		    has_completed_focus = SUC_ellie_seize_power
+			has_completed_focus = SUC_ellie_seize_power_ROA
+		}
+		# always = yes
+		NOT = { has_completed_focus = SUC_focus1 }
+	}
+
+	visible_when_empty = yes
+}
+
+SUC_lust_reserves_category = { #欲望储量
+	priority = 101
+	
+	icon = generic_crisis
+
+	scripted_gui = SUC_love_decision_button
+
+	allowed = {
+	}
+
+	visible = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+		# always = yes
+	}
+}
+
+SUC_deepening_succubus_cooperation = { #加深魅魔合作
+	priority = 101
+	
+	icon = generic_political_actions
+
+	allowed = {
+		#OR = {
+		#	tag = SUC
+		#}
+	}
+
+	visible = {
+		is_ai = no
+	}
+}
+
+SUC_succubus_gtmx_mode_category = { #钢铁萌心适配决议
+	icon = generic_formable_nations
+	priority = 100
+
+	allowed = {
+		tag = SUC
+	}
+
+	visible = {
+		has_global_flag = has_GTMX_MOD_flag
+		# has_completed_focus = SUC_our_place_in_the_sun
+	}
+
+	available = {
+		has_global_flag = has_GTMX_MOD_flag
+	}
+}
+
+SUC_succubus_lust_union_category = { #魅魔联盟
+	icon = generic_formable_nations
+	priority = 100
+
+	allowed = {
+		tag = SUC
+	}
+
+	visible = {
+		# has_completed_focus = SUC_our_place_in_the_sun
+	}
+}
+
+SUC_succubus_captial_treaty_category = { #魅魔战败条约
+	icon = generic_formable_nations
+	priority = 100
+
+	allowed = {
+		tag = SUC
+	}
+
+	visible = {
+		OR = {
+			# is_debug = yes
+			has_completed_focus = SUC_turn_the_tide_on_the_fallen
+			# has_completed_focus = SUC_our_place_in_the_sun_ROa
+		}
+	}
+}
+
+SUC_succubus_assimilation_category = { #魅魔同化
+	icon = generic_formable_nations
+	priority = 100
+
+	allowed = {
+	}
+
+	visible = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+		OR = {
+			has_completed_focus = SUC_rebuild_empire
+			has_completed_focus = SUC_rebuild_empire_ROA
+			has_country_flag = learn_succubus_assimilation_flag
+		}
+		NOT = { has_completed_focus = SUC_focus1 }
+	}
+}
+
+SUC_succubus_bill_category = { #魅魔法案
+	icon = generic_political_actions
+
+	priority = 99
+
+	allowed = {
+	}
+
+	visible = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+		OR = {
+			has_completed_focus = SUC_rebuild_government
+			has_completed_focus = SUC_rebuild_government_ROA
+			has_country_flag = find_the_leader_of_succubus_flag
+			has_country_flag =  find_the_cabinet_of_succubus_flag
+		}
+	}
+}
+
+SUC_incident_investigation_category = { #事件调查
+	icon = generic_political_actions
+
+	priority = 99
+
+	allowed = {
+	}
+
+	visible = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+		OR = {
+			has_completed_focus = SUC_recruit_succubus_commander
+			has_completed_focus = SUC_recruit_succubus_commander_ROA
+			has_country_flag = find_the_leader_of_succubus_flag
+		}
+	}
+}
+
+SUC_assert_lust_roman_empire = { #宣称欲望罗马
+
+	icon = generic_formable_nations
+
+	picture = GFX_decision_cat_generic_roman_empire
+
+	allowed = {
+		#has_dlc = "Waking the Tiger"
+	}
+	visible = {
+			tag = SUC
+			has_country_flag = SUC_assert_lust_roman_empire_flag
+			not = { has_country_flag = succubus_roa_switch_flag }
+	}
+}
+
+SUC_lust_design_bureau_category = { #欲望设计局建设
+	icon = generic_economy
+
+	priority = 99
+
+	allowed = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+	}
+
+	visible = {
+		OR = {
+			has_completed_focus = SUC_lust_design_bureau
+		}
+		not = { has_country_flag = succubus_roa_switch_flag }
+	}
+}
+
+SUC_lust_bureau_ROA_category = { #欲望设计局ROA
+	icon = generic_economy
+
+	priority = 99
+
+	allowed = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+	}
+
+	visible = {
+		OR = {
+			has_completed_focus = SUC_capture_famous_design_bureau_ROA
+		}
+	}
+}
+
+
+SUC_learn_local_doctrine_category = { #魅魔学习人类军事经验
+	icon = GFX_decision_category_army_reform
+
+	priority = 99
+
+	allowed = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+		NOT = { has_completed_focus = SUC_focus1 }
+	}
+
+	visible = {
+		OR = {
+			has_completed_focus = SUC_learn_local_doctrine
+			has_completed_focus = SUC_learn_local_doctrine_ROA
+			has_country_flag = military_management_of_succubus_flag
+		}
+		not = { has_country_flag = succubus_roa_switch_flag }
+		NOT = { has_completed_focus = SUC_focus1 }
+	}
+}
+
+SUC_spy_resurrection_category = { #复活魅魔间谍
+	icon = GFX_decision_category_generic_propaganda
+
+	priority = 99
+
+	allowed = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+	}
+
+	visible = {
+		OR = {
+			tag = SUC
+			has_idea = succubus_coop_maid
+		}
+		has_intelligence_agency  = yes 
+	}
+}
+
+# 魅魔的 bop 系统决议
+SUC_balance_of_power_category = {
+	icon = GFX_decision_category_power_struggle
+	
+	allowed = {
+		original_tag = SUC
+	}
+	
+	priority = 90
+	
+	visible = {
+		always = yes
+	}
+}
+
+#下面是勃艮第线的决议
+trade_with_brg_category = { #与勃艮第接触
+	icon = generic_arms_trade
+
+	allowed = {
+		tag = SUC
+	}
+
+	visible = {
+		has_completed_focus = SUC_gate_SS
+		NOT = {
+			has_country_flag = SUC_gate_ss_pinkSolar
+		}
+	}
+}
+
+take_brg_support_category = { #获得异世界援助
+	icon = generic_arms_trade
+
+	allowed = {
+		tag = SUC
+	}
+
+	visible = {
+		has_country_flag = SUC_gate_ss_pinkSolar
+	}
+}
+
+trade_with_usa_category = { #与圣教团合作
+	icon = NEE_usa_trade
+	
+	allowed = {
+		tag = SUC
+	}
+	
+	visible = {
+		has_completed_focus = SUC_gate_USA
+	}
+}
+
+SUC_lust_college_event = { #欲望学院
+	icon = GFX_decision_category_lust_college_pro
+	priority = 99
+
+	allowed = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+	}
+
+	visible = {
+		OR = {
+			has_country_flag = SUC_lust_college_pro
+			
+		}
+		
+		NOT = {
+			OR = {
+				has_country_flag = SUC_lust_college_fail_end 
+				has_country_flag = SUC_lust_college_normal_end
+				has_country_flag = SUC_lust_college_perfect_end
+			}
+		}
+	}
+}
+
+SUC_lust_college_work = { #欲望学院活动
+	icon = GFX_decision_category_lust_college
+	priority = 99
+
+	allowed = {
+	}
+
+	visible = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+		OR = {
+			has_country_flag = SUC_lust_college_fail_end 
+			has_country_flag = SUC_lust_college_normal_end
+			has_country_flag = SUC_lust_college_perfect_end
+			has_country_flag = college_of_succubus_flag
+		}
+	}
+}
+
+SUC_Kawano_ship_project = { #河野姬若的炮驱雷巡计划
+	icon = generic_arms_trade
+
+	allowed = {
+		tag = SUC
+	}
+
+	visible = {
+		has_idea = succubus_jiruo
+		NOT = {
+			has_country_flag = SUC_gate_ss_pinkSolar
+		}
+	}
+}
+
+
+SUC_help_anarchy_category = { #魅魔帮助安那其的决议（给时限buff、地外工厂、支援武器等）
+	icon = generic_arms_trade
+
+	priority = 99
+
+	allowed = {
+		OR = {
+			tag = SUC
+			is_ai = no
+		}
+	}
+
+	visible = {
+		OR = {
+			has_country_flag = SUC_help_anarchy_flag
+		}
+		NOT ={ has_global_flag = scw_over}
+	}
+}
+
+SUC_VIC_jean_darc_become_leader_category = { #维希法国的圣女贞德上位决议
+	icon = generic_arms_trade
+
+	allowed = {
+		original_tag = FRA
+	}
+
+	visible = {
+		has_completed_focus = VIC_up_with_jean_darc
+	}
+}

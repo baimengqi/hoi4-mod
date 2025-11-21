@@ -1,0 +1,26 @@
+version="1"
+tags={
+	"Balance"
+	"Chinese"
+	"Fixes"
+	"German"
+	"Communism German"
+}
+dependencies={
+	"【CA-MOD】Soviet Buff 苏联AI强化"
+	"【CA-MOD】US UK AI Buff 美英AI强化"
+	"【CA-MOD】TFV Rework 共赴胜利国家国策重做"
+	"【CA-MOD】France Buff 法国国策增强"
+	"【CA-MOD】Italy AI Buff 意大利AI强化"
+	"【CA-MOD】China Buff 中国国策拓展及中国AI强化"
+	"【CA-MOD】Japan Buff 日本国策拓展及AI强化"
+	"日共重置"
+	"日共重置：内容拓展"
+	"人名和部队名称汉化补充"
+	"Supreme Graphics Collection"
+}
+name="【CA-MOD】German Buff 德国国策拓展及AI强化"
+picture="thumbnail.png"
+supported_version="1.16.*"
+path="D:/Game/steam/steamapps/workshop/content/394360/2903237467"
+remote_file_id="2903237467"

@@ -1,0 +1,17 @@
+version="1.0"
+tags={
+	"Military"
+	"Balance"
+	"Gameplay"
+	"Translation"
+	"Technologies"
+	"Utilities"
+	"Alternative History"
+	"Graphics"
+	"Events"
+	"Map"
+}
+name="Nuke Enhancement | 核弹强化"
+supported_version="1.*"
+path="D:/Game/steam/steamapps/workshop/content/394360/3116315690"
+remote_file_id="3116315690"

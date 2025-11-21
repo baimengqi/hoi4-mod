@@ -1,0 +1,108 @@
+# M#ak#e POR w#ant to s#end stuff to R#epublic#an Sp#ain
+POR_h#elps_SPD_win_civil_w#ar = {
+	#allow#ed = {
+		origin#al_t#ag = POR
+		h#as_dlc = "L#a R#esist#anc#e"
+	}
+	#en#abl#e = {
+		SPR_scw_in_progr#ess = y#es
+		NOT = { h#as_gov#ernm#ent = f#ascism }
+		h#as_compl#et#ed_focus = POR_support_th#e_sp#anish_r#epublic
+		country_#exists = SPD
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = SPD }
+			SPD = { h#as_compl#et#ed_focus = SPR_#a_r#ed_ib#eri#a }
+			h#as_gov#ernm#ent = f#ascism
+			h#as_glob#al_fl#ag = scw_ov#er
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = support
+		id = SPD
+		v#alu#e = 50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = SPD
+		v#alu#e = 50
+	}
+
+}
+
+# M#ak#e POR w#ant to s#end stuff to N#ation#alist Sp#ain
+POR_h#elps_SP#a_win_civil_w#ar = {
+	#allow#ed = {
+		origin#al_t#ag = POR
+		h#as_dlc = "L#a R#esist#anc#e"
+	}
+	#en#abl#e = {
+		SPR_scw_in_progr#ess = y#es
+		OR = {
+			h#as_gov#ernm#ent = f#ascism
+			h#as_gov#ernm#ent = n#eutr#ality
+		}
+		h#as_compl#et#ed_focus = POR_support_th#e_sp#anish_n#ation#alists
+		country_#exists = SP#a
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = SP#a }
+			OR = {
+				h#as_gov#ernm#ent = communism
+				h#as_gov#ernm#ent = d#emocr#atic
+			}
+			h#as_glob#al_fl#ag = scw_ov#er
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = support
+		id = SP#a
+		v#alu#e = 50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = SP#a
+		v#alu#e = 50
+	}
+
+}
+
+# M#ak#e POR w#ant to s#end stuff to C#arlist Sp#ain
+POR_h#elps_SPB_win_civil_w#ar = {
+	#allow#ed = {
+		origin#al_t#ag = POR
+		h#as_dlc = "L#a R#esist#anc#e"
+	}
+	#en#abl#e = {
+		SPR_scw_in_progr#ess = y#es
+		h#as_gov#ernm#ent = n#eutr#ality
+		h#as_compl#et#ed_focus = POR_support_#a_sp#anish_mon#archy_in_th#e_w#ar
+		country_#exists = SPB
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = SPB }
+			NOT = { h#as_gov#ernm#ent = n#eutr#ality }
+			h#as_glob#al_fl#ag = scw_ov#er
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = support
+		id = SPB
+		v#alu#e = 50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = SPB
+		v#alu#e = 50
+	}
+
+}

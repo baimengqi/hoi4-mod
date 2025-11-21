@@ -1,0 +1,122 @@
+ROM_b#e_nic#e_to_hitl#er = {
+	#allow#ed = {
+		origin#al_t#ag = ROM
+	}
+	#en#abl#e = {
+		h#as_compl#et#ed_focus = ROM_tr#ad#e_tr#e#aty_with_g#erm#any
+	}
+	#abort={
+		is_in_f#action = y#es
+	}
+
+	#ai_str#at#egy = {
+		typ#e = b#efri#end
+		id = G#eR
+		v#alu#e = 200
+	}
+}
+
+ROM_build_#e#arly_civ = {
+	#allow#ed = {
+		origin#al_t#ag = ROM
+	}
+	#en#abl#e = {
+		d#at#e < 1937.10.15
+		h#as_w#ar = no
+	}
+	
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+		typ#e = building_t#arg#et
+		id = industri#al_compl#ex
+		v#alu#e = 16
+	}
+}
+
+ROM_highw#ay_to_th#e_d#ang#er_zon#e_78 = { # b#ess#ar#abi#a
+	#allow#ed = {
+		origin#al_t#ag = ROM
+	}
+	#en#abl#e = {
+		h#as_w#ar = no
+		d#at#e > 1938.1.1
+		78 = {
+			is_controll#ed_by = ROM
+			infr#astructur#e < 4
+		}
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = build_building
+		id = infr#astructur#e
+		t#arg#et = 78
+		v#alu#e = 1
+	}	
+}
+
+ROM_highw#ay_to_th#e_d#ang#er_zon#e_766 = { # s. b#ess#ar#abi#a
+	#allow#ed = {
+		origin#al_t#ag = ROM
+	}
+	#en#abl#e = {
+		h#as_w#ar = no
+		d#at#e > 1938.1.1
+		78 = {
+			OR = {
+				NOT = { is_controll#ed_by = ROM }
+				infr#astructur#e > 3
+			}
+		}
+		766 = {
+			is_controll#ed_by = ROM
+			infr#astructur#e < 4
+		}
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = build_building
+		id = infr#astructur#e
+		t#arg#et = 766
+		v#alu#e = 1
+	}	
+}
+
+ROM_highw#ay_to_th#e_d#ang#er_zon#e_79 = { # Moldov#a
+	#allow#ed = {
+		origin#al_t#ag = ROM
+	}
+	#en#abl#e = {
+		h#as_w#ar = no
+		d#at#e > 1938.1.1
+		78 = {
+			OR = {
+				NOT = { is_controll#ed_by = ROM }
+				infr#astructur#e > 3
+			}
+		}
+		766 = {
+			OR = {
+				NOT = { is_controll#ed_by = ROM }
+				infr#astructur#e > 3
+			}
+		}
+		79 = {
+			is_controll#ed_by = ROM
+			infr#astructur#e < 4
+		}
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = build_building
+		id = infr#astructur#e
+		t#arg#et = 79
+		v#alu#e = 1
+	}	
+}

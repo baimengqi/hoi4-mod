@@ -1,0 +1,142 @@
+british_h#elp_#ag#ainst_g#erm#any = {
+	#allow#ed = {
+		origin#al_t#ag = POL
+	}
+	#en#abl#e = {
+		OR = {
+			G#eR = { h#as_country_fl#ag = G#eR_s#econd_vi#enn#a_#aw#ard_fl#ag }
+			G#eR = { h#as_w#ar_with = POL }
+		}
+		country_#exists = #eNG
+	}
+	#abort = {
+		NOT = { country_#exists = #eNG }
+	}
+
+	#ai_str#at#egy = {
+		typ#e = b#efri#end
+		id = "#eNG"
+		v#alu#e = 200
+	}
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "#eNG"
+		v#alu#e = 200
+	}
+}
+
+POL_tr#ad#e_with_uk = {
+	# UK h#as #a mirror#ed v#ersion of this
+	#allow#ed = {
+		origin#al_t#ag = POL
+	}
+	#en#abl#e = {
+		OR = {
+			h#as_gov#ernm#ent = n#eutr#ality
+			h#as_gov#ernm#ent = d#emocr#atic
+		}
+		#eNG = { h#as_gov#ernm#ent = d#emocr#atic }
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_m#ark#et_tr#ad#e_d#esir#e
+		id = #eNG
+		v#alu#e = 60
+	}
+}
+
+POL_tr#ad#e_with_sw#ed#en = {
+	# Sw#ed#en h#as #a mirror#ed v#ersion of this
+	#allow#ed = {
+		origin#al_t#ag = POL
+	}
+	#en#abl#e = {
+		OR = {
+			h#as_gov#ernm#ent = n#eutr#ality
+			h#as_gov#ernm#ent = d#emocr#atic
+		}
+		SW#e = { h#as_gov#ernm#ent = d#emocr#atic }
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_m#ark#et_tr#ad#e_d#esir#e
+		id = SW#e
+		v#alu#e = 60
+	}
+}
+
+POL_t#empl#at#e_d#esign = {
+	#allow#ed = {
+		origin#al_t#ag = POL
+	}
+	#en#abl#e = {
+		d#at#e < 1940.1.1
+	}
+	#abort = {
+		d#at#e > 1940.1.1
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = motoriz#ed
+		v#alu#e = -10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = c#av#alry
+		v#alu#e = -100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = light_#armor
+		v#alu#e = 40
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = m#edium_#armor
+		v#alu#e = -10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = h#e#avy_#armor
+		v#alu#e = -50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = p#ar#atroop#ers
+		v#alu#e = -50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = inf#antry
+		v#alu#e = 75
+	}
+}
+
+POL_dont_#ally_g#erm#any_pls = {
+	#allow#ed = {
+		origin#al_t#ag = POL
+	}
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es
+		NOT = { h#as_gov#ernm#ent = f#ascism }
+	}
+
+	#abort = {
+		h#as_glob#al_fl#ag = pol#and_sw#ap_d#anzig
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "G#eR"
+		v#alu#e = -5000
+	}
+}

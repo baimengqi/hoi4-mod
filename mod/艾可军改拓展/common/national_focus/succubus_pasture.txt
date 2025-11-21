@@ -1,0 +1,359 @@
+focus_tree = {
+	id = succubus_pasture_focus
+	country = { 
+		factor = 0
+
+		modifier = {
+			add = 10
+			tag = SCP
+		}
+	}
+	default = no
+
+	focus = { #提炼欲望结晶
+		id = SCP_refine_lust_crystal
+		icon = GFX_focus_SCP_refine_lust_crystal
+
+	available = {
+		always = no
+	}
+
+		cost = 5
+
+		x = 5
+		y = 0
+
+		completion_reward = {
+			custom_effect_tooltip = SCP_focus_not_available_perche_15_tt
+			OVERLORD = {
+				country_event = { id = event_succubus_lust_college_tech.0 }
+			}
+		}
+	}
+
+	focus = { #小查の科技
+		id = SCP_xiaocha_tech
+		icon = GFX_focus_SCP_xiaocha_tech
+
+		prerequisite = {
+			focus = SCP_refine_lust_crystal
+		}
+		relative_position_id = SCP_refine_lust_crystal
+		available = {
+			SUC = {
+			OR = {
+				has_country_flag = succubus_roa_switch_flag
+				has_country_flag = SUC_get_xiaoyicha_flag
+				}
+				}
+		}
+		cost = 3
+
+		x = 3
+		y = 1
+
+		completion_reward = {
+			OVERLORD = {
+				country_event = { id = event_succubus_lust_college_tech.1 }
+			}
+		set_technology = {
+			eight_gatting_cannon_tech = 1
+		}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+
+				SUC = {
+				every_military_industrial_organization = {
+					limit = {
+							is_military_industrial_organization = SUC_lust_armor_organization
+					}
+					complete_mio_trait = SUC_Lust_mio_trait_lust_college_xiaoyicha_reaserch
+					}
+				}
+			}
+
+		}
+	}
+
+	focus = { #15mm 盖特机炮
+		id = SCP_fifteen_mm_gatting_cannon
+		icon = GFX_focus_SCP_fifteen_mm_gatting_cannon
+
+		prerequisite = {
+			focus = SCP_xiaocha_tech
+		}
+		relative_position_id = SCP_xiaocha_tech
+
+		cost = 3
+
+		x = -2
+		y = 1
+
+		completion_reward = {
+			OVERLORD = {
+				country_event = { id = event_succubus_lust_college_tech.2 }
+			}
+		set_technology = {
+			fifteen_gatting_cannon_tech = 1
+		}
+		}
+	}
+
+	focus = { #23mm 盖特机炮
+		id = SCP_twenty_three_mm_gatting_cannon
+		icon = GFX_focus_SCP_twenty_three_mm_gatting_cannon
+
+		prerequisite = {
+			focus = SCP_xiaocha_tech
+		}
+		relative_position_id = SCP_xiaocha_tech
+
+		cost = 5
+
+		x = 0
+		y = 1
+
+		completion_reward = {
+			OVERLORD = {
+				country_event = { id = event_succubus_lust_college_tech.3 }
+			}
+		set_technology = {
+			twenty_three_gatting_cannon_tech = 1
+		}
+		}
+	}
+
+	focus = { #57mm 盖特机炮
+		id = SCP_fifty_seven_mm_gatting_cannon
+		icon = GFX_focus_SCP_fifty_seven_mm_gatting_cannon
+
+		prerequisite = {
+			focus = SCP_xiaocha_tech
+		}
+		relative_position_id = SCP_xiaocha_tech
+
+		cost = 7
+
+		x = 2
+		y = 1
+
+		completion_reward = {
+			OVERLORD = {
+				country_event = { id = event_succubus_lust_college_tech.4 }
+			}
+		set_technology = {
+			fifty_seven_gatting_cannon_tech = 1
+		}
+		}
+	}
+
+	focus = { #88mm 盖特机炮
+		id = SCP_eighty_eight_mm_gatting_cannon
+		icon = GFX_focus_SCP_eighty_eight_mm_gatting_cannon
+
+		prerequisite = {
+			focus = SCP_fifty_seven_mm_gatting_cannon
+		}
+		relative_position_id = SCP_fifty_seven_mm_gatting_cannon
+
+		cost = 10
+
+		x = 0
+		y = 1
+
+		completion_reward = {
+			OVERLORD = {
+				country_event = { id = event_succubus_lust_college_tech.5 }
+			}
+		set_technology = {
+			eighty_eight_gatting_cannon_tech = 1
+		}
+		}
+	}
+
+	focus = { #河野姬若的科技
+	id = SCP_kawano_tech
+	icon = GFX_focus_SCP_kawano_tech
+
+	prerequisite = {
+		focus = SCP_refine_lust_crystal
+	}
+	relative_position_id = SCP_refine_lust_crystal
+	available = {
+		SUC = {
+		OR = {
+			has_country_flag = succubus_roa_switch_flag
+			has_country_flag = SUC_get_kawano_flag
+			}
+			}
+	}
+	cost = 3
+
+	x = -3
+	y = 1
+
+	completion_reward = {
+		OVERLORD = {
+			country_event = { id = event_succubus_lust_college_tech.6 }
+		}
+		set_technology = {
+			torpedo_cruiser_mtg = 1
+		}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+
+				SUC = {
+				every_military_industrial_organization = {
+					limit = {
+							is_military_industrial_organization = SUC_lust_naval_organization
+					}
+					complete_mio_trait = SUC_Lust_mio_trait_lust_college_Kawano_reaserch
+					}
+				}
+			}
+	}
+}
+	focus = { #舰载导弹
+	id = SCP_anti_ship_missile
+	icon = GFX_focus_SCP_anti_ship_missile
+
+	prerequisite = {
+		focus = SCP_kawano_tech
+	}
+	relative_position_id = SCP_kawano_tech
+
+	cost = 5
+
+	x = -3
+	y = 1
+
+	completion_reward = {
+		OVERLORD = {
+			country_event = { id = event_succubus_lust_college_tech.7 }
+		}
+		set_technology = {
+			suc_anti_ship_missile_tech = 1
+		}
+	}
+}
+
+
+	focus = { #鱼雷
+	id = SCP_tentacle_torpedo_tech
+	icon = GFX_focus_SCP_tentacle_torpedo_tech
+
+	prerequisite = {
+		focus = SCP_kawano_tech
+	}
+	relative_position_id = SCP_kawano_tech
+
+	cost = 5
+
+	x = -1
+	y = 1
+
+	completion_reward = {
+		OVERLORD = {
+			country_event = { id = event_succubus_lust_college_tech.9 }
+		}
+		set_technology = {
+			suc_tentacle_torpedo_tech = 1
+		}
+	}
+}
+
+	focus = { #620近防炮
+	id = SCP_ship_ciws
+	icon = GFX_focus_SCP_ship_ciws
+
+	prerequisite = {
+		focus = SCP_kawano_tech
+	}
+	prerequisite = {
+		focus = SCP_twenty_three_mm_gatting_cannon
+	}
+	relative_position_id = SCP_kawano_tech
+
+	cost = 5
+
+	x = 1
+	y = 2
+
+	completion_reward = {
+		OVERLORD = {
+			country_event = { id = event_succubus_lust_college_tech.8 }
+		}
+		set_technology = {
+			suc_ship_620_anti_air_tech = 1
+		}
+	}
+}
+
+	focus = { #欲望磁轨炮
+	id = SCP_lust_railgun
+	icon = GFX_focus_SCP_lust_railgun
+
+	prerequisite = {
+		focus = SCP_ship_ciws
+	}
+	prerequisite = {
+		focus = SCP_eighty_eight_mm_gatting_cannon
+	}
+	relative_position_id = SCP_kawano_tech
+
+	cost = 8
+
+	x = 4
+	y = 3
+
+	completion_reward = {
+		OVERLORD = {
+			country_event = { id = event_succubus_lust_college_tech.10 }
+		}
+		set_technology = {
+			suc_lust_railgun_tech = 1
+		}
+	}
+}
+
+	focus = { #摸鱼
+		id = SCP_touching_fish
+		# icon = GFX_focus_GOD_common
+
+		cost = 1
+
+		x = 10
+		y = 0
+
+		ai_will_do = {
+			factor = 5
+
+			modifier = {
+				factor = 0.2
+
+				has_country_flag = SCP_lust_college_funds_flag
+			}
+		}
+
+		completion_reward = {
+			add_stability = 0.01
+			add_political_power = 25
+
+			OVERLORD = {
+				add_political_power = 10
+			}
+
+			hidden_effect = {
+				uncomplete_national_focus = {
+					focus = SCP_touching_fish
+					uncomplete_children = yes
+					refund_political_power = no
+				}				
+			}
+		}
+	}
+}

@@ -1,0 +1,163 @@
+capital = 47
+
+recruit_character = SUC_Eiko
+recruit_character = SUC_Ellie
+recruit_character = SUC_succubus_sex_committee
+recruit_character = SUC_Alice
+recruit_character = SUC_Lilia
+recruit_character = SUC_Mia
+recruit_character = SUC_De_celia
+recruit_character = SUC_Skoura
+recruit_character = SUC_Damian
+recruit_character = SUC_Mariana
+recruit_character = SUC_Mariana_Navy
+recruit_character = SUC_Seigo
+recruit_character = SUC_Xiaoyicha
+recruit_character = SUC_Ningfu
+recruit_character = SUC_Longwen
+recruit_character = SUC_fish
+recruit_character = SUC_0
+recruit_character = SUC_1
+recruit_character = SUC_2
+recruit_character = SUC_3
+recruit_character = SUC_4
+recruit_character = SUC_demo_scientist_advisor
+recruit_character = SUC_planners_high_command_advisor
+recruit_character = SUC_anyan
+recruit_character = SUC_JYZ
+recruit_character = SUC_Cthulhu
+recruit_character = SUC_brg_Charlotte
+recruit_character = SUC_brg_Heydrich
+recruit_character = SUC_tianyu_fail
+recruit_character = SUC_tianyu_normal
+recruit_character = SUC_tianyu_perfect
+recruit_character = SUC_xiaoling_perfect
+recruit_character = SUC_xiaoling_normal
+recruit_character = SUC_xiaoling_fail
+recruit_character = SUC_xiajiu
+recruit_character = SUC_attia
+recruit_character = SUC_Kawano
+recruit_character = SUC_Tirpitz
+recruit_character = SUC_langlang
+recruit_character = SUC_Kim_Tae
+recruit_character = SUC_security_cabinet
+recruit_character = suc_security_intelligence
+recruit_character = SUC_Security_General_1
+recruit_character = SUC_Security_General_2
+recruit_character = SUC_Security_General_3
+recruit_character = SUC_Security_General_4
+recruit_character = SUC_Phobetor
+recruit_character = SUC_Shiven
+recruit_character = SUC_Olavaris
+recruit_character = SUC_Irinvielle
+recruit_character = SUC_Jilyra
+recruit_character = SUC_Disria
+recruit_character = SUC_Arabela
+recruit_character = SUC_Yserieth
+recruit_character = SUC_Drenevera
+recruit_character = SUC_Zarinlisa
+recruit_character = SUC_Wysiana
+recruit_character = SUC_Karnela
+recruit_character = SUC_Kalera
+recruit_character = SUC_Anja
+recruit_character = SUC_Afen_cat
+recruit_character = SUC_gemu
+recruit_character = SUC_nue
+recruit_character = SUC_comet
+recruit_character = SUC_Ophelina
+recruit_character = SUC_shiina
+recruit_character = SUC_chenyi
+recruit_character = SUC_lust_college_vigilante_crew
+recruit_character = SUC_Grey
+recruit_character = SUC_Kerro
+recruit_character = SUC_Ortyse
+recruit_character = SUC_Nessiesh
+recruit_character = SUC_Retia_Adolf
+
+recruit_character = SUC_ROA_Eiko
+recruit_character = SUC_ROA_Ellie
+recruit_character = SUC_ROA_Damian
+recruit_character = SUC_ROA_Mariana
+
+set_politics = {
+	ruling_party = succubus_system
+	last_election = "1936.1.1"
+	election_frequency = 120
+	elections_allowed = no
+}
+
+set_research_slots = 3
+
+set_popularities = {
+	succubus_system = 100
+}
+
+set_convoys = 100
+
+add_ideas = {
+	succubus_manpower
+	succubus_economy
+	succubus_close
+}
+
+if = {
+	limit = {
+		has_dlc = "La Resistance"
+	}
+	create_operative_leader = {
+		name = SUC_bwynsya_name
+		GFX = GFX_portrait_SUC_maid_spy
+		traits = { operative_succubus operative_commando operative_demolition_expert tag_operative_bwynsya }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SUC }
+		desc = SUC_bwynsya_desc
+	}
+	create_operative_leader = {
+		name = SUC_tinyra_name
+		GFX = GFX_portrait_SUC_nude_spy
+		traits = { operative_succubus operative_seducer operative_master_interrogator tag_operative_tinyra }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SUC }
+		desc = SUC_tinyra_desc
+	}
+	create_operative_leader = {
+		name = SUC_ohirrya_name
+		GFX = GFX_portrait_SUC_tea_spy
+		traits = { operative_succubus operative_well_groomed operative_safe_cracker tag_operative_ohirrya }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SUC }
+		desc = SUC_ohirrya_desc
+	}
+	create_operative_leader = {
+		name = SUC_wyslyss_name
+		GFX = GFX_portrait_SUC_young_spy
+		traits = { operative_succubus operative_natural_orator operative_escape_artist tag_operative_wyslyss }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SUC }
+		desc = SUC_wyslyss_desc
+	}
+}
+
+#偏执度系统
+set_variable = {
+	SUC_paranoia = 0
+}
+set_variable = {
+	SUC_paranoia_add = 2
+}
+set_variable = {
+	SUC_paranoia_main_frame = 0
+}
+
+if = {
+	limit = {
+		has_dlc = "Together for Victory"
+	}
+	
+
+	add_to_tech_sharing_group = lust_college_tech_share
+}

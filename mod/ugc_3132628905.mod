@@ -1,0 +1,9 @@
+version="1.0"
+tags={
+	"Technologies"
+	"Fixes"
+}
+name="ExTechCV"
+supported_version="1.16.4"
+path="D:/Game/steam/steamapps/workshop/content/394360/3132628905"
+remote_file_id="3132628905"

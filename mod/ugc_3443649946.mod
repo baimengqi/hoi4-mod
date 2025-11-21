@@ -1,0 +1,9 @@
+version="1.16.*"
+tags={
+	"Balance"
+}
+name="人人都能扔印度核弹"
+picture="thumbnail.png"
+supported_version="1.*"
+path="D:/Game/steam/steamapps/workshop/content/394360/3443649946"
+remote_file_id="3443649946"

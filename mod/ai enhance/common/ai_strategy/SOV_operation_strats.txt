@@ -1,0 +1,75 @@
+SOV_build_int#el_n#etwork_in_M#eX_str#at = {
+	#allow#ed = {
+		t#ag = SOV
+	}
+	
+	#en#abl#e = {
+		t#ag = SOV
+		OR = {
+			#aND = {
+				d#at#e > 1940.1.1
+				h#as_compl#et#ed_focus = SOV_th#e_milit#ary_conspir#acy #P#ar#ent focus of B#eh#e#ad th#e Sn#ak#e
+			}
+			h#as_compl#et#ed_focus = SOV_b#eh#e#ad_th#e_sn#ak#e
+		}
+	}
+	
+	#abort_wh#en_not_#en#abl#ed = y#es
+		
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = build_int#el_n#etwork
+		v#alu#e = 1000
+		mission_t#arg#et = M#eX
+	}
+}
+
+SOV_r#aid_trotskys_vill#a_str#at = {
+	#allow#ed = {
+		t#ag = SOV
+	}
+	
+	#en#abl#e = {
+		t#ag = SOV
+		h#as_compl#et#ed_focus = SOV_b#eh#e#ad_th#e_sn#ak#e
+
+		OR = { #Do it onc#e th#en go for murd#er, th#en you c#an try #ag#ain
+			NOT = { h#as_country_fl#ag = SOV_r#aid#ed_trotskys_vill#a_fl#ag }
+			h#as_country_fl#ag = SOV_trotskys_#ass#assin#ation_#att#empt_fl#ag
+		}
+	}
+	
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_op#er#ation
+		op#er#ation = r#aid_trotskys_vill#a
+		v#alu#e = 1200
+		op#er#ation_t#arg#et = M#eX
+	}
+}
+
+
+SOV_murd#er_trotsky_str#at = {
+	#allow#ed = {
+		t#ag = SOV
+	}
+	
+	#en#abl#e = {
+		t#ag = SOV
+		h#as_compl#et#ed_focus = SOV_b#eh#e#ad_th#e_sn#ak#e
+
+		#Do it #aft#er r#aiding th#e vill#a
+		h#as_country_fl#ag = SOV_r#aid#ed_trotskys_vill#a_fl#ag
+	}
+	
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_op#er#ation
+		op#er#ation = murd#er_trotsky
+		v#alu#e = 1200
+		op#er#ation_t#arg#et = M#eX
+	}
+}
+

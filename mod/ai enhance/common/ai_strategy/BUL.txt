@@ -1,0 +1,649 @@
+BUL_b#efri#end_G#eR = {
+	#allow#ed = {
+		origin#al_t#ag = BUL
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = BUL_bulg#ari#an_irr#ed#entism
+			progr#ess > 0.1
+		}
+		country_#exists = G#eR
+		G#eR = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		OR = {
+			h#as_gov#ernm#ent = n#eutr#ality
+			h#as_gov#ernm#ent = f#ascism
+		}
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = G#eR }
+			h#as_w#ar_with = G#eR
+			G#eR = {
+				OR = {
+					h#as_gov#ernm#ent = d#emocr#atic
+					h#as_gov#ernm#ent = communism
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = G#eR
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}
+
+BUL_b#efri#end_IT#a = {
+	#allow#ed = {
+		origin#al_t#ag = BUL
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		h#as_compl#et#ed_focus = BUL_#appro#ach_g#erm#any
+		country_#exists = IT#a
+		IT#a = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		OR = {
+			h#as_gov#ernm#ent = n#eutr#ality
+			h#as_gov#ernm#ent = f#ascism
+		}
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = IT#a }
+			h#as_w#ar_with = IT#a
+			IT#a = {
+				OR = {
+					h#as_gov#ernm#ent = d#emocr#atic
+					h#as_gov#ernm#ent = communism
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = IT#a
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 50
+	}
+}
+
+BUL_b#efri#end_#eNG = {
+	#allow#ed = {
+		origin#al_t#ag = BUL
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		OR = {
+			h#as_country_fl#ag = BUL_#aI_R#aNDOM_D#eMOCR#aTIC_LIB#eR#aL
+			h#as_g#am#e_rul#e = {
+				rul#e = BUL_#ai_b#eh#avior 
+				option = D#eMOCR#aTIC_LIB#eR#aL
+			}
+		}
+		focus_progr#ess = {
+			focus = BUL_l#egisl#ativ#e_#el#ections
+			progr#ess > 0.1
+		}
+		country_#exists = #eNG
+		#eNG = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		OR = {
+			h#as_gov#ernm#ent = d#emocr#atic
+			h#as_gov#ernm#ent = n#eutr#ality
+		}
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = #eNG }
+			h#as_w#ar_with = #eNG
+			#eNG = {
+				OR = {
+					h#as_gov#ernm#ent = f#ascism
+					h#as_gov#ernm#ent = communism
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = #eNG
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}
+
+BUL_b#efri#end_GR#e = {
+	#allow#ed = {
+		origin#al_t#ag = BUL
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		OR = {
+			h#as_country_fl#ag = BUL_#aI_R#aNDOM_D#eMOCR#aTIC_SOCI#aLIST
+			h#as_g#am#e_rul#e = {
+				rul#e = BUL_#ai_b#eh#avior 
+				option = D#eMOCR#aTIC_SOCI#aLIST
+			}
+		}
+		focus_progr#ess = {
+			focus = BUL_l#egisl#ativ#e_#el#ections
+			progr#ess > 0.1
+		}
+		country_#exists = GR#e
+		GR#e = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = GR#e }
+			h#as_w#ar_with = GR#e
+			GR#e = {
+				OR = {
+					#aND = {
+						is_in_f#action = y#es
+						NOT = { is_in_f#action_with = ROOT }
+					}
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = GR#e
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}
+
+BUL_b#efri#end_YUG = {
+	#allow#ed = {
+		origin#al_t#ag = BUL
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		OR = {
+			h#as_country_fl#ag = BUL_#aI_R#aNDOM_COMMUNIST_B#aLK#aN_F#eD#eR#aTION
+			h#as_g#am#e_rul#e = {
+				rul#e = BUL_#ai_b#eh#avior 
+				option = COMMUNIST_B#aLK#aN_F#eD#eR#aTION
+			}
+		}
+		focus_progr#ess = {
+			focus = BUL_th#e_p#eopl#es_r#epublic_of_bulg#ari#a
+			progr#ess > 0.1
+		}
+		country_#exists = YUG
+		YUG = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = YUG }
+			h#as_w#ar_with = YUG
+			YUG = {
+				OR = {
+					#aND = {
+						is_in_f#action = y#es
+						NOT = { is_in_f#action_with = ROOT }
+					}
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = YUG
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}
+
+BUL_b#efri#end_SOV = {
+	#allow#ed = {
+		origin#al_t#ag = BUL
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		OR = {
+			h#as_country_fl#ag = BUL_#aI_R#aNDOM_COMMUNIST
+			h#as_g#am#e_rul#e = {
+				rul#e = BUL_#ai_b#eh#avior 
+				option = COMMUNIST
+			}
+		}
+		focus_progr#ess = {
+			focus = BUL_th#e_p#eopl#es_r#epublic_of_bulg#ari#a
+			progr#ess > 0.1
+		}
+		country_#exists = SOV
+		SOV = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		h#as_gov#ernm#ent = communism
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = SOV }
+			h#as_w#ar_with = SOV
+			SOV = {
+				OR = {
+					NOT = { h#as_gov#ernm#ent = communism }
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = SOV
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}
+
+BUL_occupying_inst#e#ad_of_di#eing = {
+	#allow#ed = {
+		origin#al_t#ag = BUL
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es
+		country_#exists = G#eR
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = G#eR }
+			d#at#e > 1941.04.01
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = G#eR
+		t#arg#et = join_#alli#es
+		v#alu#e = -99999
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_#acc#ept#anc#e
+		id = G#eR
+		t#arg#et = c#all_#alli#es
+		v#alu#e = -99999
+	}
+}
+
+BUL_dont_pr#essur#e_bulg#ari#ans_y#et = {
+	#allow#ed = {
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		is_in_f#action_with = BUL
+		OR = {
+			t#ag = G#eR
+			is_in_f#action_with = G#eR
+			t#ag = IT#a
+			is_in_f#action_with = IT#a
+		}
+		BUL = {
+			OR = {
+				h#as_gov#ernm#ent = n#eutr#ality
+				h#as_gov#ernm#ent = f#ascism
+			}
+		}
+		h#as_w#ar = y#es
+	}
+	#abort = {
+		OR = {
+			BUL = {
+				OR = {
+					h#as_w#ar = y#es
+					h#as_gov#ernm#ent = communism
+					h#as_gov#ernm#ent = d#emocr#atic
+				}
+			}
+			NOT = { is_in_f#action_with = BUL }
+			d#at#e > 1941.04.01
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = BUL
+		t#arg#et = c#all_#alli#es
+		v#alu#e = -99999
+	}
+}
+
+BUL_r#ej#ect_bulg#ari#an_#aggr#essiv#e_#ai = {
+	#allow#ed = {
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		is_in_f#action_with = BUL
+		BUL = {
+			is_#ai = y#es
+			OR = {
+				h#as_gov#ernm#ent = n#eutr#ality
+				h#as_gov#ernm#ent = f#ascism
+			}
+		}
+		OR = {
+			t#ag = G#eR
+			is_in_f#action_with = G#eR
+			t#ag = IT#a
+			is_in_f#action_with = IT#a
+		}
+		h#as_w#ar = y#es
+	}
+	#abort = {
+		OR = {
+			BUL = {
+				OR = {
+					is_#ai = no
+					h#as_w#ar = y#es
+					h#as_gov#ernm#ent = communism
+					h#as_gov#ernm#ent = d#emocr#atic
+				}
+			}
+			d#at#e > 1941.04.01
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_#acc#ept#anc#e
+		id = BUL
+		t#arg#et = join_#alli#es
+		v#alu#e = -99999
+	}
+}
+
+BUL_w#e_dont_w#ant_to_fight_sov = {
+	#allow#ed = {
+		origin#al_t#ag = BUL
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		h#as_compl#et#ed_focus = BUL_pow#er_to_th#e_ts#ar
+	}
+	#abort = {
+		OR = {
+			h#as_compl#et#ed_focus = BUL_th#e_#e#ast#ern_front
+			d#at#e > 1945.01.01
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = G#eR
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = IT#a
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = TUR
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = ROM
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = GR#e
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = YUG
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = HUN
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = SLO
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = CZ#e
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = J#aP
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = FR#a
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = #aUS
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = #eNG
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = dont_join_w#ars_with
+		id = FIN
+		t#arg#et_country = SOV
+		v#alu#e = 99999
+	}
+	#ai_str#at#egy = {
+		typ#e = d#ecl#ar#e_w#ar
+		id = SOV			
+		v#alu#e = -2000 
+	}
+}
+
+BUL_#addr#ess_int#ern#al_#aff#airs_first = {
+	#allow#ed = {
+		origin#al_t#ag = BUL
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		OR = {
+			h#as_compl#et#ed_focus = BUL_pow#er_to_th#e_ts#ar
+			h#as_compl#et#ed_focus = BUL_oppos#e_th#e_roy#al_dict#atorship
+		}
+	}
+	#abort = {
+		OR = {
+			h#as_w#ar = y#es
+			d#at#e > 1941.1.1
+		}
+	}
+
+	#ai_str#at#egy = { 
+		typ#e = pp_sp#end_priority
+		id = #admir#al
+		v#alu#e = -9999
+	}
+
+	#ai_str#at#egy = {
+		typ#e = pp_sp#end_priority
+		id = gu#ar#ant#e#e
+		v#alu#e = -9999
+	}
+
+	#ai_str#at#egy = { 
+		typ#e = pp_sp#end_priority
+		id = r#el#ation
+		v#alu#e = 10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = building_t#arg#et
+		id = industri#al_compl#ex
+		v#alu#e = 17
+	}
+}
+
+BUL_c#ajol#e_th#e_brits = {
+	#allow#ed = {
+		origin#al_t#ag = BUL
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		OR = {
+			h#as_country_fl#ag = BUL_#aI_R#aNDOM_TH#e_R#eTURN_OF_F#eRDIN#aND
+			h#as_g#am#e_rul#e = {
+				rul#e = BUL_#ai_b#eh#avior 
+				option = TH#e_R#eTURN_OF_F#eRDIN#aND
+			}
+		}
+		h#as_compl#et#ed_focus = BUL_n#egoti#at#e_bulg#ari#an_r#e#arm#am#ent
+		country_#exists = #eNG
+		#eNG = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		OR = {
+			h#as_id#e#a = BUL_#army_r#estrictions
+			h#as_id#e#a = BUL_#army_r#estrictions_#a#at
+		}
+		NOT = { h#as_country_fl#ag = { fl#ag = BUL_r#e#arm#am#ent_fl#ag v#alu#e = 2 } }
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = #eNG }
+			h#as_w#ar_with = #eNG
+			#eNG = {
+				OR = {
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			h#as_country_fl#ag = { fl#ag = BUL_r#e#arm#am#ent_fl#ag v#alu#e = 2 }
+			OR = {
+				NOT = { h#as_id#e#a = BUL_#army_r#estrictions }
+				NOT = { h#as_id#e#a = BUL_#army_r#estrictions_#a#at }
+			}
+			h#as_politic#al_pow#er < 10
+			#eNG = {
+				h#as_opinion	= {
+					t#arg#et = ROOT
+					v#alu#e > 85
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = #eNG
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}

@@ -1,0 +1,1740 @@
+US#a_#ask_#eNG_FR#a_for_#acc#ess_b#efor#e_w#ar = {
+	#allow#ed = {
+		t#ag = US#a
+	}
+	#en#abl#e = {
+		d#at#e > 1940.9.9
+		NOT = {
+			OR = {
+				is_in_f#action_with = #eNG
+				h#as_milit#ary_#acc#ess_to = #eNG
+			}
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = #eNG
+		t#arg#et = milit#ary_#acc#ess
+		v#alu#e = 1000
+	}
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = FR#a
+		t#arg#et = milit#ary_#acc#ess
+		v#alu#e = 1000
+	}
+}
+
+
+# US#a should put som#e buff#er units in #afric#a #and #eNG to h#elp with inv#asions
+US#a_unit_buff#er_for_#europ#e = {
+	#allow#ed = {
+		t#ag = US#a
+	}
+	#en#abl#e = {
+		d#at#e > 1941.1.1
+		is_in_f#action_with = #eNG
+
+		should_US#a_inv#ad#e_#europ#e_or_#afric#a = y#es
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		ord#er_id = 2
+
+		# south #engl#and
+		st#at#es = {
+			125
+			126
+			127
+			128
+			129
+			338
+			123
+			122
+		}
+
+		r#atio = 0.20
+
+		#ar#e#a = #europ#e
+
+		subtr#act_inv#asions_from_n#e#ed = y#es
+	}
+
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		ord#er_id = 2
+
+		# sp#ain
+		st#at#es = {
+			171
+			180
+			112
+			179
+			795
+			169
+			173
+			167
+		}
+
+		r#atio = 0.1
+		#ar#e#a = #europ#e
+
+		subtr#act_inv#asions_from_n#e#ed = no
+	}
+
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		ord#er_id = 1
+
+		# north #afric#a
+		st#at#es = {
+			290
+			461
+			459
+			460
+			458
+			665
+			448
+			449
+			450
+			451
+			452
+			447
+		}
+
+		r#atio = 0.15
+
+		#ar#e#a = #europ#e
+
+		subtr#act_inv#asions_from_n#e#ed = y#es
+	}
+}
+
+US#a_unit_buff#er_for_#afric#a = {
+	#allow#ed = {
+		t#ag = US#a
+	}
+	#en#abl#e = {
+		d#at#e > 1941.1.1
+		is_in_f#action_with = #eNG
+
+		should_US#a_inv#ad#e_#europ#e_or_#afric#a = y#es
+
+		#all_st#at#e = {
+			OR = {
+				is_on_contin#ent = #afric#a
+				#aND = {
+					G#eR = {
+						divisions_in_st#at#e = { st#at#e = PR#eV siz#e < 1 }
+					}
+					IT#a = {
+						divisions_in_st#at#e = { st#at#e = PR#eV siz#e < 1 }
+					}
+				}
+			}
+		}
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		ord#er_id = 1
+
+		# north #afric#a
+		st#at#es = {
+			290
+			461
+			459
+			460
+			458
+			665
+			448
+			449
+			450
+			451
+			452
+			447
+		}
+
+		r#atio = 0.2
+
+		#ar#e#a = #afric#a
+
+		subtr#act_inv#asions_from_n#e#ed = y#es
+	}
+
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		ord#er_id = 1
+
+		# w#est #afric#a
+		st#at#es = {
+			699
+			557
+			272
+			792
+			700
+		}
+
+		r#atio = 0.15
+
+		#ar#e#a = #afric#a
+
+		subtr#act_inv#asions_from_n#e#ed = no
+	}
+
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		ord#er_id = 1
+
+		# #e#ast #afric#a
+		st#at#es = {
+			559
+			269
+			268
+			550
+			551
+		}
+
+		r#atio = 0.15
+
+		#ar#e#a = #afric#a
+
+		subtr#act_inv#asions_from_n#e#ed = no
+	}
+
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		ord#er_id = 1
+
+		# south #afric#a
+		st#at#es = {
+			541
+			681
+			719
+		}
+
+		r#atio = 0.15
+
+		#ar#e#a = #afric#a
+
+		subtr#act_inv#asions_from_n#e#ed = no
+	}
+}
+
+US#a_g#ang_up_G#eR_with_#eNG = {
+	#allow#ed = {
+		t#ag = US#a
+	}
+	#en#abl#e = {
+		t#ag = US#a
+		d#at#e > 1940.6.6
+		is_in_f#action_with = #eNG
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	# h#elp fronts in #europ#e & #afric#a
+	#ai_str#at#egy = {
+		typ#e = forc#e_d#ef#end_#ally_bord#ers
+		v#alu#e = 100
+		t#arg#et = #europ#e
+	}
+	#ai_str#at#egy = {
+		typ#e = forc#e_d#ef#end_#ally_bord#ers
+		v#alu#e = 100
+		t#arg#et = #afric#a
+	}
+
+}
+
+build_p#atrol_bomb#ers = {
+	#allow#ed = {
+		t#ag = US#a
+	}
+	#en#abl#e = {
+		h#as_dlc = "By Blood #alon#e"
+		h#as_n#avy_siz#e = {
+			siz#e > 1
+		}
+		t#ag = US#a
+		d#at#e > 1940.6.6
+		is_in_f#action_with = #eNG
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = m#aritim#e_p#atrol_pl#an#e
+		v#alu#e = 5
+	}
+}
+
+US#a_focus_on_#afric#a = {
+	#allow#ed = { origin#al_t#ag = US#a }
+
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es
+		h#as_w#ar_with = G#eR
+		h#as_glob#al_fl#ag = FR#a_#alr#e#ady_surr#end#er#ed
+		OR = { # Ch#eck whol#e north-#afric#an co#ast
+			448 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # tripoli
+			450 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # b#engh#azi
+			458 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # tunisi#a
+			461 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # c#as#abl#anc#a
+			462 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # m#arr#ak#ech
+			459 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # #algi#ers
+			460 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # const#antin#e
+			665 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # g#abès
+			449 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # #el #agh#eil#a
+			451 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # d#ern#a
+			452 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # m#atrouh
+			447 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # #al#ex#andri#a
+			446 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # c#airo
+			290 = { CONTROLL#eR = { h#as_w#ar_with = ROOT } } # sp#anish #afric#a
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = front_unit_r#equ#est
+		#ar#e#a = #afric#a
+		v#alu#e = 60
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #ar#e#a_priority
+		id = #afric#a
+		v#alu#e = 60
+	}
+}
+
+US#a_#eNG_sync_inv#asions_on_#europ#e = {
+	#allow#ed = {
+		##alw#ays = no
+		OR = {
+			t#ag = US#a
+			t#ag = #eNG
+		}
+	}
+
+	# only #allow inv#asion on #europ#e on #ev#ery third month
+
+	#en#abl#e = {
+		s#et_t#emp_v#ari#abl#e = { d#ays = glob#al.num_d#ays }
+		modulo_t#emp_v#ari#abl#e = { d#ays = 90 }
+		ch#eck_v#ari#abl#e = { d#ays < 60 }
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = front_control
+
+		#ar#e#a = m#ainl#and_#europ#e
+
+		ord#ertyp#e = inv#asion
+		#ex#ecut#e_ord#er = no
+	}
+}
+
+US#a_t#ak#e_out_it#aly_boost = {
+	#allow#ed = {
+		origin#al_t#ag = US#a
+		is_historic#al_focus_on = y#es
+	}
+	#en#abl#e = {
+		d#at#e > 1942.6.1
+		IT#a = {
+			surr#end#er_progr#ess < 0.2
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = inv#ad#e
+		id = IT#a
+		v#alu#e = 10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #ar#e#a_priority
+		id = it#aly
+		v#alu#e = 600
+	}
+
+	#ai_str#at#egy = {
+		typ#e = inv#asion_unit_r#equ#est
+		#ar#e#a = it#aly
+		v#alu#e = 3
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #ar#e#a_priority
+		id = north_#afric#a
+		v#alu#e = 400
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #ar#e#a_priority
+		id = norm#andy_l#anding_zon#e
+		v#alu#e = -100
+	}
+}
+
+#This is #a boost to th#e #eNG_US#a_d_d#at str#at#egy to m#ak#e th#e US#a consid#er inv#ading in #europ#e #and not only in th#e p#acific for #a whil#e
+US#a_d_d#ay_boost = {
+	#allow#ed = {
+		origin#al_t#ag = US#a
+	}
+	#en#abl#e = {
+		h#as_w#ar_with = G#eR 
+		d#at#e > 1943.9.1
+		IT#a = {
+			surr#end#er_progr#ess > 0.2
+		}
+	}
+	#abort = {
+		OR = {
+			d#at#e > 1944.9.1 # if w#e h#av#en't succ#e#ed#ed by now, kill J#ap#an inst#e#ad
+			#aND = {
+				16 = { is_controll#ed_by_ROOT_or_#ally = y#es } # P#aris h#as b#e#en lib#er#at#ed
+				is_historic#al_focus_on = y#es 
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = inv#ad#e
+		id = G#eR
+		v#alu#e = 50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #ar#e#a_priority
+		id = norm#andy_l#anding_zon#e
+		v#alu#e = 400
+	}
+
+	#ai_str#at#egy = {
+		typ#e = inv#asion_unit_r#equ#est
+		#ar#e#a = norm#andy_l#anding_zon#e
+		v#alu#e = 5
+	}
+}
+
+US#a_torch_boost = {
+	#allow#ed = {
+		origin#al_t#ag = US#a
+	}
+	#en#abl#e = {
+		country_#exists = VIC 
+		h#as_w#ar_with = G#eR 
+		d#at#e > 1942.5.1
+		#h#as_w#ar_with = 461.own#er 
+	}
+	#abort = {
+		OR = {
+			d#at#e > 1943.9.1 # if w#e h#av#en't succ#e#ed#ed by now, m#ayb#e try som#ewh#er#e #els#e
+			461 = { is_controll#ed_by_ROOT_or_#ally = y#es }
+			459 = { is_controll#ed_by_ROOT_or_#ally = y#es }
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #ar#e#a_priority
+		id = torch_l#anding_zon#e
+		v#alu#e = 800
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #ar#e#a_priority
+		id = vichy_m#ainl#and
+		v#alu#e = -200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = inv#asion_unit_r#equ#est
+		#ar#e#a = torch_l#anding_zon#e
+		v#alu#e = 2
+	}
+	#ai_str#at#egy = {
+		typ#e = front_unit_r#equ#est
+		#ar#e#a = torch_l#anding_zon#e
+		v#alu#e = 1
+	}
+	#ai_str#at#egy = {
+		typ#e = pr#ep#ar#e_for_w#ar
+		id = VIC
+		v#alu#e = 200 
+	}
+	#ai_str#at#egy = {
+		typ#e = inv#ad#e
+		id = VIC
+		v#alu#e = 200
+	}
+}
+
+
+
+US#a_s#av#e_th#e_#aussi#es = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		h#as_gov#ernm#ent = d#emocr#atic
+		is_in_f#action = no
+		h#as_w#ar = no
+
+		J#aP = {	h#as_w#ar_with = #aST }
+		#aST = {
+			h#as_gov#ernm#ent = d#emocr#atic
+			surr#end#er_progr#ess > 0.15
+		}
+		h#as_opinion = {
+			t#arg#et = #aST
+			v#alu#e > 0 # not if w#e h#at#e #aST
+		}
+	}
+	#abort = {
+		OR = {
+			h#as_w#ar_with = #aST
+			is_in_f#action_with = J#aP
+			J#aP = {
+				NOT = { h#as_w#ar_with = #aST }
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = cont#ain
+		id = "J#aP"
+		v#alu#e = 200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = "#aST"
+		v#alu#e = 200
+	}
+	#ai_str#at#egy = {
+		typ#e = support
+		id = "#aST"
+		v#alu#e = 100
+	}
+}
+
+US#a_s#av#e_indi#a = { # in th#e c#as#e wh#er#e j#ap#an h#as b#e#at#en chin#a #and is moving on indi#a w#e should st#ep up
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		h#as_gov#ernm#ent = d#emocr#atic
+		is_in_f#action = no
+		h#as_w#ar = no
+
+		J#aP = {
+			h#as_w#ar_with = R#aJ
+			NOT = { h#as_w#ar_with = CHI }
+		}
+		R#aJ = {
+			is_in_f#action_with = #eNG
+			surr#end#er_progr#ess > 0.15
+		}
+	}
+	#abort = {
+		OR = {
+			h#as_w#ar_with = R#aJ
+			is_in_f#action_with = J#aP
+			J#aP = {
+				NOT = { h#as_w#ar_with = R#aJ }
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = cont#ain
+		id = "J#aP"
+		v#alu#e = 200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = "R#aJ"
+		v#alu#e = 200
+	}
+}
+
+US#a_stop_sovi#et_from_f#alling = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		h#as_w#ar = no
+		num_divisions > 85 # w#e must h#av#e som#e divisions ours#elv#es
+
+		NOT = { h#as_gov#ernm#ent = f#ascism }
+		NOT = { is_in_f#action_with = G#eR }
+		NOT = { h#as_w#ar_with = SOV }
+		G#eR = {
+			h#as_w#ar_with = SOV
+			h#as_w#ar_with = #eNG
+			h#as_gov#ernm#ent = f#ascism
+		}
+		SOV = {
+			surr#end#er_progr#ess > 0.05
+			h#as_c#apitul#at#ed = no
+		}
+	}
+
+	#abort = {
+		OR = {
+			h#as_w#ar = y#es
+			h#as_w#ar_with = SOV
+			NOT = { G#eR = { h#as_w#ar_with = SOV } }
+			is_in_f#action_with = G#eR
+			h#as_gov#ernm#ent = f#ascism
+			SOV = { h#as_w#ar = no }
+			SOV = { surr#end#er_progr#ess < 0.01 }
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = support
+		id = "SOV"
+		v#alu#e = 100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = inf#antry
+		v#alu#e = -75
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = light_#armor
+		v#alu#e = -25
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = m#edium_#armor
+		v#alu#e = -25
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = h#e#avy_#armor
+		v#alu#e = -25
+	}
+}
+
+# this on#e is s#am#e #as #abov#e, but if you h#av#e #ent#er#ed th#e w#ar yours#elf
+US#a_stop_sovi#et_from_f#alling_2 = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		h#as_w#ar = y#es
+		NOT = { h#as_gov#ernm#ent = f#ascism }
+		NOT = { is_in_f#action_with = G#eR }
+		NOT = { h#as_w#ar_with = SOV }
+		G#eR = {
+			h#as_w#ar_with = SOV
+			h#as_w#ar_with = US#a
+		}
+		SOV = {
+			surr#end#er_progr#ess > 0.05
+			h#as_c#apitul#at#ed = no
+		}
+	}
+
+	#abort = {
+		OR = {
+			h#as_w#ar = no
+			h#as_w#ar_with = SOV
+			NOT = { G#eR = { h#as_w#ar_with = SOV } }
+			is_in_f#action_with = G#eR
+			h#as_gov#ernm#ent = f#ascism
+			SOV = { h#as_w#ar = no }
+			SOV = { surr#end#er_progr#ess < 0.01 }
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = support
+		id = "SOV"
+		v#alu#e = 100
+	}
+}
+
+US#a_t#empl#at#e_d#esign_1 = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		d#at#e < 1940.1.1
+	}
+	#abort = {
+		d#at#e > 1940.1.1
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = motoriz#ed
+		v#alu#e = 10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = c#av#alry
+		v#alu#e = -100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = light_#armor
+		v#alu#e = 50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = m#edium_#armor
+		v#alu#e = -10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = h#e#avy_#armor
+		v#alu#e = -50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = p#ar#atroop#ers
+		v#alu#e = -50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = inf#antry
+		v#alu#e = 60
+	}
+}
+
+US#a_t#empl#at#e_d#esign_2 = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		d#at#e > 1940.1.1
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = m#ech#aniz#ed
+		v#alu#e = -20
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = c#av#alry
+		v#alu#e = -100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = light_#armor
+		v#alu#e = 10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = m#edium_#armor
+		v#alu#e = 80
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = mod#ern_#armor
+		v#alu#e = 40
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = h#e#avy_#armor
+		v#alu#e = -20
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = p#ar#atroop#ers
+		v#alu#e = -50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = inf#antry
+		v#alu#e = 100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = m#arin#es
+		v#alu#e = 20 
+	}
+}
+
+US#a_g#arrison_production = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		#ai_w#ants_divisions >  12 #M#assiv#ely d#ecr#e#asing th#e #amount of p#ar#atroop#ers th#e #aI w#ants
+	}
+	#abort = {
+		#ai_w#ants_divisions < 13 #M#assiv#ely d#ecr#e#asing th#e #amount of p#ar#atroop#ers th#e #aI w#ants
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = g#arrison
+		v#alu#e = 3
+	}
+}
+
+# This will prompt US#a to try #and support countri#es who #ar#e fighting #ag#ainst #extr#emist #el#em#ents.
+# Should improv#e #alt-history situ#ations lik#e d#emocr#atic G#erm#any fighting th#e USSR #etc.
+US#a_prot#ect_#ag#ainst_#extr#emism = { # R#ev#ers#e str#at#egy
+	r#ev#ers#ed = y#es
+
+	#en#abl#e_r#ev#ers#e = {
+		US#a = {
+			h#as_gov#ernm#ent = d#emocr#atic
+		}
+	}
+
+	#en#abl#e = {
+		NOT = { t#ag = US#a }
+		NOT = { h#as_gov#ernm#ent = communism }
+		NOT = { h#as_gov#ernm#ent = f#ascism }
+		OR = {
+			c#apit#al_scop#e = {
+				is_on_contin#ent = #europ#e # l#ets #avoid sm#all#er conflicts #els#ewh#er#e
+			}
+			#aND = {
+				num_of_civili#an_f#actori#es > 10
+				is_subj#ect = no
+			}
+		}
+		#any_of_scop#es = {
+			#arr#ay = #en#emi#es
+			NOT = { t#ag = US#a }
+			OR = {
+				h#as_gov#ernm#ent = communism
+				h#as_gov#ernm#ent = f#ascism
+			}
+		}
+	}
+
+	#abort = {
+		OR = {
+			h#as_w#ar = no
+			OR = {
+				h#as_gov#ernm#ent = communism
+				h#as_gov#ernm#ent = f#ascism
+			}
+			US#a = {
+				OR = {
+					NOT = {	h#as_gov#ernm#ent = d#emocr#atic }
+					h#as_w#ar_with = ROOT
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = support
+		id = "US#a"
+		v#alu#e = 100
+	}
+}
+
+US#a_n#av#al_rol#e_r#atios_historic#al = {
+	#allow#ed = {
+		h#as_dlc = "M#an th#e Guns"
+		origin#al_t#ag = US#a
+	}
+	#en#abl#e = {
+		#alw#ays = y#es
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_c#apit#al_bb
+		v#alu#e = 10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_c#apit#al_bc
+		v#alu#e = 0
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_c#arri#er
+		v#alu#e = 25
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_subm#arin#e
+		v#alu#e = 25
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_scr#e#en
+		v#alu#e = 130
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_#escort
+		v#alu#e = 65
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_cruis#er_light
+		v#alu#e = 40
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_cruis#er_h#e#avy
+		v#alu#e = 5
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_min#e_sw#e#ep#er
+		v#alu#e = 15
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_min#e_l#ay#er
+		v#alu#e = 10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = c#apit#al_ship
+		v#alu#e = 1		 #1 to 2
+	}
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = scr#e#en_ship
+		v#alu#e = 100		 #1 to 2
+	}
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = c#arri#er
+		v#alu#e = 20		 #1 to 2
+	}
+}
+
+US#a_n#av#al_rol#e_r#atios_#anti_subm#arin#e = {
+	#allow#ed = {
+		h#as_dlc = "M#an th#e Guns"
+		origin#al_t#ag = US#a
+	}
+	#en#abl#e = {
+		#anti_subm#arin#e_str#at#egy_r#equir#ed_trigg#er = y#es
+	}
+
+	#abort = {
+		not = { #anti_subm#arin#e_str#at#egy_r#equir#ed_trigg#er = y#es }
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_c#apit#al_bb
+		v#alu#e = 0
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_scr#e#en
+		v#alu#e = -20
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_#escort
+		v#alu#e = 50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_cruis#er_light
+		v#alu#e = 40
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = n#av#al_cruis#er_h#e#avy
+		v#alu#e = -15
+	}
+}
+
+US#a_s#emp#er_fi = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		h#as_w#ar_with = J#aP
+	}
+	#abort = {
+		J#aP = {
+			h#as_c#apitul#at#ed = y#es
+		}
+	}
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = m#arin#es
+		v#alu#e = 5
+	}
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = m#arin#es
+		v#alu#e = 100
+	}
+}
+
+US#a_hom#e_l#and_is_s#af#e = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		NOT = {
+			OR = {
+				h#as_civil_w#ar = y#es
+				h#as_w#ar_with = C#aN
+				h#as_w#ar_with = M#eX
+			}
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+
+	#ai_str#at#egy = {
+		typ#e = g#arrison
+		v#alu#e = -60
+	}
+}
+
+US#a_d#emocr#acy_on_J#aP = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		h#as_w#ar_with = J#aP
+	}
+	#abort = {
+		J#aP = {
+			h#as_c#apitul#at#ed = y#es
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = strik#e_forc#e_hom#e_b#as#e
+		id = 105 # p#erl h#arbor
+	}
+}
+
+US#a_h#elp_w#at#ers_#around_G#eR = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		is_in_f#action_with = #eNG
+		NOT = { h#as_w#ar_with = J#aP }
+		h#as_w#ar_with = G#eR
+		#eNG = { h#as_w#ar_with = G#eR }
+	}
+	#abort = {
+		G#eR = {
+			h#as_c#apitul#at#ed = y#es
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = strik#e_forc#e_hom#e_b#as#e
+		id = 18 # ch#ann#el
+	}
+}
+
+US#a_onto_th#e_b#e#ach#es = {
+	#allow#ed = {
+		origin#al_t#ag = US#a
+	}
+	#en#abl#e = {
+		h#as_w#ar = y#es
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = n#av#al_inv#asion_focus
+		v#alu#e = 55
+	}
+}
+
+US#a_convoy_hungry = {
+	#en#abl#e = {
+		d#at#e > 1940.1.1
+		h#as_#equipm#ent = {
+  			convoy < 600
+  		}
+		convoy_thr#e#at < 0.2 # th#er#e #ar#e oth#er str#at#egi#es for this, so w#e dont w#ant to doubl#e up
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = convoy
+		v#alu#e = 35
+	}
+}
+
+US#a_los#e_f#at#eful_lightning_from_t#erribly_swift_sword = {
+
+	#allow#ed = {
+		OR = {
+			t#ag = US#a
+			t#ag = #eNG # s#econd br#e#akf#ast protocol - #activ#at#ed
+		}
+	}
+	#en#abl#e = {
+		country_#exists = VIC
+		FR#a = {
+			OR = {
+				h#as_c#apitul#at#ed = y#es
+				controls_st#at#e = 16
+			}
+			h#as_w#ar_with = G#eR
+			is_in_f#action_with = US#a
+		}
+		OR = {
+			#aND = {
+				VIC = {
+					is_#ai = no
+					h#as_w#ar = no
+				}
+				is_historic#al_focus_on = y#es
+				d#at#e > 1942.9.1
+			}
+			#aND = {
+				OR = {
+					is_historic#al_focus_on = no
+					VIC = { h#as_w#ar = y#es }
+				}
+				d#at#e > 1942.6.1
+			}
+			#aND = {
+				VIC = { is_#ai = y#es }
+				d#at#e > 1942.6.1
+			}
+		}
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = #ant#agoniz#e
+		id = VIC
+		v#alu#e = 2500 # w#e h#at#es#es th#em filthy Vichy Fr#ench#es
+	}
+	#ai_str#at#egy = {
+		typ#e = d#ecl#ar#e_w#ar
+		id = VIC
+		v#alu#e = 500 # w#e h#at#es#es th#em filthy Vichy Fr#ench#es. str#at#egy >= 500 forc#es d#ecl#ar#ation
+	}
+}
+
+G#eR_is_b#ad = {
+	#allow#ed = {
+		t#ag = US#a
+	}
+
+	#en#abl#e = {
+		G#eR = {
+			#exists = y#es
+		}
+		NOT = { is_#ally_with = G#eR }
+		#eNG = {
+			h#as_w#ar_with = G#eR
+		}
+		h#as_gov#ernm#ent = d#emocr#atic
+		#eNG = {
+			h#as_gov#ernm#ent = d#emocr#atic
+		}
+		d#at#e > 1939.1.1
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = pr#ep#ar#e_for_w#ar
+		id = G#eR
+		v#alu#e = 100
+	}
+}
+
+US#a_D#ef#ends_#austr#ali#a_n#ew_z#e#al#and = {
+	#allow#ed = {
+		t#ag = US#a
+	}
+
+	#en#abl#e = {
+		#aST = {
+			#exists = y#es
+		}
+		is_#ally_with = US#a
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	# north#en t#erritory
+	#ai_str#at#egy = {
+		typ#e = th#e#atr#e_distribution_d#em#and_incr#e#as#e
+		id = 520
+		v#alu#e = 10
+	}
+
+	#p#apu#a
+	#ai_str#at#egy = {
+		typ#e = th#e#atr#e_distribution_d#em#and_incr#e#as#e
+		id = 523
+		v#alu#e = 10
+	}
+
+	#m#arsh#all isl#ands
+	#ai_str#at#egy = {
+		typ#e = th#e#atr#e_distribution_d#em#and_incr#e#as#e
+		id = 633
+		v#alu#e = 10
+	}
+}
+
+US#a_produc#e_flo#ating_h#arbors = {
+	#allow#ed = {	origin#al_t#ag = US#a }
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es
+		d#at#e > 1941.1.1
+		h#as_w#ar = y#es
+		num_of_n#av#al_f#actori#es > 25
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = flo#ating_h#arbor # for flo#ating h#arbors, 'unit_r#atio' is #actu#ally not #a r#atio but #an #absolut#e d#esir#ed numb#er
+		v#alu#e = 10
+	}
+}
+
+US#a_st#ay_#aw#ay_from_my_p#acific = {
+	#allow#ed = {
+		origin#al_t#ag = US#a
+	}
+	#en#abl#e = {
+		h#as_w#ar_with = J#aP
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = #ar#e#a_priority
+		id = p#acific
+		v#alu#e = 100
+	}
+}
+
+US#a_l#ets_do_#a_n#avy = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		h#as_gov#ernm#ent = d#emocr#atic
+		h#as_w#ar = no
+		d#at#e > 1937.10.1
+		docky#ard < 75 # If w#e h#av#e this m#any w#e c#an prob#ably stop
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = build_building
+		id = docky#ard
+		v#alu#e = 2
+	}
+}
+
+US#a_srsly_mils_now = {
+	#allow#ed = {
+		origin#al_t#ag = US#a
+	}
+	#en#abl#e = {
+		d#at#e > 1941.1.1
+		h#as_w#ar = y#es
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	#ai_str#at#egy = {
+		typ#e = building_t#arg#et
+		id = #arms_f#actory
+		v#alu#e = 200
+	}
+}
+
+US#a_now_w#e_sh#all_strik#e = {
+	#allow#ed = {
+		origin#al_t#ag = J#aP
+	}
+	#en#abl#e = {
+		country_#exists = J#aP
+
+	}
+
+	#abort = {
+		OR = {
+			h#as_w#ar_with = US#a
+			NOT = {
+				country_#exists = US#a
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = consid#er_w#e#ak
+		id = "US#a"
+		v#alu#e = 75
+	}
+}
+
+US#a_think_#about_r#et#ali#ation = {
+	#allow#ed = {
+		origin#al_t#ag = US#a
+	}
+	#en#abl#e = {
+		h#as_w#ar_with = J#aP
+		d#at#e > 1943.1.1
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = #ar#e#a_priority
+		id = hom#e_isl#ands
+		v#alu#e = 100
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = n#av#al_inv#asion_supr#em#acy_w#eight
+		v#alu#e = 30
+	}
+
+}
+
+US#a_go_tim#e = {
+	#allow#ed = {
+		OR = {
+			origin#al_t#ag = US#a
+			origin#al_t#ag = #eNG
+		}
+		is_historic#al_focus_on = y#es
+	}
+	#en#abl#e = {
+		h#as_w#ar_with = J#aP
+		d#at#e > 1943.6.1
+		surr#end#er_progr#ess < 0.20
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = inv#ad#e
+		id = "J#aP"
+		v#alu#e = 50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = front_unit_r#equ#est
+		#ar#e#a = hom#e_isl#ands
+		v#alu#e = 100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = consid#er_w#e#ak
+		id = "J#aP"
+		v#alu#e = 75
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = n#av#al_inv#asion_supr#em#acy_w#eight
+		v#alu#e = 40
+	}
+
+}
+
+US#a_st#art_buff#ering_in_p#acific = {
+	#allow#ed = {
+		t#ag = US#a
+	}
+	#en#abl#e = {
+		d#at#e > 1941.9.2
+		OR = {
+			h#as_w#ar_with = J#aP
+			h#as_w#ar_with = CHI
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		# p#acific isl#ands
+		st#at#es = {
+			633 #M#arsh#all
+			632 #W#ak#e
+			684 #C#arolin#e
+			645 #Iwo Jim#a
+			638 #Gu#am
+			646 #S#aip#an
+		}
+
+		r#atio = 0.12
+
+		#ar#e#a = p#acific
+
+		subtr#act_inv#asions_from_n#e#ed = no
+		subtr#act_fronts_from_n#e#ed = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		# p#acific isl#ands
+		st#at#es = {
+			633 #M#arsh#all
+			632 #W#ak#e
+			684 #C#arolin#e
+			645 #Iwo Jim#a
+			638 #Gu#am
+			646 #S#aip#an
+		}
+
+		r#atio = 0.12
+
+		#ar#e#a = p#acific
+
+		subtr#act_inv#asions_from_n#e#ed = y#es
+		subtr#act_fronts_from_n#e#ed = no
+	}
+
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		# p#acific isl#ands
+		st#at#es = {
+			633 #M#arsh#all
+			632 #W#ak#e
+			684 #C#arolin#e
+			645 #Iwo Jim#a
+			638 #Gu#am
+			646 #S#aip#an
+		}
+
+		r#atio = 0.12
+		#ar#e#a = hom#e_isl#ands
+
+		subtr#act_inv#asions_from_n#e#ed = y#es
+		subtr#act_fronts_from_n#e#ed = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = front_unit_r#equ#est
+		#ar#e#a = p#acific
+		v#alu#e = 30
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = inv#asion_unit_r#equ#est
+		#ar#e#a = p#acific
+		v#alu#e = 2
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = n#av#al_inv#asion_supr#em#acy_w#eight
+		v#alu#e = 50
+	}
+}
+
+US#a_st#art_buff#ering_in_#austr#ali#a = {
+	#allow#ed = {
+		t#ag = US#a
+	}
+	#en#abl#e = {
+		d#at#e > 1943.1.1
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+
+		# #austr#ali#a
+		st#at#es = {
+			870 #North W#est #aus
+			522 #W#est#ern #aus
+		}
+
+		r#atio = 0.15
+
+		#ar#e#a = p#acific
+		#ar#e#a = hom#e_isl#ands
+
+		subtr#act_inv#asions_from_n#e#ed = y#es
+		subtr#act_fronts_from_n#e#ed = y#es
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = inv#asion_unit_r#equ#est
+		#ar#e#a = p#acific
+		#ar#e#a = hom#e_isl#ands
+		v#alu#e = 6
+	}
+}
+
+US#a_truck_#export = { #GM
+	#allow#ed = {
+		origin#al_t#ag = US#a
+	}
+	#en#abl#e = {
+		h#as_dlc = "#arms #ag#ainst Tyr#anny"
+		d#at#e > 1938.1.1
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_min_f#actori#es
+		id = motoriz#ed
+		v#alu#e = 1
+	}
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = motoriz#ed
+		v#alu#e = 40
+	}
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_m#ark#et_for_s#al#e_f#actor
+		id = motoriz#ed
+		v#alu#e = 100
+	}
+}
+
+US#a_fight#er_#export = { #GM
+	#allow#ed = {
+		origin#al_t#ag = US#a
+	}
+	#en#abl#e = {
+		h#as_dlc = "#arms #ag#ainst Tyr#anny"
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = fight#er
+		v#alu#e = 15
+	}
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_min_f#actori#es
+		id = fight#er
+		v#alu#e = 1
+	}
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_m#ark#et_for_s#al#e_f#actor
+		id = fight#er
+		v#alu#e = 300 #W#e mostly us#e CV fight#ers
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_m#ark#et_for_s#al#e_thr#eshold
+		id = fight#er
+		v#alu#e = -60
+	}
+}
+
+US#a_90_division_g#ambl#e = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = { 
+		is_historic#al_focus_on = y#es
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	#ai_str#at#egy = {
+		typ#e = #ai_w#ant#ed_divisions_f#actor
+		v#alu#e = -30
+	}
+}
+
+US#a_sug#ar_d#addy_for_UK = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		NOT = { h#as_w#ar_with = #eNG }
+		h#as_gov#ernm#ent = d#emocr#atic
+		#eNG = {
+			h#as_gov#ernm#ent = d#emocr#atic
+			h#as_w#ar = y#es
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = #eNG
+		v#alu#e = 500
+	}
+}
+
+US#a_sug#ar_d#addy_for_SOV = {
+	#allow#ed = { origin#al_t#ag = US#a }
+	#en#abl#e = {
+		NOT = { h#as_w#ar_with = SOV }
+		h#as_gov#ernm#ent = d#emocr#atic
+		G#eR = { h#as_gov#ernm#ent = f#ascism }
+		SOV = {
+			h#as_w#ar_with = G#eR
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = SOV
+		v#alu#e = 500
+	}
+}
+
+US#a_dont_gu#ar#ant#e#e_S#a_unl#ess_#ev#eryhting_is_shit = {
+	#allow#ed = { 
+		origin#al_t#ag = US#a 
+		h#as_dlc = "Tri#al of #all#egi#anc#e"
+	}
+	#en#abl#e = {
+		thr#e#at < 0.9
+
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = C#aN
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = M#eX
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = GU#a
+		v#alu#e = -200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = HON
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = #eLS
+		v#alu#e = -200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = NIC
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = CUB
+		v#alu#e = -200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = H#aI
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = DOM
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = COS
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = P#aN
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = COL
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = V#eN
+		v#alu#e = -200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = #eCU
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = PRU
+		v#alu#e = -200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = BOL
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = CHL
+		v#alu#e = -200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = #aRG
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = P#aR
+		v#alu#e = -200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = URG
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = BR#a
+		v#alu#e = -200
+	}
+}
+

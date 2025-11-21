@@ -1,0 +1,83 @@
+capital = 8
+
+recruit_character = SCP_Xiaoling
+recruit_character = SCP_Officer
+recruit_character = SCP_Sniper
+recruit_character = SCP_Shocker_s
+recruit_character = SCP_Shocker_j
+recruit_character = SCP_lust_college_vigilante_crew
+
+set_politics = {
+	ruling_party = succubus_system
+	last_election = "1936.1.1"
+	election_frequency = 120
+	elections_allowed = no
+}
+
+set_technology = {
+		foreign_division_tech = 1
+		bicycle_infantry = 1
+		lust_armor_tech = 1
+		lust_division_tech = 1
+		suc_lust_gas_tech = 1
+		succubus_desire_net_tech = 1
+		succubus_desire_defend_net_tech = 1
+		ship_lust_laser_gunship_tech = 1
+		ship_lust_aircraft_carrier_tech = 1
+		ship_lust_submarine_tech = 1
+		ship_succubus_optimal_design_tech = 1
+		succubus_engine_tech = 1
+		lust_industrial_improved_tech = 1
+		atomic_research = 1
+		nuclear_reactor = 1
+		experimental_rockets = 1
+		rocket_engines = 1
+		jet_engines = 1
+		lust_complex_nuclear_reactor_tech = 1
+		
+}
+
+set_research_slots = 6
+
+set_popularities = {
+	succubus_system = 100
+}
+
+set_convoys = 1000
+
+add_ideas = {
+	lust_student_union
+	lust_self_police_force
+	lust_autonomous_industry
+	succubus_tech_elite
+	suc_the_student_soldier
+	suc_lust_college_economy
+	suc_lust_college_open
+	SUC_lust_college_education_for_SCP
+	suc_lust_college_train_spirit
+}
+
+
+if = {
+	limit = {
+		has_dlc = "La Resistance"
+	}
+	create_operative_leader = {
+		name = SUC_jilvienne_name
+		GFX = GFX_portrait_SCP_student_spy
+		traits = { operative_succubus operative_linguist operative_safe_cracker operative_master_interrogator tag_operative_jilvienne }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SCP }
+		desc = SUC_jilvienne_desc
+	}
+}
+
+if = {
+	limit = {
+		has_dlc = "Together for Victory"
+	}
+	
+
+	add_to_tech_sharing_group = lust_college_tech_share
+}

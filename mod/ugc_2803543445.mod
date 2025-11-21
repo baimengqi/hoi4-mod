@@ -1,0 +1,19 @@
+version="1.12"
+tags={
+	"Balance"
+	"Chinese"
+	"Fixes"
+	"Soviet"
+}
+dependencies={
+	"人名和部队名称汉化补充"
+	"苏联-最美好的愿景"
+	"苏联国策优化"
+	"sov-3.61"
+	"日共重置：内容拓展"
+}
+name="【CA-MOD】Soviet Buff 苏联AI强化"
+picture="thumbnail.png"
+supported_version="1.16.*"
+path="D:/Game/steam/steamapps/workshop/content/394360/2803543445"
+remote_file_id="2803543445"

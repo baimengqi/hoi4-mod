@@ -1,0 +1,4129 @@
+#魅魔民族精神
+
+ideas = {
+    country = {
+        lust_update = {
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                
+            }
+        }
+
+        chaotic_government = { #混乱的政府
+            picture = generic_disjointed_gov
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = -1
+                war_support_factor = -1
+                political_power_gain = -1
+                stability_weekly = -0.05
+                war_support_weekly = -0.05
+            }
+        }
+
+        chaotic_industry = { #无序的工业
+            picture = generic_local_self_management
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                industrial_capacity_factory = -0.5
+                industrial_capacity_dockyard = -0.5
+                local_resources_factor = -0.5
+                global_building_slots_factor = -0.5
+                production_speed_buildings_factor = -0.5
+
+                research_speed_factor = -0.5
+            }
+        }
+
+        chaotic_people = { #沉迷欲望的人民
+            picture = usa_great_depression_3
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = 1.5
+                monthly_population = 1
+                conscription_factor = -0.5
+                conscription = -0.5
+            }
+        }
+
+        chaotic_army = { #不存在的军队
+            picture = tfv_can_conscription_crisis
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                army_attack_factor = -0.5
+                army_defence_factor = -0.5
+                army_speed_factor = -0.2
+                army_org_factor = -0.6
+                army_org_regain = -0.6
+            }
+        }
+
+        demo_weapon = { #恶魔武器
+            picture = succubus_demo_weapon
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                army_attack_factor = 0.2
+                army_defence_factor = -0.15
+                army_speed_factor = 0.15
+                army_org_factor = 0.12
+                army_org_regain = -0.08
+                supply_consumption_factor = 0.1
+            }
+        }
+
+        lust_device_0 = { #泄欲装置
+            picture = succubus_lust_device_0
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = 0.15
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                army_org_factor = 0.08
+                army_org_regain = 0.08
+            }
+        }
+
+        lust_device_1 = { #欲望器械
+            picture = succubus_lust_device_1
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = 0.15
+                industrial_capacity_factory = 0.25
+                industrial_capacity_dockyard = 0.25
+                production_speed_buildings_factor = 0.15
+                stability_factor = 0.2
+                war_support_factor = 0.2
+            }
+        }
+
+        succubus_empire = { #魅魔帝国
+            picture = succubus_succubus_empire
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                monthly_population = 0.5
+                conscription = 0.1
+                conscription_factor = 0.5
+                consumer_goods_factor = -0.45
+            }
+        }
+
+        lust_empire = { #欲望帝国
+            picture = succubus_lust_empire
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                monthly_population = 0.75
+                conscription = 0.2
+                conscription_factor = 0.75
+                consumer_goods_factor = -0.75
+            }
+        }
+
+        Lust_Roma_Senatus = { #欲望罗马元老院
+            picture = Lust_Roma_Senatus
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+				max_command_power = 30
+				political_power_gain = 0.8
+				political_advisor_cost_factor = -0.25
+				theorist_cost_factor = -0.25
+				military_leader_cost_factor = -0.25
+				army_attack_factor = 0.1
+				army_defence_factor = 0.1
+				army_org_factor = 0.1
+				army_morale_factor = 0.1
+				compliance_growth = 0.1
+				resistance_growth = -0.1
+				justify_war_goal_time = -0.50
+				ai_focus_aggressive_factor = 0.5
+				ai_get_ally_desire_factor = -100
+            }
+        }
+
+    	succubus_collectivized_society_anarchy = { #魅魔集体化社会
+            picture = succubus_collectivized_society_anarchy
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            cancel = {
+                AND = {
+					NOT = {has_country_leader_ideology = anarchism}
+					NOT = {has_country_leader_ideology = anarchist_communism}
+        	    }  
+	    	}
+
+            modifier = {
+	        	resistance_target = -0.2
+	        	consumer_goods_factor = -0.30
+	        	production_speed_industrial_complex_factor = 0.15
+	    	    production_speed_arms_factory_factor = 0.15
+	        	global_building_slots_factor = 0.1
+	        	industrial_capacity_factory = 0.65
+	            industrial_capacity_dockyard = 0.65
+	    	    line_change_production_efficiency_factor = 0.1
+            }
+    	}
+
+        lust_war_small = { #有限战争
+            picture = generic_pp_unity_bonus
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                generate_wargoal_tension = -0.25
+            }
+        }
+
+        lust_war_0 = { #欲望战争
+            picture = succubus_lust_war
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                generate_wargoal_tension = -0.5
+                justify_war_goal_time = -0.35
+            }
+        }
+
+        lust_war_1 = { #欲望战争
+            picture = succubus_lust_war
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                generate_wargoal_tension = -0.5
+                justify_war_goal_time = -0.5
+
+                offensive_war_stability_factor = 0.1
+            }
+        }
+
+        lust_war_2 = { #欲望战争
+            picture = succubus_lust_war
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                generate_wargoal_tension = -0.5
+                justify_war_goal_time = -0.75
+
+                offensive_war_stability_factor = 0.4
+            }
+        }
+
+        lust_research = { #欲望研究
+            picture = succubus_lust_research
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                research_speed_factor = 0.2
+                special_project_speed_factor = 0.2
+            }
+        }
+
+        lust_research_large = { #欲望研究
+            picture = succubus_lust_research
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                research_speed_factor = 0.5
+                special_project_speed_factor = 0.5
+            }
+        }
+        lust_research_project = { #欲望项目提供的短期效果
+            picture = succubus_lust_research
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                research_speed_factor = 0.5
+                production_speed_buildings_factor = 0.5
+            }
+        }
+
+        lust_is_love = { #魅魔们认为欲望的本质是求爱
+            picture = succubus_lust_research
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                compliance_growth = 0.05
+                resistance_growth = -0.15
+		        non_core_manpower = 0.05
+                opinion_gain_monthly_factor = 0.2
+                improve_relations_maintain_cost_factor = -0.2
+            }
+        }
+
+        lust_is_greed = { #魅魔们认为欲望的本质是贪婪
+            picture = succubus_lust_research
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                research_speed_factor = 0.2
+                political_power_factor = 0.2
+                army_attack_factor = 0.1
+                army_speed_factor = 0.1
+                industrial_capacity_factory = 0.1
+                production_speed_buildings_factor = 0.1
+            }
+        }
+
+        lust_is_liquid = { #魅魔们认为欲望的本质是液体狂欢
+            picture = succubus_lust_research
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+            on_add = {
+				add_to_variable = {
+					lust_add_factor = 0.1
+				}
+			}
+
+			on_remove = {
+				subtract_from_variable = {
+					lust_add_factor = 0.1
+				}
+			}
+
+            modifier = {
+                consumer_goods_factor = -0.15
+                monthly_population = 0.3
+				local_resources_factor = 0.2
+				fuel_gain_factor_from_states = 0.1
+				production_oil_factor = 0.1
+				custom_modifier_tooltip = SUC_add_lust_reserves_factor_10_tip
+            }
+        }
+
+        lust_project= { #欲望工程
+            picture = succubus_lust_project
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                industrial_capacity_factory = 0.35
+                production_speed_buildings_factor = 0.2
+            }
+        }
+
+        lust_project_large= { #欲望工程
+            picture = succubus_lust_project_large
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                industrial_capacity_factory = 0.6
+                production_speed_buildings_factor = 0.35
+            }
+        }
+
+        succubus_army = { #魅魔军队
+            picture = succubus_succubus_army
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                army_attack_factor = 0.1
+                army_defence_factor = 0.1
+                army_speed_factor = 0.05
+                army_org_factor = 0.12
+                army_org_regain = 0.12
+                supply_consumption_factor = -0.1
+                training_time_army_factor = -0.25
+            }
+        }
+
+        lust_conventional_weapon = { #欲望常规武器
+            picture = succubus_lust_conventional_weapon
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                army_infantry_attack_factor = 0.2
+                army_infantry_defence_factor = 0.15
+                army_artillery_attack_factor = 0.15
+                army_artillery_defence_factor = 0.15
+            }
+        }
+
+        lust_mobile_equipment = { #欲望机动装备
+            picture = succubus_lust_mobile_equipment
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                cavalry_attack_factor = 0.2
+                cavalry_defence_factor = 0.15
+                motorized_attack_factor	= 0.15
+                motorized_defence_factor = 0.15
+                army_armor_attack_factor = 0.15
+                army_armor_defence_factor = 0.15
+                army_speed_factor = 0.1
+            }
+        }
+
+        lust_army = { #欲望之军
+            picture = succubus_lust_army
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                army_attack_factor = 0.3
+                army_defence_factor = 0.3
+                army_speed_factor = 0.1
+                army_org_factor = 0.24
+                army_org_regain = 0.24
+                supply_consumption_factor = -0.3
+                training_time_army_factor = -0.5
+
+                experience_gain_army = 0.01
+
+                equipment_capture_factor = 0.2
+            }
+        }
+
+        #新艾可民族精神
+        unificate_lust_church = { #欢淫修会
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            consumer_goods_factor = -0.15
+            conscription = 0.02
+            compliance_growth = 0.10
+            resistance_growth = -0.05
+            war_support_factor = 0.15
+            stability_weekly = 0.01
+            army_org_factor = 0.10
+        }    
+    }
+
+        language_to_human = { #人类语言官方化
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+		non_core_manpower = 0.1
+        compliance_growth = 0.10
+        resistance_growth = -0.05
+        opinion_gain_monthly_factor = 0.2
+        improve_relations_maintain_cost_factor = -0.2
+        }    
+    }
+        language_to_succubus = { #编撰魅魔语言
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+        political_power_factor = 0.1
+        compliance_growth = -0.05
+        resistance_growth = 0.10
+        army_org_factor = 0.10
+		civilian_intel_to_others = -20.0
+		army_intel_to_others = -20.0
+		navy_intel_to_others = -20.0
+		airforce_intel_to_others = -20.0
+        enemy_operative_capture_chance_factor = 0.10
+        enemy_operative_detection_chance = 10
+        }    
+    }
+        language_to_succubus_ellie = { #统一使用魅魔语言
+        picture = language_to_succubus
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+        political_power_factor = 0.2
+        resistance_growth = 0.15
+        army_org_factor = 0.20
+		civilian_intel_to_others = -40.0
+		army_intel_to_others = -40.0
+		navy_intel_to_others = -40.0
+		airforce_intel_to_others = -40.0
+        enemy_operative_capture_chance_factor = 0.40
+        enemy_operative_detection_chance = 40
+        }
+    }
+
+
+    lust_government_no_corrupt = { #柔和的欲情政府
+    allowed = {
+        always = yes
+    }
+
+    visible = {
+        always = yes
+    }
+
+    modifier = {
+    compliance_growth = 0.05
+    resistance_growth = -0.15
+    stability_weekly = 0.03
+    consumer_goods_factor = -0.15
+    enemy_operative_capture_chance_factor = 0.10
+    enemy_operative_detection_chance = 10
+    }    
+}
+        succubus_constitution_0 = { #欲望宪法——适应期
+        picture = HUN_treaty_of_triannon
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+			stability_factor = -0.5
+			war_support_factor = -0.3
+			industrial_capacity_factory = -0.2
+			industrial_capacity_dockyard = -0.2
+			production_speed_buildings_factor = -0.25
+			political_power_factor = 0.20
+        }    
+    }
+        succubus_constitution_1 = { #欲望宪法——稳定期
+        picture = HUN_treaty_of_triannon
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+			stability_factor = 0.3
+			war_support_factor = 0.2
+			industrial_capacity_factory = 0.2
+			industrial_capacity_dockyard = 0.2
+			production_speed_buildings_factor = 0.25
+			political_power_factor = 0.30
+        }    
+    }
+        succubus_constitution_d = { #欲望宪法——魅魔民主
+        picture = HUN_treaty_of_triannon
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+			stability_factor = 0.3
+			war_support_factor = 0.2
+			industrial_capacity_factory = 0.2
+			industrial_capacity_dockyard = 0.2
+			production_speed_buildings_factor = 0.25
+			political_power_factor = 0.30
+			trade_opinion_factor = 0.35
+			compliance_growth = 0.15
+        }    
+    }
+        succubus_constitution_i = { #欲望宪法——魅魔仁君
+        picture = HUN_treaty_of_triannon
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+			stability_factor = 0.3
+			war_support_factor = 0.2
+			industrial_capacity_factory = 0.2
+			industrial_capacity_dockyard = 0.2
+			production_speed_buildings_factor = 0.25
+			political_power_factor = 0.30
+			non_core_manpower = 0.15
+			compliance_growth = 0.10
+        }    
+    }
+        succubus_lust_diplomatic_corps = { #淫荡的外交团
+        picture = ROM_king_carol_ii_hedonist
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            opinion_gain_monthly_factor = 0.2
+            improve_relations_maintain_cost_factor = -0.3
+		    send_volunteers_tension = -0.2
+		    request_lease_tension = -0.2
+            #generate_wargoal_tension = -0.2
+            #justify_war_goal_time = -0.15
+        }    
+    }
+
+    suc_first_lust_internet_masturbation_show = { #首次欲联网大自慰演出
+        picture = ROM_king_carol_ii_hedonist
+        allowed = {
+            always = yes
+        }
+        visible = {
+            always = yes
+        }
+        modifier = {
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+			production_speed_buildings_factor = 0.2
+			political_power_factor = 0.30
+			non_core_manpower = 0.2
+			compliance_growth = 0.40
+        }
+    }
+
+
+        succubus_maid_spy_0 = { #魅魔内务女仆团——机构初创
+        picture = succubus_maid_spy_idea
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            political_power_factor = 0.25
+            agency_upgrade_time = -0.25
+            operative_slot = 1
+
+            intel_network_gain_factor = 0.05
+            new_operative_slot_bonus = 1
+        }    
+    }
+        succubus_maid_spy_1 = { #魅魔内务女仆团——传播专家
+        picture = succubus_maid_spy_idea
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        rule = {
+			can_boost_other_ideologies = yes
+		}
+
+        modifier = {
+            political_power_factor = 0.25
+            agency_upgrade_time = -0.25
+            operative_slot = 1
+
+            propaganda_mission_factor = 0.25
+            boost_ideology_mission_factor = 0.25
+            
+            intel_network_gain_factor = 0.15
+            new_operative_slot_bonus = 2
+        }    
+    }
+        succubus_maid_spy_2 = { #魅魔内务女仆团——渗透专家
+        picture = succubus_maid_spy_idea
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        rule = {
+			can_boost_other_ideologies = yes
+		}
+
+        modifier = {
+            political_power_factor = 0.25
+            agency_upgrade_time = -0.25
+            operative_slot = 2
+
+            propaganda_mission_factor = 0.25
+            boost_ideology_mission_factor = 0.25
+
+            own_operative_capture_chance_factor = -0.25
+            own_operative_detection_chance = -25
+            intel_network_gain_factor = 0.25
+            new_operative_slot_bonus = 2
+        }    
+    }
+        succubus_to_the_world = { #魅魔之于世界——魅魔是民心所向
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            send_volunteer_size = 10
+            send_volunteers_tension = -0.4
+            lend_lease_tension = -0.4
+            request_lease_tension = -0.2
+            join_faction_tension = -0.2
+            generate_wargoal_tension = -0.1
+            justify_war_goal_time = -0.10
+            guarantee_tension = -0.4
+        }    
+    }
+    succubus_cruciata_frenzy = { #欲望圣战狂热
+    picture = succubus_lust_empire
+    allowed = {
+        always = yes
+    }
+
+    visible = {
+        always = yes
+    }
+
+    modifier = {
+		stability_factor = 0.5
+		war_support_factor = 0.5
+		army_org_regain = 0.5
+        army_org_factor = 0.3
+		spotting_chance = 0.5
+		industrial_capacity_factory = 1.00
+		production_factory_efficiency_gain_factor = 1.00
+        naval_damage_factor = 0.2
+        land_reinforce_rate = 0.50
+		conscription = 0.10
+        weekly_manpower = 2000
+        monthly_population = 0.3
+        supply_node_range = 0.3
+        amphibious_invasion = 0.2
+        invasion_preparation = -0.6
+        naval_defense_factor = 0.2
+    }    
+}
+
+        happiness_plan = { #“幸福”发展计划
+        picture = generic_pp_unity_bonus
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            consumer_goods_factor = 0.60
+            research_speed_factor = 0.5
+            production_speed_buildings_factor = 0.5
+            industrial_capacity_factory = 0.40
+        }    
+    }
+
+    succubus_eiko_special_industries_0 = { #风俗店支柱产业
+        picture = succubus_eiko_special_industries
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            political_power_factor = 0.2
+            opinion_gain_monthly_factor = 0.1
+            conscription = -0.02
+            war_support_factor = -0.01
+            monthly_population = 0.2
+            trade_opinion_factor = 0.10
+        }    
+    }
+
+    succubus_eiko_special_industries_1 = { #受欢迎的魅魔产业
+        picture = succubus_eiko_special_industries
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            political_power_factor = 0.3
+            opinion_gain_monthly_factor = 0.2
+            conscription = -0.03
+            war_support_factor = -0.02
+            monthly_population = 0.2
+            trade_opinion_factor = 0.20
+        }    
+    }
+
+    succubus_eiko_special_industries_2 = { #国际乱交场
+        picture = succubus_eiko_special_industries
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            political_power_factor = 0.4
+            opinion_gain_monthly_factor = 0.3
+            conscription = -0.05
+            war_support_factor = -0.02
+            monthly_population = 0.4
+            trade_opinion_factor = 0.40
+        }    
+    }
+
+    succubus_eiko_grace_0 = { #给予人类的恩情——枕边谈话
+        picture = succubus_to_the_human
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            consumer_goods_factor = 0.15
+			stability_weekly_factor = 0.02
+			compliance_growth = 0.10
+			resistance_growth = -0.05
+        }    
+    }
+
+    succubus_eiko_grace_1 = { #给予人类的恩情——普遍教育
+        picture = succubus_to_the_human
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            consumer_goods_factor = 0.30
+			stability_weekly_factor = 0.02
+			compliance_growth = 0.15
+			resistance_growth = -0.10
+            research_speed_factor = 0.4
+        }    
+    }
+
+    succubus_eiko_grace_2 = { #给予人类的恩情——充分就业
+        picture = succubus_to_the_human
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            consumer_goods_factor = 0.30
+			stability_weekly_factor = 0.04
+			compliance_growth = 0.25
+			resistance_growth = -0.20
+            research_speed_factor = 0.4
+            production_speed_buildings_factor = 0.4
+            industrial_capacity_factory = 0.30
+            required_garrison_factor = -0.10
+            resistance_damage_to_garrison = -0.05
+        }    
+    }
+
+    succubus_to_the_human = { #魅魔之于人类——我们紧密相连
+        picture = succubus_to_the_human
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            consumer_goods_factor = 0.30
+			stability_weekly_factor = 0.04
+			compliance_growth = 0.30
+			resistance_growth = -0.30
+            research_speed_factor = 0.5
+            production_speed_buildings_factor = 0.5
+            industrial_capacity_factory = 0.40
+            required_garrison_factor = -0.20
+            resistance_damage_to_garrison = -0.10
+            non_core_manpower = 0.05
+            drift_defence_factor = 0.3
+            foreign_subversive_activites = -0.5
+        }    
+    }
+    
+        interracial_equality_0 = { #异族公民权
+        picture = interracial_equality
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+               
+                conscription = 0.025
+                army_core_attack_factor = 0.15
+                army_core_defence_factor = 0.15
+               
+            }    
+        }
+        interracial_equality_1 = { #异族传统同化
+        picture = interracial_equality
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            
+            conscription = 0.05
+            army_core_attack_factor = 0.2
+            army_core_defence_factor = 0.2
+           
+        }    
+    }
+    interracial_equality_2 = { #异族合作兵团
+    picture = interracial_equality
+    allowed = {
+        always = yes
+    }
+
+    visible = {
+        always = yes
+    }
+
+    modifier = {
+       
+        conscription = 0.10
+        resistance_target_on_our_occupied_states = 0.8
+        compliance_growth_on_our_occupied_states = -1
+        casualty_trickleback = 0.25
+		experience_loss_factor = -0.25
+        
+        army_core_attack_factor = 0.2
+        army_core_defence_factor = 0.2
+
+
+
+    }    
+}
+        succubus_to_succubus = { #魅魔之于彼此——这份感情怎会远超欲望？
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+        }    
+    }
+        succubus_back_to_chaos = { #魅魔将回到混乱
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+        }    
+    }
+
+        #爱莉线民族精神
+        imprison_eiko = { #被囚禁的艾可
+        picture = imprison_eiko
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = -0.5
+                war_support_factor = 0.25
+                stability_weekly = -0.01
+            }
+        }
+        military_succubus_diplomacy = { #军国化魅魔外交
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        modifier = {
+            send_volunteer_size = 10
+            send_volunteers_tension = -0.4
+            lend_lease_tension = -0.4
+            request_lease_tension = -0.2
+            join_faction_tension = -0.1
+            generate_wargoal_tension = -0.3
+            justify_war_goal_time = -0.4
+            guarantee_tension = -0.4
+        }    
+    }
+        military_system = { #军国制度
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                conscription = 0.05
+                war_support_factor = 0.1
+            }
+        }
+
+        autocracy_ellie = { #爱莉专制
+            allowed = {
+                always = yes
+            }
+
+            on_add = {
+                add_to_variable = {
+                    lust_add_factor = 0.15
+                }
+            }
+
+            on_remove = {
+                subtract_from_variable = {
+                    lust_add_factor = 0.15
+                }
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                custom_modifier_tooltip = SUC_add_lust_reserves_factor_15_tip
+                stability_factor = -0.10
+            }          
+        }
+
+        livestock_human = { #家畜：人类
+        picture = livestock_human
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.15
+
+                conscription = -0.025
+                army_attack_factor = 0.10
+                army_defence_factor = 0.10
+                compliance_growth = -0.75
+                resistance_growth = 0.35
+                # conscription = 0.05
+            }    
+        }
+
+        succubus_great_cleaning = { #大清洗
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                army_org_factor = -0.75
+                political_power_factor = -0.5
+            }    
+        }   
+
+        power_of_eiko_0 = { #艾可的协助
+        picture = succubus_lust_spy_idea
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                political_power_factor = 0.25
+                agency_upgrade_time = -0.25
+                operative_slot = 1
+				new_operative_slot_bonus = 1
+            }    
+        }
+
+        power_of_eiko_1 = { #艾可的合作
+        picture = succubus_lust_spy_idea
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            rule = {
+				can_boost_other_ideologies = yes
+			}
+
+            modifier = {
+                political_power_factor = 0.25
+                agency_upgrade_time = -0.25
+                operative_slot = 1
+
+                enemy_operative_capture_chance_factor = 0.25
+                enemy_operative_detection_chance = 25
+				new_operative_slot_bonus = 2
+            }  
+        }
+
+        power_of_eiko_2 = { #艾可的权力
+        picture = succubus_lust_spy_idea
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            rule = {
+				can_boost_other_ideologies = yes
+			}
+
+            modifier = {
+                political_power_factor = 0.25
+                agency_upgrade_time = -0.25
+                operative_slot = 2
+
+                enemy_operative_capture_chance_factor = 0.25
+                enemy_operative_detection_chance = 25
+
+                own_operative_capture_chance_factor = -0.25
+                own_operative_detection_chance = -25
+				new_operative_slot_bonus = 2
+            }  
+        }
+
+
+        power_of_damian_0 = { #达米安的协助
+        picture = succubus_lust_spy_idea
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                political_power_factor = 0.10
+                agency_upgrade_time = -0.35
+                operative_slot = 1
+				new_operative_slot_bonus = 1
+                
+                target_sabotage_factor = 0.15
+                operation_coordinated_strike_outcome = 0.5
+            }    
+        }
+
+        power_of_damian_1 = { #政治忠诚审查
+        picture = succubus_lust_spy_idea
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            rule = {
+				can_boost_other_ideologies = yes
+			}
+
+            modifier = {
+                political_power_factor = 0.20
+                agency_upgrade_time = -0.35
+                operative_slot = 1
+
+                target_sabotage_factor = 0.15
+                operation_coordinated_strike_outcome = 0.5
+
+                enemy_operative_capture_chance_factor = 0.25
+                enemy_operative_detection_chance = 25
+				new_operative_slot_bonus = 2
+            }  
+        }
+
+        power_of_damian_2 = { #眼线无孔不入
+        picture = succubus_lust_spy_idea
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            rule = {
+				can_boost_other_ideologies = yes
+			}
+
+            modifier = {
+                political_power_factor = 0.30
+                agency_upgrade_time = -0.35
+                operative_slot = 2
+
+                target_sabotage_factor = 0.15
+                operation_coordinated_strike_outcome = 0.5
+
+                enemy_operative_capture_chance_factor = 0.25
+                enemy_operative_detection_chance = 25
+
+                own_operative_capture_chance_factor = -0.25
+                own_operative_detection_chance = -25
+				new_operative_slot_bonus = 2
+            }  
+        }
+
+
+        education_succubusfy_ellie = { #魅魔化教育
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                research_speed_factor = 0.5
+                political_power_factor = -0.05
+                consumer_goods_factor = 0.15
+            }    
+        }
+
+        succubus_and_human_ellie_0 = { #人类意识更改
+        picture = succubus_and_human_ellie_0
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                compliance_growth = 0.10
+                resistance_growth = -0.10
+                production_speed_buildings_factor = 0.4
+                industrial_capacity_factory = 0.20
+                required_garrison_factor = -0.20
+                resistance_damage_to_garrison = -0.10
+                non_core_manpower = 0.05
+                drift_defence_factor = 0.2
+                foreign_subversive_activites = -0.4
+            }    
+        }
+        succubus_and_human_ellie_1 = { #魅魔至高无上
+        picture = succubus_and_human_ellie_1
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                compliance_growth = 0.20
+                resistance_growth = -0.20
+                production_speed_buildings_factor = 0.4
+                industrial_capacity_factory = 0.30
+                required_garrison_factor = -0.20
+                resistance_damage_to_garrison = -0.20
+                non_core_manpower = 0.15
+                drift_defence_factor = 0.3
+                foreign_subversive_activites = -0.5
+            }    
+        }
+        succubus_and_human_ellie_2 = { #女帝的后宫与女帝的奴仆
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                compliance_growth = 0.30
+                resistance_growth = -0.30
+                production_speed_buildings_factor = 0.5
+                industrial_capacity_factory = 0.40
+                required_garrison_factor = -0.20
+                resistance_damage_to_garrison = -0.20
+                non_core_manpower = 0.15
+                drift_defence_factor = 0.3
+                foreign_subversive_activites = -0.5
+            }    
+        }
+        
+        livestock_lust_human_0 = { #家畜：人类——欲望改造
+        picture = livestock_human
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.30
+
+                conscription = -0.010
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+
+                compliance_growth = -0.5
+                resistance_growth = 0.25
+                # conscription = 0.05
+            }    
+        }
+
+        livestock_lust_human_1 = { #家畜：人类——裸体改造
+        picture = livestock_human
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.45
+
+                conscription = -0.010
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+
+                compliance_growth = -0.25
+                resistance_growth = 0.15
+                # conscription = 0.05
+            }    
+        }
+
+        livestock_lust_human_2 = { #家畜：人类——骑乘国度
+        picture = livestock_human
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.45
+
+                conscription = -0.01
+                army_attack_factor = 0.25
+                army_defence_factor = 0.25
+
+                resistance_growth = 0.05
+                # conscription = 0.05
+
+                monthly_population = -0.05
+                cavalry_attack_factor = 0.35
+                cavalry_defence_factor = 0.35
+            }    
+        }
+        
+        succubus_M = { #M
+        picture = succubus_S_and_M
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                monthly_population = -0.10
+                stability_factor = 0.1
+                consumer_goods_factor = -0.15
+                army_defence_factor = 0.15
+            }
+        }
+
+        succubus_S = { #S
+        picture = succubus_S_and_M
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                monthly_population = -0.10
+                war_support_factor = 0.1
+                consumer_goods_factor = -0.15
+                army_attack_factor = 0.15
+            }
+        }
+
+        succubus_SM = { #SM
+        picture = succubus_S_and_M
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                monthly_population = -0.15
+                stability_factor = 0.15
+                war_support_factor = 0.15
+                consumer_goods_factor = -0.3
+                army_attack_factor = 0.2
+                army_defence_factor = 0.2
+            }
+        }        
+        
+        ranking_system_0 = { #等级制度
+        picture = ranking_system
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.15
+
+                conscription = -0.025
+                army_core_attack_factor = 0.15
+                army_core_defence_factor = 0.15
+                army_attack_factor = -0.15
+                army_defence_factor = -0.15
+
+                compliance_growth = -0.5
+                resistance_growth = 0.25
+                # conscription = 0.05
+            }    
+        }
+
+        ranking_system_1 = { #等级制度——以外治畜
+        picture = ranking_system
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.15
+
+                conscription = -0.01
+                army_core_attack_factor = 0.15
+                army_core_defence_factor = 0.15
+                army_attack_factor = -0.15
+                army_defence_factor = -0.15
+
+                compliance_growth = -0.35
+                resistance_growth = 0.15
+                # conscription = 0.05
+            }    
+        }
+
+        ranking_system_1b = { #等级制度——奴隶隔离
+        picture = ranking_system
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.15
+
+                conscription = -0.025
+                army_core_attack_factor = 0.20
+                army_core_defence_factor = 0.20
+                army_attack_factor = -0.20
+                army_defence_factor = -0.20
+
+                compliance_growth = -0.35
+                resistance_growth = 0.20
+                
+                resistance_growth_on_our_occupied_states = 0.10
+                training_time_army_factor = -0.10
+                # conscription = 0.05
+            }    
+        }
+
+        ranking_system_2 = { #等级制度——养育触手
+        picture = ranking_system
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.30
+
+                conscription = -0.01
+                army_core_attack_factor = 0.15
+                army_core_defence_factor = 0.15
+                army_attack_factor = -0.15
+                army_defence_factor = -0.15
+
+                compliance_growth = -0.25
+                resistance_growth = 0.10
+                # conscription = 0.05
+            }    
+        }
+
+        ranking_system_2b = { #等级制度——奴役触手
+        picture = ranking_system
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.30
+
+                conscription = -0.025
+                army_core_attack_factor = 0.25
+                army_core_defence_factor = 0.25
+                army_attack_factor = -0.20
+                army_defence_factor = -0.20
+
+                compliance_growth = -0.20
+                resistance_growth = 0.25
+                
+                resistance_growth_on_our_occupied_states = 0.20
+                training_time_army_factor = -0.20
+                # conscription = 0.05
+            }    
+        }
+
+        ranking_system_3 = { #等级制度——供给血族
+        picture = ranking_system
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.30
+
+                conscription = -0.02
+                army_core_attack_factor = 0.15
+                army_core_defence_factor = 0.15
+                # conscription = 0.05
+            }    
+        }
+
+        ranking_system_3b = { #等级制度——血族特权
+        picture = ranking_system
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                consumer_goods_factor = -0.15
+
+                conscription = -0.02
+                army_core_attack_factor = 0.30
+                army_core_defence_factor = 0.30
+                army_attack_factor = -0.10
+                army_defence_factor = -0.10
+
+                compliance_growth = -0.10
+                resistance_growth = 0.20
+                
+                resistance_growth_on_our_occupied_states = 0.30
+                training_time_army_factor = -0.25
+                # conscription = 0.05
+            }    
+        }
+
+        #这里是战败线民族精神
+        succubus_captial_treaty_0 = { #（首都名）条约
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                set_rule = {
+                    can_not_declare_war = yes
+                }
+                country_lock_all_division_template = yes
+            }
+
+            modifier = {
+                industrial_capacity_factory = -0.5
+                custom_modifier_tooltip = SUC_army_restrictions_mobilization_law
+            }
+
+            on_remove = {
+                set_rule = {
+                    can_not_declare_war = no
+                }
+                country_lock_all_division_template = no
+            }
+        }
+
+        succubus_captial_treaty_1 = { #战败条约
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                set_rule = {
+                    can_not_declare_war = yes
+                }
+                country_lock_all_division_template = yes
+            }
+
+            modifier = {
+                industrial_capacity_factory = -0.5
+                custom_modifier_tooltip = SUC_army_restrictions_mobilization_law
+            }
+
+            on_remove = {
+                set_rule = {
+                    can_not_declare_war = no
+                }
+                country_lock_all_division_template = no
+            }
+        }
+
+        succubus_captial_treaty_2 = { #战败条约
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                set_rule = {
+                    can_not_declare_war = yes
+                }
+                country_lock_all_division_template = yes
+            }
+
+            modifier = {
+                custom_modifier_tooltip = SUC_army_restrictions_mobilization_law
+            }
+
+            on_remove = {
+                set_rule = {
+                    can_not_declare_war = no
+                }
+                country_lock_all_division_template = no
+            }
+        }
+
+        
+        succubus_captial_treaty_3 = { #战败条约
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                set_rule = {
+                    can_not_declare_war = yes
+                }
+            }
+
+            modifier = {
+                custom_modifier_tooltip = SUC_army_restrictions_mobilization_law_remove
+            }
+
+            on_remove = {
+                set_rule = {
+                    can_not_declare_war = no
+                }
+            }
+        }
+
+        succubus_war_reparations_out = { #战争赔款
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                political_power_gain = -0.5
+                consumer_goods_factor = 1.20
+            }
+        }
+
+        succubus_war_reparations_outer = { #战争赔款
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                political_power_gain = -0.25
+                consumer_goods_factor = 0.5
+            }
+        }
+
+        succubus_war_reparations_in = { #战争赔款
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                political_power_gain = 0.1
+                consumer_goods_factor = -0.15
+            }
+        }
+
+        succubus_secret_army_0 = { #魅魔人畜无害
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                conscription = 0.05
+            }
+        }
+
+        special_military_operations_0 = {
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = 0.5
+                ai_get_ally_desire_factor = -1000
+                ai_join_ally_desire_factor = -1000
+            }
+        }
+
+        special_military_operations_1 = {
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = 0.25
+                ai_call_ally_desire_factor = -1000
+                ai_get_ally_desire_factor = -1000
+                ai_join_ally_desire_factor = -1000
+            }
+        }
+
+        establishment_of_succubus_masturbation_0 = {
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                army_attack_factor = -1
+                army_core_attack_factor = 2
+                army_defence_factor = -1
+                army_core_defence_factor = 2
+
+                conscription = 0.05
+                land_reinforce_rate = -0.1
+                combat_width_factor = -0.05
+            }
+        }
+
+        establishment_of_succubus_masturbation_1 = {
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                conscription = 0.05
+                land_reinforce_rate = -0.1
+                combat_width_factor = -0.10
+            }
+        }
+
+        establishment_of_succubus_masturbation_2 = {
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                conscription = 0.1
+                land_reinforce_rate = 0.1
+                combat_width_factor = -0.15
+            }
+        }
+
+        succubus_company_0 = { #接触魅魔精液委员会
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = 0.05
+            }
+
+            targeted_modifier = {
+                tag = SUC
+                
+                cic_to_target_factor = 0.025
+                mic_to_target_factor = 0.025
+            }
+        }
+        
+        succubus_company_1 = { #魅魔精液委员会依赖度：低
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = 0.10
+            }
+
+            targeted_modifier = {
+                tag = SUC
+                
+                cic_to_target_factor = 0.1
+                mic_to_target_factor = 0.1
+            }
+        }
+        
+        succubus_company_2 = { #魅魔精液委员会依赖度：中
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = 0.15
+            }
+
+            targeted_modifier = {
+                tag = SUC
+                
+                cic_to_target_factor = 0.25
+                mic_to_target_factor = 0.25
+            }
+        }
+        
+        succubus_company_3 = { #魅魔精液委员会依赖度：沉迷
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = 0.25
+            }
+
+            targeted_modifier = {
+                tag = SUC
+                
+                cic_to_target_factor = 0.75
+                mic_to_target_factor = 0.75
+            }
+        }
+
+        succubus_use_more_trade = {
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                cic_construction_boost = 10
+            }
+        }
+
+        succubus_international_security_0 = { # 魅魔安保服务
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                conscription_factor = -0.1
+                power_balance_weekly = 0.01
+            }
+        }
+
+        succubus_international_security_1 = { # 魅魔外派服务
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            rule = {
+                can_send_volunteers = yes
+            }
+            
+            modifier = {
+                conscription_factor = -0.15
+                power_balance_weekly = 0.015
+                send_volunteers_tension = -0.5
+            }
+        }
+
+        succubus_international_security_2 = { # 魅魔私人定制
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            rule = {
+                can_send_volunteers = yes
+            }
+            
+            modifier = {
+                conscription_factor = -0.2
+                power_balance_weekly = 0.02
+                send_volunteers_tension = -0.5
+                
+                operative_slot = 1
+                own_operative_detection_chance = -10
+                intel_network_gain_factor = 0.15
+            }
+        }
+
+        succubus_international_security_3 = { # 特别性动队
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            rule = {
+                can_send_volunteers = yes
+            }
+            
+            modifier = {
+                power_balance_weekly = 0.025
+                send_volunteers_tension = -0.5
+                
+                operative_slot = 2
+                own_operative_detection_chance = -20
+                intel_network_gain_factor = 0.25
+
+                send_volunteer_divisions_required = -1
+                send_volunteer_size = 24
+            }
+        }
+
+        succubus_time_is_money = { # 时间就是金钱
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                army_morale_factor = -0.05
+                army_org_factor = -0.05
+                combat_width_factor = -0.25
+            }
+        }
+
+        succubus_company_public_serve = { # 公共巡演  
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = 0.1
+                war_support_factor = -0.05
+            }
+
+            targeted_modifier = {
+                tag = SUC
+
+                extra_trade_to_target_factor = 0.25
+                generate_wargoal_tension_against = 0.5
+            }
+        }
+
+        succubus_company_leader_serve = { # 侍奉政客
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                political_power_factor = 0.25
+                stability_factor = 0.10
+            }
+
+            targeted_modifier = {
+                tag = SUC
+                
+                cic_to_target_factor = 0.1
+                mic_to_target_factor = 0.1
+            }
+        }
+
+        succubus_company_army_serve = { # 调教军队
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                army_org_factor = -0.1
+                army_attack_factor = -0.1
+                army_defence_factor = -0.1
+                army_core_attack_factor = 0.2
+                army_core_defence_factor = 0.2
+            }
+
+            targeted_modifier = {
+                tag = SUC
+                
+                cic_to_target_factor = 0.15
+                mic_to_target_factor = 0.15
+            }
+        }
+        
+        succubus_company_country_serve = { # 俘虏国家
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_weekly = 0.01
+                war_support_weekly = -0.01
+            }
+
+            targeted_modifier = {
+                tag = SUC
+                
+                cic_to_target_factor = 0.5
+                mic_to_target_factor = 0.5
+            }
+        }
+
+        succubus_international_company_0 = { # 脱下胖次加油“做”
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+            
+            modifier = {
+                industrial_factory_donations = 5
+                military_factory_donations = 5
+            }
+        }
+
+        succubus_international_company_1 = { # 国际性交易公司
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+            
+            modifier = {
+                industrial_factory_donations = 10
+                military_factory_donations = 10
+                custom_modifier_tooltip = succubus_international_company_tooltip
+            }
+        }
+
+        succubus_international_sex_market_0 = { # 魅魔风俗，走向世界
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+            
+            modifier = {
+                cic_construction_boost = 0.2
+                cic_construction_boost_factor = 0.1
+            }
+        }
+
+        succubus_international_sex_market_1 = { # 粉色广告，家喻户晓
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+            
+            modifier = {
+                cic_construction_boost = 0.5
+                cic_construction_boost_factor = 0.25
+            }
+        }
+
+        succubus_international_sex_market_2 = { # 头牌艾可，享誉全球
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+            
+            modifier = {
+                cic_construction_boost = 1
+                cic_construction_boost_factor = 0.5
+            }
+        }
+
+        succubus_lust_port_0 = { # 此路是我开，留下买路财
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+            
+            modifier = {
+                political_power_gain = 0.5
+                production_speed_buildings_factor = 0.25
+            }
+        }
+
+        succubus_lust_port_1 = { # 此穴是我开，留下插入精
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+            
+            modifier = {
+                political_power_gain = 0.5
+                production_speed_buildings_factor = 0.25
+                weekly_manpower = 10000
+                monthly_population = 0.5
+            }
+        }
+
+        succubus_company_eiko_0 = { # 艾可：大家的头牌
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+            
+            modifier = {
+                extra_trade_to_overlord_factor = 1
+                cic_to_overlord_factor = 0.5
+                mic_to_overlord_factor = 0.5
+            }
+        }
+
+        succubus_company_eiko_1 = { # 艾可：永远的头牌
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+            
+            modifier = {
+                extra_trade_to_overlord_factor = 1.5
+                cic_to_overlord_factor = 0.75
+                mic_to_overlord_factor = 0.75
+            }
+        }
+        
+        #这里是海军民族精神
+        succubus_navy_0 = { #深海知识
+            picture = succubus_succubus_navy
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            research_bonus = {
+                naval_equipment = 0.20
+                naval_doctrine = 0.15
+            }
+        }
+
+        succubus_navy_1 = { #魅魔海军    
+            picture = succubus_succubus_navy
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            research_bonus = {
+                naval_equipment = 0.20
+                naval_doctrine = 0.15
+            }
+
+            modifier = {
+                experience_gain_navy_factor = 0.2
+                experience_gain_navy_unit_factor = 0.2
+
+				navy_leader_start_attack_level = 1
+				navy_leader_start_defense_level = 1
+				navy_leader_start_maneuvering_level = 1
+				navy_leader_start_coordination_level = 1
+            }
+        }
+
+        succubus_navy_2 = { #魅魔海军（触手人）
+            picture = succubus_succubus_navy
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                add_to_variable = {
+                    lust_add_factor = 0.05
+                }
+            }
+
+            on_remove = {
+                subtract_from_variable = {
+                    lust_add_factor = 0.05
+                }
+            }
+
+            research_bonus = {
+                naval_equipment = 0.20
+                naval_doctrine = 0.15
+            }
+
+            modifier = {
+                experience_gain_navy_factor = 0.2
+                experience_gain_navy_unit_factor = 0.2
+
+				navy_leader_start_attack_level = 1
+				navy_leader_start_defense_level = 1
+				navy_leader_start_maneuvering_level = 1
+				navy_leader_start_coordination_level = 1
+
+                navy_fuel_consumption_factor = -0.2
+
+                #supply_consumption_factor
+
+                custom_modifier_tooltip = SUC_add_lust_reserves_factor_5_tip
+                #industrial_capacity_dockyard = 0.25
+            }
+        }
+
+        succubus_navy_3 = { #魅魔海军（触手魅魔）
+            picture = succubus_succubus_navy
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                add_to_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+
+            on_remove = {
+                subtract_from_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+
+            research_bonus = {
+                naval_equipment = 0.20
+                naval_doctrine = 0.15
+            }
+
+            modifier = {
+                experience_gain_navy_factor = 0.2
+                experience_gain_navy_unit_factor = 0.2
+
+				navy_leader_start_attack_level = 1
+				navy_leader_start_defense_level = 1
+				navy_leader_start_maneuvering_level = 1
+				navy_leader_start_coordination_level = 1
+
+                navy_fuel_consumption_factor = -0.2
+                navy_max_range_factor = 0.2
+                
+                custom_modifier_tooltip = SUC_add_lust_reserves_factor_10_tip
+                #industrial_capacity_dockyard = 0.5
+            }
+        }
+
+        ocean_tentacle_0 = {
+            picture = succubus_ocean_tentacle
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                add_to_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+
+            on_remove = {
+                subtract_from_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+            
+            equipment_bonus = {
+				submarine = {
+                    sub_detection = 0.2
+					sub_visibility = -0.4 
+                    instant = yes
+				}
+
+                screen_ship = {
+                    sub_detection = 0.2
+                    sub_attack = 0.2
+                    instant = yes
+                }
+			}
+
+            modifier = {
+                
+                custom_modifier_tooltip = SUC_add_lust_reserves_factor_10_tip
+                #industrial_capacity_dockyard = 0.5
+            }
+        }
+
+        ocean_tentacle_1 = { #触手造船厂    
+            picture = succubus_ocean_tentacle
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                add_to_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+
+            on_remove = {
+                subtract_from_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+            
+            equipment_bonus = {
+				submarine = {
+                    sub_detection = 0.2
+					sub_visibility = -0.4 
+                    instant = yes
+				}
+
+                screen_ship = {
+                    sub_detection = 0.2
+                    sub_attack = 0.2
+                    instant = yes
+                }
+			}
+
+            modifier = {
+                industrial_capacity_dockyard = 0.15
+
+                custom_modifier_tooltip = SUC_add_lust_reserves_factor_10_tip
+                #industrial_capacity_dockyard = 0.5
+            }
+        }
+
+        ocean_tentacle_2 = { #触手造船厂（优秀改装）
+            picture = succubus_ocean_tentacle
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                add_to_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+
+            on_remove = {
+                subtract_from_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+            
+            equipment_bonus = {
+				submarine = {
+                    sub_detection = 0.2
+					sub_visibility = -0.4 
+                    instant = yes
+				}
+
+                screen_ship = {
+                    sub_detection = 0.2
+                    sub_attack = 0.2
+                    instant = yes
+                }
+			}
+
+            modifier = {
+                industrial_capacity_dockyard = 0.15
+
+                refit_ic_cost = -0.2
+                refit_speed = 0.2
+
+                custom_modifier_tooltip = SUC_add_lust_reserves_factor_10_tip
+                #industrial_capacity_dockyard = 0.5
+            }
+        }
+
+        ocean_tentacle_3 = { #触手造船厂（触手融合）
+            picture = succubus_ocean_tentacle
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                add_to_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+
+            on_remove = {
+                subtract_from_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+            
+            equipment_bonus = {
+				submarine = {
+                    sub_detection = 0.2
+					sub_visibility = -0.4 
+                    instant = yes
+				}
+
+                screen_ship = {
+                    sub_detection = 0.2
+                    sub_attack = 0.2
+                    instant = yes
+                }
+			}
+
+            modifier = {
+                industrial_capacity_dockyard = 0.15
+
+                refit_ic_cost = -0.3
+                refit_speed = 0.3
+
+                navy_max_range_factor = 0.1
+
+                custom_modifier_tooltip = SUC_add_lust_reserves_factor_10_tip
+                #industrial_capacity_dockyard = 0.5
+            }
+        }
+
+        ocean_tentacle_4 = { #触手造船厂（触手之船）
+            picture = succubus_ocean_tentacle
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                add_to_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+
+            on_remove = {
+                subtract_from_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+            
+            equipment_bonus = {
+				submarine = {
+                    sub_detection = 0.2
+                    torpedo_attack = 0.2
+					sub_visibility = -0.4 
+                    instant = yes
+				}
+
+                screen_ship = {
+                    sub_detection = 0.2
+                    sub_attack = 0.2
+                    build_cost_ic = -0.1
+                    instant = yes
+                }
+
+                capital_ship = {
+                    build_cost_ic = -0.1
+                    instant = yes
+                }
+			}
+
+            modifier = {
+                industrial_capacity_dockyard = 0.4
+
+                refit_ic_cost = -0.3
+                refit_speed = 0.3
+
+                navy_max_range_factor = 0.1
+
+                custom_modifier_tooltip = SUC_add_lust_reserves_factor_10_tip
+                #industrial_capacity_dockyard = 0.5
+            }
+        }
+
+        ocean_tentacle_5 = { #触手造船厂（海军扩张）
+            picture = succubus_ocean_tentacle
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            on_add = {
+                add_to_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+
+            on_remove = {
+                subtract_from_variable = {
+                    lust_add_factor = 0.1
+                }
+            }
+            
+            equipment_bonus = {
+                submarine = {
+                    sub_detection = 0.2
+                    torpedo_attack = 0.2
+					sub_visibility = -0.4 
+                    instant = yes
+				}
+
+                screen_ship = {
+                    sub_detection = 0.2
+                    sub_attack = 0.2
+                    build_cost_ic = -0.1
+                    instant = yes
+                }
+
+                capital_ship = {
+                    build_cost_ic = -0.1
+                    instant = yes
+                }
+			}
+
+            modifier = {
+                industrial_capacity_dockyard = 0.6
+
+                refit_ic_cost = -0.3
+                refit_speed = 0.3
+
+                navy_max_range_factor = 0.1
+
+                custom_modifier_tooltip = SUC_add_lust_reserves_factor_10_tip
+                #industrial_capacity_dockyard = 0.5
+            }
+        }
+
+        tentacle_submarine = { #触手潜艇
+            picture = succubus_tentacle_submarine 
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+                submarine = {
+                    build_cost_ic = -0.2
+                    surface_detection = 0.2
+                    torpedo_attack = 0.2
+                    instant = yes
+                }
+            }
+        }
+
+        tentacle_carrier = { #触手航母
+            picture = succubus_tentacle_carrier 
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+                carrier = {
+                    build_cost_ic = -0.2
+                    max_organisation = 0.2
+                    naval_range = 0.2
+                    instant = yes
+                }
+            }
+        }
+
+        tentacle_battleship = { #触手战列舰
+            picture = succubus_tentacle_battleship    
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+                battleship = {
+                    build_cost_ic = -0.2
+                    hg_attack = 0.3
+                    lg_attack = 0.2
+                    instant = yes
+                }
+            }
+        }
+
+        ocean_of_lust = {
+            picture = succubus_ocean_of_lust
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+                screen_ship = {
+                    build_cost_ic = -0.15
+                    sub_detection = 0.25
+                    sub_attack = 0.45
+                    instant = yes
+                }
+
+                capital_ship = {
+                    build_cost_ic = -0.15
+                    hg_attack = 0.3
+                    lg_attack = 0.3
+                    instant = yes
+                }
+
+                submarine = {
+                    build_cost_ic = -0.25
+                    sub_detection = 0.25
+					sub_visibility = -0.45
+                    surface_detection = 0.25
+                    torpedo_attack = 0.25
+                    instant = yes
+                }
+
+                carrier = {
+                    build_cost_ic = -0.25
+                    max_organisation = 0.25
+                    naval_range = 0.25
+                    instant = yes
+                }
+
+                battleship = {
+                    build_cost_ic = -0.25
+                    instant = yes
+                }
+            }
+
+            research_bonus = {
+                naval_equipment = 0.25
+                naval_doctrine = 0.25
+            }
+
+            modifier = {
+                industrial_capacity_dockyard = 0.75
+
+                refit_ic_cost = -0.35
+                refit_speed = 0.35
+
+                navy_max_range_factor = 0.15
+
+                experience_gain_navy_factor = 0.25
+                experience_gain_navy_unit_factor = 0.25
+
+				navy_leader_start_attack_level = 2
+				navy_leader_start_defense_level = 2
+				navy_leader_start_maneuvering_level = 1
+				navy_leader_start_coordination_level = 1
+
+                navy_fuel_consumption_factor = -0.25
+                navy_max_range_factor = 0.25
+                
+                custom_modifier_tooltip = SUC_add_lust_reserves_factor_20_tip
+            }
+        }
+
+        #空军理念
+        succubus_air_force_0 = { #魅魔空军
+            picture = succubus_succubus_air_force 
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+
+            }
+
+            modifier = {
+                experience_gain_air = 0.05
+            }
+        }
+
+        succubus_air_force_1 = { #魅魔空军
+            picture = succubus_succubus_air_force
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    air_attack = 0.25
+                    naval_strike_attack = 0.25
+                    air_ground_attack = 0.25
+                    build_cost_ic = 0.20
+			}
+			cv_small_plane_airframe = {
+                    air_attack = 0.25
+                    naval_strike_attack = 0.25
+                    air_ground_attack = 0.25
+                    build_cost_ic = 0.20
+			}
+			small_plane_cas_airframe = {
+                    air_attack = 0.25
+                    naval_strike_attack = 0.25
+                    air_ground_attack = 0.25
+                    build_cost_ic = 0.20
+			}
+			cv_small_plane_cas_airframe = {
+                    air_attack = 0.25
+                    naval_strike_attack = 0.25
+                    air_ground_attack = 0.25
+                    build_cost_ic = 0.20
+			}
+                small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.25
+                    air_ground_attack = 0.25
+                    build_cost_ic = 0.20
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.25
+                    air_ground_attack = 0.25
+                    build_cost_ic = 0.20
+                }
+
+                medium_plane_airframe = {
+                    naval_strike_attack = 0.25
+                    air_ground_attack = 0.25
+                    build_cost_ic = 0.20
+                }
+
+                large_plane_airframe = {
+                    naval_strike_attack = 0.25
+                    air_ground_attack = 0.25
+                    build_cost_ic = 0.20
+                }
+            }
+
+            modifier = {
+                experience_gain_air = 0.05
+                air_defence_factor = -0.35
+            }
+        }
+
+        succubus_air_force_2 = { #魅魔空军
+            picture = succubus_succubus_air_force
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    air_attack = 0.35
+                    naval_strike_attack = 0.35
+                    air_ground_attack = 0.35
+                    build_cost_ic = 0.10
+			}
+			cv_small_plane_airframe = {
+                    air_attack = 0.35
+                    naval_strike_attack = 0.35
+                    air_ground_attack = 0.35
+                    build_cost_ic = 0.10
+			}
+			small_plane_cas_airframe = {
+                    air_attack = 0.35
+                    naval_strike_attack = 0.35
+                    air_ground_attack = 0.35
+                    build_cost_ic = 0.10
+			}
+			cv_small_plane_cas_airframe = {
+                    air_attack = 0.35
+                    naval_strike_attack = 0.35
+                    air_ground_attack = 0.35
+                    build_cost_ic = 0.10
+			}
+                small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.35
+                    air_ground_attack = 0.35
+                    build_cost_ic = 0.10
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.35
+                    air_ground_attack = 0.35
+                    build_cost_ic = 0.10
+                }
+
+                medium_plane_airframe = {
+                    naval_strike_attack = 0.35
+                    air_ground_attack = 0.35
+                    build_cost_ic = 0.10
+                }
+
+                large_plane_airframe = {
+                    naval_strike_attack = 0.35
+                    air_ground_attack = 0.35
+                    build_cost_ic = 0.10
+                }        
+            }
+
+            modifier = {
+                experience_gain_air = 0.10   
+
+                air_maximum_speed_factor = 0.35
+                air_defence_factor = -0.25
+            }
+        }
+
+        succubus_air_force_3 = { #魅魔空军
+            picture = succubus_succubus_air_force
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    air_attack = 0.50
+                    naval_strike_attack = 0.50
+                    air_ground_attack = 0.50
+                    build_cost_ic = 0.10
+			}
+			cv_small_plane_airframe = {
+                    air_attack = 0.50
+                    naval_strike_attack = 0.50
+                    air_ground_attack = 0.50
+                    build_cost_ic = 0.10
+			}
+			small_plane_cas_airframe = {
+                    air_attack = 0.50
+                    naval_strike_attack = 0.50
+                    air_ground_attack = 0.50
+                    build_cost_ic = 0.10
+			}
+			cv_small_plane_cas_airframe = {
+                    air_attack = 0.50
+                    naval_strike_attack = 0.50
+                    air_ground_attack = 0.50
+                    build_cost_ic = 0.10
+			}
+                small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.50
+                    air_ground_attack = 0.50
+                    build_cost_ic = 0.10
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.50
+                    air_ground_attack = 0.50
+                    build_cost_ic = 0.10
+                }
+
+                medium_plane_airframe = {
+                    naval_strike_attack = 0.50
+                    air_ground_attack = 0.50
+                    build_cost_ic = 0.10
+                }
+
+                large_plane_airframe = {
+                    naval_strike_attack = 0.50
+                    air_ground_attack = 0.50
+                    build_cost_ic = 0.10
+                }      
+            }
+
+            modifier = {
+                experience_gain_air = 0.15
+
+                air_maximum_speed_factor = 0.5
+                air_defence_factor = -0.15
+            }
+        }
+
+        succubus_aircraft_0 = { #魅魔飞行器
+            picture = succubus_succubus_aircraft
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.10
+			}
+			cv_small_plane_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.10
+			}
+			small_plane_cas_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.10
+			}
+			cv_small_plane_cas_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.10
+			}
+                small_plane_naval_bomber_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.10
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.10
+                }
+
+                medium_plane_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.10
+                }
+
+                large_plane_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.10
+                }   
+            }
+
+            modifier = {
+
+            }
+        }
+
+        succubus_aircraft_1 = { #魅魔飞行器
+            picture = succubus_succubus_aircraft
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.20
+			}
+			cv_small_plane_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.20
+			}
+			small_plane_cas_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.20
+			}
+			cv_small_plane_cas_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.20
+			}
+                small_plane_naval_bomber_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.20
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.20
+                }
+
+                medium_plane_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.20
+                }
+
+                large_plane_airframe = {
+                    reliability = 0.3
+                    build_cost_ic = 0.20
+                }   
+            }
+
+            modifier = {
+                air_range_factor = 0.5
+            }
+        }
+
+        human_air_force_0 = { #人类空军
+            picture = succubus_human_air_force 
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+
+            }
+
+            modifier = {
+                experience_gain_air = 0.05
+            }
+        }
+
+        human_air_force_1 = { #人类空军
+            picture = succubus_human_air_force
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    air_attack = 0.10
+                    naval_strike_attack = 0.10
+                    air_ground_attack = 0.10
+                    build_cost_ic = -0.05
+			}
+			cv_small_plane_airframe = {
+                    air_attack = 0.10
+                    naval_strike_attack = 0.10
+                    air_ground_attack = 0.10
+                    build_cost_ic = -0.05
+			}
+			small_plane_cas_airframe = {
+                    air_attack = 0.10
+                    naval_strike_attack = 0.10
+                    air_ground_attack = 0.10
+                    build_cost_ic = -0.05
+			}
+			cv_small_plane_cas_airframe = {
+                    air_attack = 0.10
+                    naval_strike_attack = 0.10
+                    air_ground_attack = 0.10
+                    build_cost_ic = -0.05
+			}
+                small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.10
+                    air_ground_attack = 0.10
+                    build_cost_ic = -0.05
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.10
+                    air_ground_attack = 0.10
+                    build_cost_ic = -0.05
+                }
+
+                medium_plane_airframe = {
+                    naval_strike_attack = 0.10
+                    air_ground_attack = 0.10
+                    build_cost_ic = -0.05
+                }
+
+                large_plane_airframe = {
+                    naval_strike_attack = 0.10
+                    air_ground_attack = 0.10
+                    build_cost_ic = -0.05
+                }        
+            }
+
+            modifier = {
+                experience_gain_air = 0.05
+
+                air_maximum_speed_factor = 0.05
+                air_defence_factor = 0.25
+            }
+        }
+
+        human_air_force_2 = { #人类空军
+            picture = succubus_human_air_force 
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    air_attack = 0.15
+                    naval_strike_attack = 0.15
+                    air_ground_attack = 0.15
+                    build_cost_ic = -0.1
+			}
+			cv_small_plane_airframe = {
+                    air_attack = 0.15
+                    naval_strike_attack = 0.15
+                    air_ground_attack = 0.15
+                    build_cost_ic = -0.1
+			}
+			small_plane_cas_airframe = {
+                    air_attack = 0.15
+                    naval_strike_attack = 0.15
+                    air_ground_attack = 0.15
+                    build_cost_ic = -0.1
+			}
+			cv_small_plane_cas_airframe = {
+                    air_attack = 0.15
+                    naval_strike_attack = 0.15
+                    air_ground_attack = 0.15
+                    build_cost_ic = -0.1
+			}
+                small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.15
+                    air_ground_attack = 0.15
+                    build_cost_ic = -0.1
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.15
+                    air_ground_attack = 0.15
+                    build_cost_ic = -0.1
+                }
+
+                medium_plane_airframe = {
+                    naval_strike_attack = 0.15
+                    air_ground_attack = 0.15
+                    build_cost_ic = -0.1
+                }
+
+                large_plane_airframe = {
+                    naval_strike_attack = 0.15
+                    air_ground_attack = 0.15
+                    build_cost_ic = -0.1
+                }        
+            }
+
+            modifier = {
+                experience_gain_air = 0.10
+
+                air_maximum_speed_factor = 0.15
+                air_defence_factor = 0.45  
+            }
+        }
+
+        human_air_force_3 = { #人类空军
+            picture = succubus_human_air_force
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = -0.15
+			}
+			cv_small_plane_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = -0.15
+			}
+			small_plane_cas_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = -0.15
+			}
+			cv_small_plane_cas_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = -0.15
+			}
+                small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = -0.15
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = -0.15
+                }
+
+                medium_plane_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = -0.15
+                }
+
+                large_plane_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = -0.15
+                }        
+            }
+
+            modifier = {
+                experience_gain_air = 0.15 
+
+                air_maximum_speed_factor = 0.20
+                air_defence_factor = 0.50   
+            }
+        }
+
+        human_aircraft_0 = { #人类飞机
+            picture = succubus_human_aircraft 
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    build_cost_ic = -0.10
+			}
+			cv_small_plane_airframe = {
+                    build_cost_ic = -0.10
+			}
+			small_plane_cas_airframe = {
+                    build_cost_ic = -0.10
+			}
+			cv_small_plane_cas_airframe = {
+                    build_cost_ic = -0.10
+			}
+                small_plane_naval_bomber_airframe = {
+                    build_cost_ic = -0.10
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    build_cost_ic = -0.10
+                }
+
+                medium_plane_airframe = {
+                    build_cost_ic = -0.10
+                }
+
+                large_plane_airframe = {
+                    build_cost_ic = -0.10
+                }   
+            }
+
+            modifier = {
+
+            }
+        }
+
+        human_aircraft_1 = { #人类飞机
+            picture = succubus_human_aircraft 
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+			}
+			cv_small_plane_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+			}
+			small_plane_cas_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+			}
+			cv_small_plane_cas_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+			}
+                small_plane_naval_bomber_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+                }
+
+                medium_plane_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+                }
+
+                large_plane_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+                }    
+            }
+
+            modifier = {
+                air_range_factor = 0.20
+            }
+        }
+
+        mixed_air_force = { #混合空军  
+            picture = succubus_mixed_air_force
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                experience_gain_air = 0.05 
+            }
+        }
+
+        mixed_air_force_1 = { #欲望混合空军
+            picture = succubus_mixed_air_force
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+			}
+			cv_small_plane_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+			}
+			small_plane_cas_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+			}
+			cv_small_plane_cas_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+			}
+                small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+                }
+
+                medium_plane_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+                }
+
+                large_plane_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+                }      
+            }
+
+            modifier = {
+                experience_gain_air = 0.10
+            }
+        }
+
+        mixed_air_force_human = { #人类飞机
+            picture = succubus_human_aircraft 
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+			}
+			cv_small_plane_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+			}
+			small_plane_cas_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+			}
+			cv_small_plane_cas_airframe = {
+                    reliability = 0.10
+                    build_cost_ic = -0.15
+			}
+                small_plane_naval_bomber_airframe = {
+                    reliability = -0.10
+                    build_cost_ic = -0.15
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    reliability = -0.10
+                    build_cost_ic = -0.15
+                }
+
+                medium_plane_airframe = {
+                    reliability = -0.10
+                    build_cost_ic = -0.15
+                }
+
+                large_plane_airframe = {
+                    reliability = -0.10
+                    build_cost_ic = -0.15
+                }    
+            }
+        }
+
+        mixed_air_force_2 = { #欲望混合空军
+            picture = succubus_mixed_air_force
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            equipment_bonus = {
+			small_plane_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+			}
+			cv_small_plane_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+			}
+			small_plane_cas_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+			}
+			cv_small_plane_cas_airframe = {
+                    air_attack = 0.20
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+			}
+                small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+                }
+                cv_small_plane_naval_bomber_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+                }
+
+                medium_plane_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+                }
+
+                large_plane_airframe = {
+                    naval_strike_attack = 0.20
+                    air_ground_attack = 0.20
+                    build_cost_ic = 0.10
+                }      
+            }
+
+            modifier = {
+                experience_gain_air = 0.15
+
+                air_maximum_speed_factor = 0.25
+                air_defence_factor = 0.25
+            }
+        }
+
+        air_of_lust = { #欲望之穹
+            picture = succubus_air_of_lust
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                air_accidents_factor = -0.75
+                air_ace_generation_chance_factor = 1
+            }
+        }
+
+
+        
+        succubus_to_anarchy = { #魅魔去支援安人了（对魅魔）
+        picture = SPR_anarchist_society
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+		cancel = {
+            OR = {
+                NOT = { country_exists = SPC}	
+                has_global_flag = scw_over
+             }
+		}
+
+        modifier = {
+            #send_volunteer_size = 10
+            #send_volunteers_tension = -0.4
+            #send_volunteer_divisions_required = -0.9
+            weekly_manpower = -500
+            war_support_weekly = 0.05
+            experience_gain_army = 0.3
+        }    
+    }
+
+    succubus_to_anarchy_to_CNT = { #魅魔去支援安人了（对西班牙无政府人）
+        picture = succubus_lust_conventional_weapon
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+		cancel = {
+                NOT = { country_exists = SPC}	
+		}
+
+        modifier = {
+            #send_volunteer_size = 10
+            #send_volunteers_tension = -0.4
+            #send_volunteer_divisions_required = -0.9
+			experience_gain_army = 1.0
+            weekly_manpower = 500
+            war_support_weekly = 0.05
+            monthly_population = 0.2
+            conscription = 0.1
+            conscription_factor = 0.2
+            army_attack_factor = 0.1
+            army_defence_factor = 0.1
+            army_speed_factor = 0.05
+            army_org_factor = 0.12
+            army_org_regain = 0.12
+            supply_consumption_factor = -0.1
+            training_time_army_factor = -0.25
+            air_accidents_factor = -0.25
+            air_ace_generation_chance_factor = 0.25
+        }    
+    }
+
+    
+    succubus_to_anarchy_to_UKR = { #魅魔去支援安人了（对乌克兰无政府人）
+        picture = succubus_lust_conventional_weapon
+        allowed = {
+            always = yes
+        }
+
+        visible = {
+            always = yes
+        }
+
+        cancel = {
+                AND = {
+					NOT = {has_country_leader_ideology = anarchism}
+					NOT = {has_country_leader_ideology = anarchist_communism}
+        	    }  
+		}
+
+        modifier = {
+            #send_volunteer_size = 10
+            #send_volunteers_tension = -0.4
+            #send_volunteer_divisions_required = -0.9
+			experience_gain_army = 1.0
+            weekly_manpower = 500
+            war_support_weekly = 0.05
+            monthly_population = 0.2
+            conscription = 0.1
+            conscription_factor = 0.2
+            army_attack_factor = 0.1
+            army_defence_factor = 0.1
+            army_speed_factor = 0.05
+            army_org_factor = 0.12
+            army_org_regain = 0.12
+            supply_consumption_factor = -0.1
+            training_time_army_factor = -0.25
+            air_accidents_factor = -0.25
+            air_ace_generation_chance_factor = 0.25
+        }    
+    }
+
+        lust_collage_instability_eiko = { #强行吞并欲望学院导致不稳定-艾可线
+            picture = chi_war_of_resistance
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = -0.1
+                political_power_gain = -0.1
+                research_speed_factor = -0.4
+            }
+        }
+
+        lust_collage_instability_ellie = { #强行吞并欲望学院导致不稳定-爱莉线
+            picture = chi_war_of_resistance
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                stability_factor = -0.3
+                research_speed_factor = -0.8
+            }
+        }
+
+        #牧场线精神
+        remove_succubus = { #欲望禁断反应
+            picture = generic_disjointed_gov
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                production_speed_arms_factory_factor = 0.1
+	            production_speed_industrial_complex_factor = 0.1
+                conscription_factor = -0.1
+                industrial_capacity_factory = 0.3
+                army_infantry_attack_factor = -0.3
+	            army_infantry_defence_factor = -0.3
+            }
+
+        }
+        
+        SUC_frendship = { #女皇归来
+            picture = succubus_lust_device_1
+
+            allowed = {
+                always = yes
+            }
+
+            visible = {
+                always = yes
+            }
+
+            modifier = {
+                production_speed_arms_factory_factor = 0.2
+	            production_speed_industrial_complex_factor = 0.2               
+            }
+        }
+        
+    }
+}
+

@@ -1,0 +1,13 @@
+version="1.01"
+tags={
+	"Balance"
+}
+name="帝国雄心（重置/世界线）EXAI"
+dependencies={
+	"帝国雄心（重置/世界线）(测试版)"
+	"帝国雄心（重置/世界线）"
+}
+replace_path="common/ai_strategy"
+supported_version="1.16.*"
+path="D:/Game/steam/steamapps/workshop/content/394360/3366697523"
+remote_file_id="3366697523"

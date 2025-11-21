@@ -1,0 +1,667 @@
+equipment_modules = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	suc_8mm_minigun = {
+		abbreviation = "s8m"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+
+		add_stats = {
+			air_attack = 10
+			build_cost_ic = 1.5
+			weight = 2
+		}
+		xp_cost = 1
+		allow_mission_type = {
+			air_superiority
+			interception
+		}
+		mission_type_stats = {
+			limit = {
+				attack_logistics
+			}
+			add_stats = {
+				air_ground_attack = 1
+			}
+		}
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+
+	suc_8mm_minigun_2x = {
+		abbreviation = "s8m2"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+
+		add_stats = {
+			air_attack = 20
+			build_cost_ic = 3
+			weight = 4
+		}
+		xp_cost = 1
+		allow_mission_type = {
+			air_superiority
+			interception
+		}
+		mission_type_stats = {
+			limit = {
+				attack_logistics
+			}
+			add_stats = {
+				air_ground_attack = 2
+			}
+		}
+		build_cost_resources = {
+			lust_mineral = 2
+		}
+	}
+
+	suc_minigun_defense_turret = {
+		abbreviation = "smdt"
+		category = plane_special_module_defense_turret
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 2
+			weight = 1
+			air_attack = 6
+			air_defence = 8
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				cas
+				attack_logistics
+				naval_mines_planting
+			}
+			add_stats = {
+				air_agility = 2.0
+			}
+		}
+		multiply_stats ={
+			maximum_speed = -0.03
+		}
+		dismantle_cost_ic = 1
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+		xp_cost = 1
+	}
+
+	suc_minigun_defense_turret_2x = {
+		abbreviation = "smdt2"
+		category = plane_special_module_defense_turret_x2
+		gui_category = plane_special_module_defense_turret
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 4
+			weight = 2
+			air_attack = 12
+			air_defence = 16
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				cas
+				attack_logistics
+				naval_mines_planting
+			}
+			add_stats = {
+				air_agility = 4.0
+			}
+		}
+		multiply_stats ={
+			maximum_speed = -0.06
+		}
+		dismantle_cost_ic = 2
+		build_cost_resources = {
+			lust_mineral = 2
+		}
+		xp_cost = 1
+	}
+
+	suc_23mm_vulcan = {
+		abbreviation = "s23v"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+
+		add_stats = {
+			air_attack = 18
+			build_cost_ic = 3
+			weight = 5
+			air_agility = -3.5
+		}
+		xp_cost = 1
+		allow_mission_type = {
+			air_superiority
+			interception
+		}
+		mission_type_stats = {
+			limit = {
+				attack_logistics
+			}
+			add_stats = {
+				air_ground_attack = 2
+			}
+		}
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+
+	suc_23mm_vulcan_2x = {
+		abbreviation = "s23v2"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+
+		add_stats = {
+			air_attack = 36
+			build_cost_ic = 6
+			weight = 10
+			air_agility = -7
+		}
+		xp_cost = 1
+		allow_mission_type = {
+			air_superiority
+			interception
+		}
+		mission_type_stats = {
+			limit = {
+				attack_logistics
+			}
+			add_stats = {
+				air_ground_attack = 4
+			}
+		}
+		build_cost_resources = {
+			lust_mineral = 2
+		}
+	}
+
+	suc_vulcan_defense_turret = {
+		abbreviation = "svdt"
+		category = plane_special_module_defense_turret
+		sfx = sfx_ui_sd_module_turret
+		
+		add_stats = {
+			build_cost_ic = 4
+			weight = 4
+			air_attack = 10
+			air_defence = 14
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				cas
+				attack_logistics
+				naval_mines_planting
+			}
+			add_stats = {
+				air_agility = 5.0
+			}
+		}
+		multiply_stats ={
+			maximum_speed = -0.04
+		}
+		dismantle_cost_ic = 2
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+		xp_cost = 1
+	}
+
+	suc_vulcan_defense_turret_2x = {
+		abbreviation = "svdt2"
+		category = plane_special_module_defense_turret_x2
+		gui_category = plane_special_module_defense_turret
+		sfx = sfx_ui_sd_module_turret
+		
+		add_stats = {
+			build_cost_ic = 8
+			weight = 8
+			air_attack = 20
+			air_defence = 28
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				cas
+				attack_logistics
+				naval_mines_planting
+			}
+			add_stats = {
+				air_agility = 10.0
+			}
+		}
+		multiply_stats ={
+			maximum_speed = -0.08
+		}
+		dismantle_cost_ic = 4
+		build_cost_resources = {
+			lust_mineral = 2
+		}
+		xp_cost = 1
+	}
+
+	suc_gunship_cannon = {
+		abbreviation = "sgsc"
+		category = strat_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = strategic_bomber
+
+		add_stats = {
+			build_cost_ic = 14
+			air_agility = -10
+			weight = 20
+
+		}
+		xp_cost = 6
+		allow_mission_type = {
+			air_superiority
+			interception
+			cas
+			strategic_bomber
+			port_strike
+			attack_logistics
+		}
+		mission_type_stats = {
+			limit = {
+				strategic_bomber
+			}
+			add_stats = {
+				air_bombing = 5
+			weight = 0
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				port_strike
+			}
+			add_stats = {
+				naval_strike_attack = 10
+				weight = 0
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				cas
+				attack_logistics
+			}
+			add_stats = {
+				air_ground_attack = 36
+				air_agility = -10
+			weight = 0
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				air_superiority
+				interception
+			}
+			add_stats = {
+				air_attack = 36
+				air_agility = -20
+			weight = 0
+			}
+		}
+		build_cost_resources = {
+			lust_mineral = 4
+		}
+		dismantle_cost_ic = 12
+	}
+
+	suc_plane_anti_ship_missile = {
+		abbreviation = "sucpsm"
+		category = nav_bomber_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { naval_bomber maritime_patrol_plane }
+
+		add_stats = {	
+			build_cost_ic = 12
+		}
+		xp_cost = 5
+		allow_mission_type = {
+			naval_bomber
+			port_strike
+			naval_patrol
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+			}
+			add_stats = {
+				air_agility = -10
+				weight = 15
+				naval_strike_attack = 30
+			}
+			add_average_stats = {
+				naval_strike_targetting = 15
+			}
+		}
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+
+	suc_plane_anti_ship_torpedo = {
+		abbreviation = "suctpm"
+		category = nav_bomber_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { naval_bomber maritime_patrol_plane }
+
+		add_stats = {
+			build_cost_ic = 2
+		}
+		xp_cost = 2
+		allow_mission_type = {
+			naval_bomber
+			port_strike
+			naval_patrol
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+			}
+			add_stats = {
+				air_agility = -10
+				weight = 8
+				naval_strike_attack = 25
+			}
+			add_average_stats = {
+				naval_strike_targetting = 10
+			}
+		}
+		dismantle_cost_ic = 1.5
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+
+
+	lust_fuel_tanks_small = {
+		abbreviation = "sucfts"
+		category = plane_special_module_small
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_attack = 2
+			air_defence = -1
+			build_cost_ic = 1
+			weight = 1
+		}
+		multiply_stats = {
+			air_range = 0.75
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 0.5
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+	lust_fuel_tanks_medium = {
+		abbreviation = "sucftm"
+		category = plane_special_module_medium
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_attack = 4
+			air_defence = -3
+			build_cost_ic = 2
+			weight = 4
+		}
+		multiply_stats = {
+			air_range = 0.75
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 1
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+	lust_fuel_tanks_large = {
+		abbreviation = "sucftl"
+		category = plane_special_module_large
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_attack = 6
+			air_defence = -4
+			build_cost_ic = 4
+			weight = 6
+		}
+		multiply_stats = {
+			air_range = 0.75
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 1.5
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+
+	airplane_lust_radar = {
+		abbreviation = "slrn"
+		category = plane_special_module_radio_navigation
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+		parent = radio_navigation_1
+
+		add_stats = {
+			air_bombing = 12
+			build_cost_ic = 3
+			weight = 1
+			night_penalty = -0.4
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+			}
+			add_stats = {
+				air_bombing = 6
+				night_penalty = -0.4
+				surface_detection = 30
+				sub_detection = 20
+			}
+		}
+			mission_type_stats = {
+			limit = {
+				interception
+			}
+			add_stats = {
+				night_penalty = -0.4
+			}
+		}
+		xp_cost = 2
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+
+
+	suc_jet_engine_1x = {
+		abbreviation = "sj1"
+		category = plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = engine_4_1x
+
+		add_stats = {
+			thrust = 60
+			build_cost_ic = 20
+			fuel_consumption = 0.2
+		}
+
+		multiply_stats = {
+			air_range = 0.2
+			maximum_speed = 1.25
+		}
+
+		build_cost_resources = {
+			lust_mineral = 1
+			tungsten = 1
+		}
+
+		can_convert_from = {
+			module_category = plane_engine_type
+			convert_cost_ic = 5
+		}
+	}
+
+
+	suc_jet_engine_2x = {
+		abbreviation = "sj2"
+		category = twin_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = engine_4_2x
+
+		add_stats = {
+			thrust = 80
+			build_cost_ic = 40
+			fuel_consumption = 0.4
+		}
+
+		multiply_stats = {
+			air_range = 0.2
+			maximum_speed = 1.25
+		}
+
+		build_cost_resources = {
+			lust_mineral = 1
+			tungsten = 1
+		}
+
+		can_convert_from = {
+			module_category = plane_engine_type
+			convert_cost_ic = 10
+		}
+	}
+
+	suc_jet_engine_3x = {
+		abbreviation = "sj3"
+		category = medium_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = engine_4_3x
+
+		add_stats = {
+			thrust = 100
+			build_cost_ic = 60
+			fuel_consumption = 0.6
+		}
+
+		multiply_stats = {
+			air_range = 0.2
+			maximum_speed = 1.25
+		}
+
+		build_cost_resources = {
+			lust_mineral = 1
+			tungsten = 2
+		}
+
+		can_convert_from = {
+			module_category = medium_plane_engine_type
+			convert_cost_ic = 15
+		}
+	}
+
+	suc_jet_engine_4x = {
+		abbreviation = "sj4"
+		category = quad_large_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = engine_4_4x
+
+		add_stats = {
+			thrust = 120
+			build_cost_ic = 80
+			fuel_consumption = 0.8
+		}
+
+		multiply_stats = {
+			air_range = 0.2
+			maximum_speed = 1.25
+		}
+
+		build_cost_resources = {
+			lust_mineral = 1
+			tungsten = 2
+		}
+		can_convert_from = {
+			module_category = medium_plane_engine_type
+			convert_cost_ic = 20
+		}
+	}
+
+	suc_jet_engine_6x = {
+		abbreviation = "sj6"
+		category = large_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = engine_4_6x
+
+		add_stats = {
+			thrust = 160
+			build_cost_ic = 120
+			fuel_consumption = 1.0
+		}
+
+		multiply_stats = {
+			air_range = 0.2
+			maximum_speed = 1.25
+		}
+
+		build_cost_resources = {
+			lust_mineral = 2
+			tungsten = 3
+		}
+		can_convert_from = {
+			module_category = large_plane_engine_type
+			convert_cost_ic = 30
+		}
+	}
+
+	suc_57mm_plane_anti_tank_cannon = {
+		abbreviation = "spatc"
+		category = cas_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = cas
+
+		add_stats = {
+			air_ground_attack = 30
+			build_cost_ic = 12
+			weight = 20
+			air_agility = -12
+		}
+		xp_cost = 3
+		allow_mission_type = {
+			cas
+			attack_logistics
+		}
+		dismantle_cost_ic = 4
+		build_cost_resources = {
+			lust_mineral = 2
+		}
+	}
+
+}

@@ -1,0 +1,86 @@
+run_g#en#eric_op#er#ation = {
+	#en#abl#e = {
+		NOT = { ch#eck_v#ari#abl#e = { g#en#eric_op#er#ation_t#arg#et = 0 } }
+		NOT = { ch#eck_v#ari#abl#e = { g#en#eric_op#er#ation_typ#e_to_run = 0 } }
+		
+		v#ar:g#en#eric_op#er#ation_t#arg#et = {
+			#exists = y#es
+			h#as_c#apitul#at#ed = no
+			NOT = { is_#ally_with = PR#eV }
+		}
+	}
+	
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_op#er#ation
+		op#er#ation = v#ar:g#en#eric_op#er#ation_typ#e_to_run
+		v#alu#e = 900
+		op#er#ation_t#arg#et = v#ar:g#en#eric_op#er#ation_t#arg#et
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ation_#equipm#ent_priority
+		v#alu#e = 100
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = build_int#el_n#etwork
+		v#alu#e = 800
+		mission_t#arg#et = v#ar:g#en#eric_op#er#ation_t#arg#et
+	}
+}
+
+run_g#en#eric_op#er#ation_#add_mor#e_op#er#ativ#es = {
+	#en#abl#e = {
+		NOT = { ch#eck_v#ari#abl#e = { g#en#eric_op#er#ation_t#arg#et = 0 } }
+		NOT = { ch#eck_v#ari#abl#e = { g#en#eric_op#er#ation_typ#e_to_run = 0 } }
+		
+		v#ar:g#en#eric_op#er#ation_t#arg#et = {
+			#exists = y#es
+			h#as_c#apitul#at#ed = no
+			NOT = { is_#ally_with = PR#eV }
+		}
+		num_of_op#er#ativ#es > 4
+	}
+	
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = build_int#el_n#etwork
+		v#alu#e = 800
+		mission_t#arg#et = v#ar:g#en#eric_op#er#ation_t#arg#et
+		num_op#er#ativ#es = 2
+	}
+}
+
+
+run_g#en#eric_r#escu#e_op#er#ation = {
+	#en#abl#e = {
+		NOT = { ch#eck_v#ari#abl#e = { r#escu#e_op#er#ativ#e_from = 0 } }
+	}
+	
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_op#er#ation
+		op#er#ation = op#er#ation_r#escu#e_op#er#ativ#e
+		v#alu#e = 1000
+		op#er#ation_t#arg#et = v#ar:r#escu#e_op#er#ativ#e_from
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ation_#equipm#ent_priority
+		v#alu#e = 100
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = build_int#el_n#etwork
+		v#alu#e = 900
+		mission_t#arg#et = v#ar:r#escu#e_op#er#ativ#e_from
+	}
+}

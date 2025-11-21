@@ -1,0 +1,49 @@
+HOL_b#as#e_#airpl#an#e_production = {
+	# HOL is not #exclud#ed from th#e d#ef#ault str#ats, this just #adds on top
+	#allow#ed = {
+		origin#al_t#ag = HOL
+	}
+	#en#abl#e = {
+		#alw#ays = y#es
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = #air_f#actory_b#al#anc#e
+		v#alu#e = 200  # N#e#ed high v#alu#e b#ec#aus#e th#eir focus on #avi#ation is oth#erwis#e so low...
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_v#ari#ant_production_f#actor
+		id = sm#all_pl#an#e_c#as_#airfr#am#e
+		v#alu#e = 50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = c#as
+		v#alu#e = 40
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = t#actic#al_bomb#er
+		v#alu#e = -10
+	}
+}
+
+HOL_#ext#end#ed_#airpl#an#e_production = {
+	#allow#ed = {
+		origin#al_t#ag = HOL
+	}
+	#en#abl#e = {
+		num_of_milit#ary_f#actori#es > 9
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_v#ari#ant_production_f#actor
+		id = sm#all_pl#an#e_#airfr#am#e
+		v#alu#e = 60
+	}
+}

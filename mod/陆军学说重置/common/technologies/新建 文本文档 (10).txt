@@ -1,0 +1,62 @@
+陆军category_army
+徒步步兵category_light_infantry
+步兵category_all_infantry
+牵引火炮category_line_artillery
+炮兵artillery_brigade
+炮兵支援连artillery
+坦克category_tanks
+坦克衍生category_all_armor
+突破 breakthrough
+防御 defense
+摩托化motorized_infantry
+机械化mechanized_infantry
+前线部队category_front_line
+机动步兵category_vehicle_infantry
+infantry = {
+			combat_width = -0.3
+		}
+
+
+
+升级模板
+加强连 = {
+			battalion_mult = {
+				category = 修正连
+				breakthrough = 0.25 #Mp also has a mult
+				defense = 0.25
+			}
+		}
+
+
+		armored_engineer = {
+			battalion_mult = {
+				category = category_front_line
+				soft_attack = 0.5 #Mp also has a mult
+				hard_attack = 0.5
+				
+			}
+		}
+		
+		armored_maintenance = {
+			battalion_mult = {
+				category = category_tanks
+				army_strength_factor = 23 #Mp also has a mult
+				add = yes
+			}
+		}
+		armored_signal = {
+			battalion_mult = {
+				category = category_tanks category_vehicle_infantry
+				breakthrough = 0.5 #Mp also has a mult
+				defense = 0.5
+			}
+		}
+		
+		helicopter_transport = {
+			battalion_mult = {
+				category = category_tanks
+				soft_attack = 0.5 #Mp also has a mult
+				hard_attack = 0.5
+				
+			}
+		}

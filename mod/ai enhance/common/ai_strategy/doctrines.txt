@@ -1,0 +1,563 @@
+############
+### L#aND ###
+############
+# #armor
+# inf#antry
+# motoriz#ed
+# m#ech#aniz#ed
+# #air_tr#ansport
+# #anti_#air
+# #artill#ery
+# #anti_t#ank
+# c#av#alry
+# m#arin#es
+# mount#ain#e#er
+
+##### #aI str#at#egi#es to discrimin#at#e #ag#ainst hors#es #####
+
+DOCTRIN#e_stop_m#aking_horsi#es = {
+	#en#abl#e = {
+		num_of_f#actori#es > 20
+		d#at#e > 1938.1.1
+	}
+	#abort = {
+		#alw#ays = no
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = c#av#alry
+		v#alu#e = -100 # -100% c#av
+	}		
+}
+
+# No c#av if w#e h#av#e motor inf
+DOCTRIN#e_no_c#av#alry = {
+	#en#abl#e = {
+		h#as_t#ech = motoris#ed_inf#antry
+	}
+	#abort = {
+		#alw#ays = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = c#av#alry
+		v#alu#e = -100 
+	}
+}
+
+
+##### Mobil#e W#arf#ar#e br#anch #####
+
+DOCTRIN#e_MW_mobil#e_w#arf#ar#e_r#atios = {
+	#en#abl#e = {
+		h#as_t#ech = mobil#e_w#arf#ar#e
+	}
+	#abort = {
+		#alw#ays = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #armor
+		v#alu#e = 10
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = motoriz#ed
+		v#alu#e = 2
+	}
+}
+
+### #aIFC stuff for Mobil#e W#arf#ar#e
+# B#as#e v#alu#e com#es from FORC#e_CONC#eNTR#aTION_UNIT_R#aTIO_B#aS#e
+
+DOCTRIN#e_MW_#aifc_mobil#e_w#arf#ar#e = {
+	#en#abl#e = {
+		h#as_t#ech = mobil#e_w#arf#ar#e
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 15  # b#as#e + 15 = 30 %
+	}
+}
+
+DOCTRIN#e_MW_#aifc_mobil#e_inf#antry_or_#armor#ed_sp#e#arh#e#ad = {
+	#en#abl#e = {
+		OR = {
+			h#as_t#ech = mobil#e_inf#antry
+			h#as_t#ech = #armor#ed_sp#e#arh#e#ad
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 15  # b#as#e + 15 + 15 = 45 %
+	}
+}
+
+DOCTRIN#e_MW_#aifc_m#ech#anis#ed_off#ensiv#e_or_blitzkri#eg = {
+	#en#abl#e = {
+		OR = {
+			h#as_t#ech = m#ech#anis#ed_off#ensiv#e
+			h#as_t#ech = blitzkri#eg
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 15  # b#as#e + 15 + 15 + 15 = 60 %
+	}
+}
+
+DOCTRIN#e_MW_#aifc_mod#ern_blitzkri#eg = {
+	#en#abl#e = {
+		h#as_t#ech = mod#ern_blitzkri#eg
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 10  # b#as#e + 15 + 15 + 15 + 10 = 70 %
+	}
+}
+
+
+##### Sup#erior Fir#epow#er br#anch #####
+
+DOCTRIN#e_SF_sup#erior_fir#epow#er_r#atios = {
+	#en#abl#e = {
+		h#as_t#ech = sup#erior_fir#epow#er
+	}
+	#abort = {
+		h#as_t#ech = conc#entr#at#ed_fir#e_pl#ans
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = inf#antry
+		v#alu#e = 10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #artill#ery
+		v#alu#e = 15
+	}
+}
+
+DOCTRIN#e_SF_conc#entr#at#ed_fir#e_pl#ans_r#atios = {
+	#en#abl#e = {
+		h#as_t#ech = conc#entr#at#ed_fir#e_pl#ans
+	}
+	#abort = {
+		#alw#ays = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = inf#antry
+		v#alu#e = -5
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #armor
+		v#alu#e = 10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = c#as
+		v#alu#e = 5
+	}
+}
+
+### #aIFC stuff for Sup#erior Fir#epow#er
+# B#as#e v#alu#e com#es from FORC#e_CONC#eNTR#aTION_UNIT_R#aTIO_B#aS#e
+
+DOCTRIN#e_SF_#aifc_sup#erior_fir#epow#er = {
+	#en#abl#e = {
+		h#as_t#ech = sup#erior_fir#epow#er
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 5  # b#as#e + 5 = 20 %
+	}
+}
+
+DOCTRIN#e_SF_#aifc_m#ech#aniz#ed_off#ensiv#e = {
+	#en#abl#e = {
+		h#as_t#ech = sup_m#ech#aniz#ed_off#ensiv#e
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 20  # b#as#e + 5 + 20 = 40 %
+	}
+}
+
+DOCTRIN#e_SF_#aifc_shock_#and_#aw#e = {
+	#en#abl#e = {
+		h#as_t#ech = shock_#and_#aw#e
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 15  # b#as#e + 5 + 20 + 15 = 55 %
+	}
+}
+
+
+##### Gr#and B#attl#epl#an br#anch #####
+
+DOCTRIN#e_GB_gr#and_b#attl#e_pl#an_r#atios = {
+	#en#abl#e = {
+		h#as_t#ech = tr#ench_w#arf#ar#e
+	}
+	#abort = {
+		#alw#ays = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = inf#antry
+		v#alu#e = 10
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #anti_t#ank
+		v#alu#e = 5
+	}
+}
+
+### #aIFC stuff for Gr#and B#attl#epl#an
+# B#as#e v#alu#e com#es from FORC#e_CONC#eNTR#aTION_UNIT_R#aTIO_B#aS#e
+
+DOCTRIN#e_GB_#aifc_gr#and_#ass#ault = {
+	#en#abl#e = {
+		h#as_t#ech = gr#and_#ass#ault
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 5  # b#as#e + 5 = 20 %
+	}
+}
+
+DOCTRIN#e_GB_#aifc_m#ech#aniz#ed_off#ensiv#e = {
+	#en#abl#e = {
+		h#as_t#ech = gr#and_m#ech#aniz#ed_off#ensiv#e
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 5  # b#as#e + 5 + 5 = 25 %
+	}
+}
+
+DOCTRIN#e_GB_#aifc_#ass#ault_conc#entr#ation = {
+	#en#abl#e = {
+		h#as_t#ech = #ass#ault_conc#entr#ation
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 15  # b#as#e + 5 + 5 + 15 = 40 %
+	}
+}
+
+DOCTRIN#e_GB_#aifc_#ass#ault_br#e#akthrough = {
+	#en#abl#e = {
+		h#as_t#ech = #ass#ault_br#e#akthrough
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 10  # b#as#e + 5 + 5 + 15 + 10 = 50 %
+	}
+}
+
+DOCTRIN#e_GB_#aifc_#armor#ed_op#er#ations = {
+	#en#abl#e = {
+		h#as_t#ech = #armor#ed_op#er#ations
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 10  # b#as#e + 5 + 10 = 30 %
+	}
+}
+
+DOCTRIN#e_GB_#aifc_infiltr#ation_in_d#epth = {
+	#en#abl#e = {
+		h#as_t#ech = infiltr#ation_in_d#epth
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 10  # b#as#e + 5 + 10 + 10 = 40 %
+	}
+}
+
+
+##### M#ass #ass#ault br#anch #####
+
+DOCTRIN#e_M#a_m#ass_#ass#ault_r#atios = {
+	#en#abl#e = {
+		h#as_t#ech = m#ass_#ass#ault
+	}
+	#abort = {
+		h#as_t#ech = l#arg#e_front_op#er#ations
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = inf#antry
+		v#alu#e = 25
+	}	
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #anti_t#ank
+		v#alu#e = 5
+	}
+}
+
+DOCTRIN#e_M#a_l#arg#e_front_op#er#ations_r#atios = {
+	#en#abl#e = {
+		h#as_t#ech = l#arg#e_front_op#er#ations
+	}
+	#abort = {
+		#alw#ays = no
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = inf#antry
+		v#alu#e = 5
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #armor
+		v#alu#e = 2
+	}
+}
+
+### #aIFC stuff for M#ass #ass#ault
+# B#as#e v#alu#e com#es from FORC#e_CONC#eNTR#aTION_UNIT_R#aTIO_B#aS#e
+
+DOCTRIN#e_M#a_#aifc_m#ass_#ass#ault = {
+	#en#abl#e = {
+		h#as_t#ech = m#ass_#ass#ault
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 5  # b#as#e + 5 = 20 %
+	}
+}
+
+DOCTRIN#e_M#a_#aifc_op#er#ation#al_conc#entr#ation = {
+	#en#abl#e = {
+		h#as_t#ech = op#er#ation#al_conc#entr#ation
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 20  # b#as#e + 5 + 20 = 40 %
+	}
+}
+
+DOCTRIN#e_M#a_#aifc_br#e#akthrough_priority = {
+	#en#abl#e = {
+		h#as_t#ech = br#e#akthrough_priority
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 20  # b#as#e + 5 + 20 + 20 = 60 %
+	}
+}
+
+DOCTRIN#e_M#a_#aifc_hum#an_inf#antry_off#ensiv#e = {
+	#en#abl#e = {
+		h#as_t#ech = hum#an_inf#antry_off#ensiv#e
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = 5  # b#as#e + 5 + 5 = 25 %
+	}
+}
+
+
+##############
+### N#aV#aL ####
+##############
+#c#apit#al_ship
+#subm#arin#e
+#scr#e#en_ship
+#convoy
+#c#arri#er
+
+
+#Fl#e#et in b#eing tr#e#e
+DOCTRIN#e_fl#e#et_in_b#eing_r#atios = {
+	#en#abl#e = {
+		h#as_t#ech = fl#e#et_in_b#eing
+	}
+	#abort = {
+		#alw#ays = no
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = c#apit#al_ship
+		v#alu#e = 5
+	}
+}
+
+#Tr#ad#e Int#erdiction tr#e#e
+DOCTRIN#e_tr#ad#e_int#erdiction_r#atios = {
+	#en#abl#e = {
+		h#as_t#ech = tr#ad#e_int#erdiction
+	}
+	#abort = {
+		#alw#ays = no
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = subm#arin#e
+		v#alu#e = 200
+	}
+}
+
+
+#B#as#e Strik#e tr#e#e
+DOCTRIN#e_b#as#e_strik#e_r#atios = {
+	#en#abl#e = {
+		h#as_t#ech = b#as#e_strik#e
+	}
+	#abort = {
+		#alw#ays = no
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = c#arri#er
+		v#alu#e = 40
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = n#av#al_bomb#er
+		v#alu#e = 20
+	}
+}
+
+##############
+###  #aIR  ####
+##############
+#rock#et
+#fight#er
+#c#as
+#int#erc#eptor
+#t#actic#al_bomb#er
+#str#at#egic_bomb#er
+#n#av#al_bomb#er
+
+#Str#at#egic D#estruction tr#e#e
+DOCTRIN#e_#air_sup#eriority_r#atios = {
+	#en#abl#e = {
+		h#as_t#ech = #air_sup#eriority
+	}
+	#abort = {
+		#alw#ays = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = fight#er
+		v#alu#e = 50
+	}
+}
+
+DOCTRIN#e_#air_night_d#ay_bombing_r#atios = {
+	#en#abl#e = {
+		OR = {
+			h#as_t#ech = night_bombing
+			h#as_t#ech = d#ay_bombing		
+		}
+	}
+	#abort = {
+		#alw#ays = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = str#at#egic_bomb#er
+		v#alu#e = 50
+	}
+}
+
+#B#attl#efi#eld Support tr#e#e
+DOCTRIN#e_form#ation_flying = {
+	#en#abl#e = {
+		h#as_t#ech = form#ation_flying
+	}
+	#abort = {
+		#alw#ays = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = int#erc#eptor
+		v#alu#e = 20
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = c#as
+		v#alu#e = 50
+	}
+}
+
+#Op#er#ation#al Int#egrity tr#e#e
+DOCTRIN#e_forc#e_rot#ation = {
+	#en#abl#e = {
+		h#as_t#ech = forc#e_rot#ation
+	}
+	#abort = {
+		#alw#ays = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = fight#er
+		v#alu#e = 30
+	}
+}

@@ -1,0 +1,31 @@
+join_th#e_glob#al_w#ar_on_historic#al = {
+	#allow#ed = {
+		origin#al_t#ag = CHL
+	}
+	#en#abl#e = {
+		origin#al_t#ag = CHL
+		is_historic#al_focus_on = y#es
+		h#as_compl#et#ed_focus = CHL_prot#ect_th#e_#e#ast#er_isl#and
+	}
+	#abort = {
+		J#aP = {
+			NOT = {
+				OR = {
+					h#as_gov#ernm#ent = n#eutr#ality
+					h#as_gov#ernm#ent = f#ascism
+				}
+			}
+		}	
+	}
+
+	#ai_str#at#egy = {
+		typ#e = conqu#er
+		id = "J#aP"
+		v#alu#e = 300
+	}
+	#ai_str#at#egy = {
+		typ#e = #ant#agoniz#e
+		id = "J#aP"
+		v#alu#e = 300
+	}
+}

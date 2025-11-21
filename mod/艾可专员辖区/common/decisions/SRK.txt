@@ -1,0 +1,154 @@
+SUC_lust_reserves_category = {
+SUC_SRK_location = {
+		# 欲望学院选址
+		target_root_trigger = {
+			tag = SUC
+		}
+		visible = {
+			OR = {
+				has_completed_focus = SUC_rebuild_empire
+				has_completed_focus = SUC_the_new_empire
+			}
+			
+			
+		}
+		target_array = ROOT.owned_states
+		target_trigger = {
+			FROM = {
+				NOT = {
+					has_dynamic_modifier = {
+					modifier = SUC_SRK_location
+				}
+				}
+			}
+		}
+		state_target = yes
+		on_map_mode = map_only
+		days_remove = 5
+		remove_effect = {
+			FROM = {
+				add_dynamic_modifier = {
+					modifier = SUC_SRK_location
+				}
+			}
+			
+		}
+	}
+	SUC_SRK_location_clr = {
+		# 撤销欲望学院选址
+		icon = SRK_normal_end
+		allowed = {
+			tag = SUC
+		}
+		visible = {
+			any_owned_state = {
+				
+				has_dynamic_modifier = {
+					modifier = SUC_SRK_location
+				}
+			}
+			
+			
+		}
+		
+		days_remove = 3
+		remove_effect = {
+			every_owned_state = {
+				limit = {
+					
+					has_dynamic_modifier = {
+						modifier = SUC_SRK_location
+					}
+				}
+				remove_dynamic_modifier = {
+					modifier = SUC_SRK_location
+				}
+				
+			}
+			
+		}
+	}
+	SUC_SRK_extension = {
+		#欲望学院扩建
+		icon = SRK_normal_end
+		allowed = {
+			tag = SUC
+		}
+		visible = {
+			OR = {
+				has_completed_focus = SUC_rebuild_empire
+				has_completed_focus = SUC_the_new_empire
+			}
+			
+			
+		}
+		available = {
+			any_owned_state = {
+				is_capital = no
+				
+				has_dynamic_modifier = {
+					modifier = SUC_SRK_location
+				}
+				
+			}
+		}
+		
+		cost = 30
+		days_remove = 15
+		remove_effect = {
+			
+			
+			every_state = {
+				limit = {
+					is_capital = no
+					
+					has_dynamic_modifier = {
+						modifier = SUC_SRK_location
+					}
+					
+				}
+				
+				transfer_state_to = SRK
+
+				remove_dynamic_modifier = {
+					modifier = SUC_SRK_location
+				}
+				
+			}
+			release_autonomy = {
+				target = SRK
+				autonomy_state = autonomy_succubus_SRK
+				
+			}
+
+		}
+}
+	SUC_SRK_annex = {
+		# 吞并
+		icon = SRK_normal_end
+		allowed = {
+			tag = SUC
+		}
+		visible = {
+			has_subject = SRK
+			
+			
+		}
+		
+		days_remove = 3
+		remove_effect = {
+			annex_country = { target =  SRK
+			transfer_troops =  no 
+			}
+			
+		}
+	}
+
+
+
+
+
+
+
+
+}

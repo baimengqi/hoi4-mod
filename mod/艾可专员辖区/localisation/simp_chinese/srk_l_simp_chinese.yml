@@ -1,0 +1,18 @@
+﻿l_simp_chinese:
+  
+  SRK:0 "魅魔牧场"
+  SRK_Damian:0 "达米安"
+
+  SUC_SRK_location:0 "领土交接"
+  
+  SUC_SRK_location_clr:0 "取消交接"
+  
+  SUC_SRK_extension:0 "建立魅魔牧场"
+  succubus_governor_general_idea:0 "魅魔牧场的民事管理"
+  succubus_governor_general:0 "牧场总督"
+  SUC_SRK_annex:0 "吞并牧场"
+  srk_army:0 "牧场自卫队"
+  srk_economy:0 "牧场经济"
+  srk_trade:0 "牧场贸易"
+  autonomy_succubus_SRK:0 "魅魔牧场"
+

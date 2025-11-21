@@ -1,0 +1,7569 @@
+### search_filters = {FOCUS_FILTER_POLITICAL}
+### search_filters = {FOCUS_FILTER_RESEARCH}
+### search_filters = {FOCUS_FILTER_INDUSTRY}
+### search_filters = {FOCUS_FILTER_STABILITY}
+### search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+### search_filters = {FOCUS_FILTER_MANPOWER}
+### search_filters = {FOCUS_FILTER_ANNEXATION}
+
+focus_tree = {
+	id = IAR_british_focus
+	
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 10
+			tag = ENG
+		}
+	}
+	default = no
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Industrial_restructuring_plan
+		available = {				
+		}		
+		bypass = {		
+		}
+		icon = GFX_focus_generic_the_giant_wakes
+		x = -8
+		y = 0
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			add_tech_bonus = {
+				name = ENG_Industrial_restructuring_plan
+				bonus = 0.75
+				uses = 3
+				category = industry
+			}		
+			set_variable = { ENG_shadow_scheme = 0 }
+			add_timed_idea = { idea = ENG_Industrial_restructuring_plan days = 1095 }
+			unlock_decision_category_tooltip = ENG_Industrial_restructuring_plan
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Special_area_act
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Abandon_the_gold_standard }
+
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_goal_CAN_Reaffirm_National_Policy
+		x = -4
+		y = 1
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			122 = {
+				add_extra_state_shared_building_slots = 2
+				add_dynamic_modifier = {
+					modifier = ENG_Special_area_act
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			120 = {
+				add_extra_state_shared_building_slots = 2
+				add_dynamic_modifier = {
+					modifier = ENG_Special_area_act
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_debt_production_speed_buildings_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_industrial_complex_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_infrastructure_factor = 0.02 }
+			add_to_variable = { ENG_political_power_cost  = -0.05 }
+			add_to_variable = { ENG_debt_consumer_goods_factor  = -0.05 }
+			add_to_variable = { ENG_consumer_goods_expected_value  = -0.01 }
+			custom_effect_tooltip = ENG_Deep_in_debt_reduce1
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Invest_in_London
+		icon = GFX_focus_ENG_Special_area_act_invest
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		prerequisite = { focus = ENG_Invest_in_mid }
+		prerequisite = { focus = ENG_Invest_in_north }
+		relative_position_id = ENG_Special_area_act
+		x = 0
+		y = 2
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			125 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dam
+					level = 1
+					instant_build = yes
+					province = {
+						id = 11279
+					}
+				}
+				custom_effect_tooltip = {
+					localization_key = building_state_modifier|dam
+					INDENT = "    "
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			126 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dam
+					level = 1
+					instant_build = yes
+					province = {
+						id = 271
+					}
+				}
+				custom_effect_tooltip = {
+					localization_key = building_state_modifier|dam
+					INDENT = "    "
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Invest_in_mid
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Special_area_act }
+
+		relative_position_id = ENG_Special_area_act
+
+		icon = GFX_focus_ENG_Special_area_act_invest
+		x = -1
+		y = 1
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			128 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dam
+					level = 1
+					instant_build = yes
+					province = {
+						id = 9297
+					}
+				}
+				custom_effect_tooltip = {
+					localization_key = building_state_modifier|dam
+					INDENT = "    "
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			129 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dam
+					level = 1
+					instant_build = yes
+					province = {
+						id = 11279
+					}
+				}
+				custom_effect_tooltip = {
+					localization_key = building_state_modifier|dam
+					INDENT = "    "
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Invest_in_north
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Special_area_act }
+
+		relative_position_id = ENG_Special_area_act
+
+		icon = GFX_focus_ENG_Special_area_act_invest
+		x = 1
+		y = 1
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			121 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dam
+					level = 1
+					instant_build = yes
+					province = {
+						id = 9392
+					}
+				}
+				custom_effect_tooltip = {
+					localization_key = building_state_modifier|dam
+					INDENT = "    "
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			133 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dam
+					level = 1
+					instant_build = yes
+					province = {
+						id = 3273
+					}
+				}
+				custom_effect_tooltip = {
+					localization_key = building_state_modifier|dam
+					INDENT = "    "
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Abandon_the_gold_standard
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Industrial_restructuring_plan }
+
+		relative_position_id = ENG_Industrial_restructuring_plan
+
+		icon = GFX_focus_ETH_the_state_bank_of_ethiopia
+		x = -4
+		y = 1
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_stability = -0.1
+			add_ideas = ENG_Abandon_the_gold_standard
+			add_to_variable = { ENG_debt_production_speed_buildings_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_industrial_complex_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_infrastructure_factor = 0.02 }
+			add_to_variable = { ENG_political_power_cost  = -0.05 }
+			add_to_variable = { ENG_debt_consumer_goods_factor  = -0.05 }
+			add_to_variable = { ENG_consumer_goods_expected_value  = -0.01 }
+			custom_effect_tooltip = ENG_Deep_in_debt_reduce1
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Post_Devaluation_Adjustments
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Abandon_the_gold_standard }
+
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_focus_DEN_heavy_regulations
+		x = 0
+		y = 1
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					arms_factory > 1
+					free_building_slots = {
+						building = industrial_complex
+						size > 3
+						include_locked = yes
+					}
+				}
+				remove_building = {
+					type = arms_factory
+					level = 2
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 4
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					dockyard > 1
+					free_building_slots = {
+						building = industrial_complex
+						size > 3
+						include_locked = yes
+					}
+				}
+				remove_building = {
+					type = dockyard
+					level = 2
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 4
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_debt_production_speed_buildings_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_industrial_complex_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_infrastructure_factor = 0.02 }
+			add_to_variable = { ENG_political_power_cost  = -0.05 }
+			add_to_variable = { ENG_debt_consumer_goods_factor  = -0.05 }
+			add_to_variable = { ENG_consumer_goods_expected_value  = -0.01 }
+			custom_effect_tooltip = ENG_Deep_in_debt_reduce1
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Government_Intervention
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Post_Devaluation_Adjustments }
+
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_focus_DEN_no_regulations
+		x = 0
+		y = 2
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_debt_production_speed_buildings_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_industrial_complex_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_infrastructure_factor = 0.02 }
+			add_to_variable = { ENG_political_power_cost  = -0.05 }
+			add_to_variable = { ENG_debt_consumer_goods_factor  = -0.05 }
+			add_to_variable = { ENG_consumer_goods_expected_value  = -0.01 }
+			custom_effect_tooltip = ENG_Deep_in_debt_reduce1
+
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = ENG_John_Keynes
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_National_Infrastructure_Projects
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Government_Intervention }
+		prerequisite = { focus = ENG_Invest_in_north focus = ENG_Invest_in_mid  }
+
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_focus_generic_railway_gun
+		x = -1
+		y = 3
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_National_Infrastructure_Projects
+				bonus = 1.5
+				uses = 1
+				category = construction_tech 
+			}	
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_ideas = ENG_National_Infrastructure_Projects
+			add_to_variable = { ENG_debt_production_speed_buildings_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_industrial_complex_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_infrastructure_factor = 0.02 }
+			add_to_variable = { ENG_political_power_cost  = -0.05 }
+			add_to_variable = { ENG_debt_consumer_goods_factor  = -0.05 }
+			add_to_variable = { ENG_consumer_goods_expected_value  = -0.01 }
+			custom_effect_tooltip = ENG_Deep_in_debt_reduce1
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Housing_Construction_Program
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_National_Infrastructure_Projects }
+		
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_focus_generic_low_cost_housing
+		x = -2
+		y = 4
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Housing_Construction_Program
+				bonus = 1
+				ahead_reduction = 0.25
+				uses = 1
+				category = construction_tech
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_core_of = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				set_state_category= megalopolis
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_core_of = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				set_state_category= megalopolis
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			swap_ideas = {
+				remove_idea = ENG_National_Infrastructure_Projects
+				add_idea = ENG_Housing_Construction_Program
+			}
+			add_to_variable = { ENG_debt_production_speed_buildings_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_industrial_complex_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_infrastructure_factor = 0.02 }
+			add_to_variable = { ENG_political_power_cost  = -0.05 }
+			add_to_variable = { ENG_debt_consumer_goods_factor  = -0.05 }
+			add_to_variable = { ENG_consumer_goods_expected_value  = -0.01 }
+			custom_effect_tooltip = ENG_Deep_in_debt_reduce1
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Arab_oil_development
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_National_Infrastructure_Projects }
+		prerequisite = { focus = ENG_Expand_Coal_and_Steel_Production }
+
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_goal_generic_oil_refinery
+		x = 0
+		y = 4
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Arab_oil_development
+				bonus = 2
+				uses = 2
+				category = cat_synth_oil
+			}
+			659 = {
+				add_resource = {
+					type = oil
+					amount = 72
+				}	
+			}
+			658 = {
+				add_resource = {
+					type = oil
+					amount = 72
+				}	
+			}
+			765 = {
+				add_resource = {
+					type = oil
+					amount = 72
+				}	
+			}
+			add_ideas = ENG_Arab_oil_development
+			add_to_variable = { ENG_debt_production_speed_buildings_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_industrial_complex_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_infrastructure_factor = 0.02 }
+			add_to_variable = { ENG_political_power_cost  = -0.05 }
+			add_to_variable = { ENG_debt_consumer_goods_factor  = -0.05 }
+			add_to_variable = { ENG_consumer_goods_expected_value  = -0.01 }
+			custom_effect_tooltip = ENG_Deep_in_debt_reduce1
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Imperial_resource_integration
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Expand_Coal_and_Steel_Production }
+
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_focus_ENG_Imperial_resource_integration
+		x = 2
+		y = 4
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Imperial_resource_integration
+				bonus = 1
+				ahead_reduction = 0.25
+				uses = 1
+				category = excavation_tech
+			}
+			swap_ideas = {
+				remove_idea = ENG_Expand_Coal_and_Steel_Production
+				add_idea = ENG_Imperial_resource_integration
+			}
+			add_to_variable = { ENG_debt_production_speed_buildings_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_industrial_complex_factor = 0.02 }
+			add_to_variable = { ENG_production_speed_infrastructure_factor = 0.02 }
+			add_to_variable = { ENG_political_power_cost  = -0.05 }
+			add_to_variable = { ENG_debt_consumer_goods_factor  = -0.05 }
+			add_to_variable = { ENG_consumer_goods_expected_value  = -0.01 }
+			custom_effect_tooltip = ENG_Deep_in_debt_reduce1
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Imperial_financial_recovery
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Housing_Construction_Program }
+		prerequisite = { focus = ENG_Arab_oil_development }
+		prerequisite = { focus = ENG_Imperial_resource_integration }
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_focus_CHL_devalue_the_peso_export
+		x = 0
+		y = 5
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Imperial_financial_recovery
+				bonus = 1.5
+				ahead_reduction = 0.5
+				uses = 3
+				category = industry
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_ideas = ENG_Imperial_financial_recovery
+			remove_dynamic_modifier = {
+				modifier = ENG_Deep_in_debt
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Expand_Coal_and_Steel_Production
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Government_Intervention }
+		prerequisite = { focus = ENG_Royal_Academ_of_Sciences }
+
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_focus_generic_resource_extraction
+		x = 1
+		y = 3
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Expand_Coal_and_Steel_Production
+				bonus = 1.5
+				uses = 1
+				category = excavation_tech
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+				}
+				add_resource = {
+					type = steel
+					amount = 48
+				}		
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+				}
+				add_resource = {
+					type = steel
+					amount = 48
+				}		
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+				}
+				add_resource = {
+					type = steel
+					amount = 48
+				}		
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+				}
+				add_resource = {
+					type = tungsten
+					amount = 72
+				}		
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+				}
+				add_resource = {
+					type = aluminium
+					amount = 72
+				}		
+			}
+			add_ideas = ENG_Expand_Coal_and_Steel_Production
+		}
+	}
+
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_National_Education_Improvement_Program
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_Abandon_the_gold_standard }
+
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_focus_generic_university_1
+		x = 2
+		y = 1
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_research_slot = 1
+			add_ideas = ENG_National_Education_Improvement_Program
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Royal_Academ_of_Sciences
+
+		available = {
+				
+		}
+		
+		bypass = {
+			
+		}
+		
+		prerequisite = { focus = ENG_National_Education_Improvement_Program }
+
+		relative_position_id = ENG_Abandon_the_gold_standard
+
+		icon = GFX_goal_CAN_isac
+		x = 2
+		y = 2
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+			swap_ideas = {
+				remove_idea = ENG_National_Education_Improvement_Program
+				add_idea = ENG_Royal_Academ_of_Sciences
+			}
+			unlock_decision_category_tooltip = ENG_Royal_Academ_of_Sciences
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Radar_technology_research_and_development
+		icon = GFX_goal_generic_radar
+		available = {
+				
+		}
+		bypass = {
+			
+		}
+		prerequisite = { focus = ENG_Royal_Academ_of_Sciences }
+		prerequisite = { focus = royal_ordinance_focus }
+		relative_position_id = ENG_Abandon_the_gold_standard
+		x = 4
+		y = 3
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Radar_technology_research_and_development
+				bonus = 2
+				uses = 2
+				category = electronics
+			}
+			127 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = radar_station
+					level = 2
+					instant_build = yes
+				}
+			}
+			123 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = radar_station
+					level = 2
+					instant_build = yes
+				}
+			}
+			126 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = radar_station
+					level = 2
+					instant_build = yes
+				}
+			}
+			125 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = radar_station
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = tizard_mission_focus
+		available = {				
+			has_government = democratic
+			any_other_country = {
+				has_war_with = ROOT
+				NOT = { has_government = democratic }
+			}
+			NOt = {
+				has_war_with = USA
+			}
+			USA = { 
+				has_government = ROOT
+				has_war = no
+				NOT = {
+					OR = {
+						has_idea = undisturbed_isolation
+						has_idea = isolation
+					}
+				}
+			}
+			
+		} 
+		prerequisite = { focus = ENG_British_and_American_tank_technology_exchange }
+		icon = GFX_goal_generic_scientific_exchange
+		x = -1
+		y = 3
+		
+		relative_position_id =  ENG_Atlantic_charter
+		cost = 3
+		ai_will_do = {
+			factor = 1
+		}
+		search_filters = {FOCUS_FILTER_RESEARCH}	
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			USA = {
+				country_event = britain.1
+			}
+		}
+	}
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = maud_focus
+		available = { is_in_faction_with = USA }
+		prerequisite = { focus = ENG_British_and_American_tank_technology_exchange }
+		icon = GFX_focus_wonderweapons
+		x = 1
+		y = 3
+		
+		relative_position_id =  ENG_Atlantic_charter
+		cost = 3
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_tech_bonus = {
+				name = maud_focus
+				bonus = 2
+				ahead_reduction = 2
+				uses = 2
+				category = nuclear
+			}
+			USA = {
+				add_tech_bonus = {
+					name = maud_focus
+					bonus = 2
+					ahead_reduction = 2
+					uses = 2
+					category = nuclear
+				}
+			}
+		}
+	}
+	
+	
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = limited_rearmament_focus
+		icon = GFX_focus_generic_reorient_production
+		x = 4
+		y = 1
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+		prerequisite = { focus = ENG_Industrial_restructuring_plan }
+		relative_position_id = ENG_Industrial_restructuring_plan
+		available = {
+			or = {
+				threat > 0.1
+				has_war = yes
+			}
+		}
+		bypass = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_political_power = 100
+			add_war_support = 0.1
+			add_ideas = partial_economic_mobilisation
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Defense_Production_Acts
+		icon = GFX_focus_hol_the_foundations_of_defense
+		x = 1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+		prerequisite = { focus = limited_rearmament_focus }
+		relative_position_id = limited_rearmament_focus
+		available = {
+
+		}
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_political_power = 50
+			add_war_support = 0.05
+			add_ideas = ENG_Defense_Production_Acts
+			country_event = ENG_flavor.6
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Worker_training_and_mobilization
+		icon = GFX_focus_SWE_varnplikt
+		x = 2
+		y = 2
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+		prerequisite = { focus = ENG_Defense_Production_Acts }
+		relative_position_id = limited_rearmament_focus
+		available = {
+
+		}
+		bypass = {
+
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_political_power = 50
+			swap_ideas = {
+				remove_idea = ENG_Defense_Production_Acts
+				add_idea = ENG_Worker_training_and_mobilization
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = shadow_scheme_focus
+		prerequisite = { focus = limited_rearmament_focus }
+		available = {
+
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = yes
+		
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -1
+		y = 1
+		relative_position_id = limited_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = ENG_shadow_scheme_focus_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Plant_modernization
+		prerequisite = { focus = shadow_scheme_focus }
+		prerequisite = { focus = ENG_Defense_Production_Acts }
+		available = {
+
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = yes
+		
+		icon = GFX_focus_CHL_domestic_production_of_the_willys_mb
+		x = 0
+		y = 2
+		relative_position_id = limited_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+	
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_ideas = ENG_Plant_modernization
+		}
+	}
+	
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = general_rearmament_focus
+
+		available = {
+		or = {
+			threat > 0.1 
+			has_war = yes
+		}
+		}
+
+		continue_if_invalid = yes
+
+		icon = GFX_focus_SCT_unionist_troops
+		x = 18
+		y = -1
+		relative_position_id = limited_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+		search_filters = {FOCUS_FILTER_INDUSTRY}	
+		completion_reward = {
+			add_ideas = british_austerity_idea
+			country_event = ENG_flavor.5
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = royal_ordinance_focus
+		available = {
+
+		}
+		prerequisite = { focus = shadow_scheme_focus }
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -1
+		y = 1
+		relative_position_id = shadow_scheme_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		continue_if_invalid = yes
+
+		bypass = {
+			custom_trigger_tooltip =  {
+				tooltip = production_effort_tt
+				NOT = {
+					any_owned_state = {
+						is_in_home_area = yes
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+				}
+			}
+		}
+		complete_tooltip = {
+			every_state = {
+				limit = { has_state_flag = royal_ordinance_focus_2AF }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = royal_ordinance_focus_2AF
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = royal_ordinance_focus_2AF
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = royal_ordinance_focus_2AF
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = royal_ordinance_focus_2AF
+			}
+		}
+	}
+	
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = uk_small_arms_focus
+		prerequisite = { focus = royal_ordinance_focus focus = ENG_Plant_modernization }
+		icon = GFX_goal_generic_production2
+		x = 1
+		y = 1
+		relative_position_id = royal_ordinance_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			add_tech_bonus = {
+				name = uk_small_arms_focus
+				bonus = 1
+				uses = 1
+				category = infantry_weapons
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = royal_ordinance_focus_2AF
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = royal_ordinance_focus_2AF
+			}
+			add_ideas = british_arms_discount
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Tank_factory_construction_and_production_line_improvement
+		prerequisite = { focus = ENG_Worker_training_and_mobilization focus = ENG_Plant_modernization }
+		icon = GFX_focus_generic_tank_production
+		x = 3
+		y = 1
+		relative_position_id = royal_ordinance_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Tank_factory_construction_and_production_line_improvement
+				bonus = 1
+				uses = 1
+				category = armor
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				every_military_industrial_organization = {
+					limit = {
+						has_mio_trait = ENG_Tank_factory_construction_and_production_line_improvement
+					}
+					unlock_mio_trait_tooltip = ENG_Tank_factory_construction_and_production_line_improvement
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = royal_ordinance_focus_2AF
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = royal_ordinance_focus_2AF
+			}
+			add_ideas = ENG_Tank_factory_construction_and_production_line_improvement
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Priority_is_given_to_aircraft_production
+		prerequisite = { focus = ENG_Worker_training_and_mobilization  }
+		icon = GFX_focus_SMB_purchase_aircraft
+		x = 5
+		y = 1
+		relative_position_id = royal_ordinance_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Priority_is_given_to_aircraft_production
+				bonus = 1
+				uses = 1
+				category = light_fighter
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				every_military_industrial_organization = {
+					limit = {
+						has_mio_trait = ENG_Priority_is_given_to_aircraft_production
+					}
+					unlock_mio_trait_tooltip = ENG_Priority_is_given_to_aircraft_production
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = royal_ordinance_focus_2AF
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = royal_ordinance_focus_2AF
+			}
+			add_ideas = ENG_Priority_is_given_to_aircraft_production
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Central_coordination_of_national_defense_production
+		prerequisite = { 
+			focus = ENG_Tank_factory_construction_and_production_line_improvement  
+			focus = ENG_Radar_technology_research_and_development  
+			focus = uk_small_arms_focus  
+			focus = ENG_Priority_is_given_to_aircraft_production  
+		}
+		icon = GFX_focus_hol_abandon_the_gold_standard
+		x = 2
+		y = 2
+		relative_position_id = royal_ordinance_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_war = yes
+		}
+		available_if_capitulated = yes
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					arms_factory > 1
+					free_building_slots = {
+						building = arms_factory
+						size > 3
+						include_locked = yes
+					}
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 2
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					arms_factory > 1
+					free_building_slots = {
+						building = arms_factory
+						size > 3
+						include_locked = yes
+					}
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 2
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+			add_ideas = ENG_Central_coordination_of_national_defense_production
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Shadow_factory
+		prerequisite = { 
+			focus = ENG_Central_coordination_of_national_defense_production
+		}
+		icon = GFX_focus_FIN_weapon_caches
+		x = 0
+		y = 3
+		relative_position_id = royal_ordinance_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_war = yes
+		}
+		available_if_capitulated = yes
+
+		completion_reward = {
+			custom_effect_tooltip = ENG_Shadow_factory_tt
+			add_offsite_building = { type = arms_factory level = var:ENG_shadow_scheme }
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				every_military_industrial_organization = {
+					limit = {
+						has_mio_trait = ENG_Shadow_factory
+					}
+					unlock_mio_trait_tooltip = ENG_Shadow_factory
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Priority_Production_Plan
+		prerequisite = { 
+			focus = ENG_Central_coordination_of_national_defense_production
+		}
+		icon = GFX_focus_generic_combined_arms
+		x = 2
+		y = 3
+		relative_position_id = royal_ordinance_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_war = yes
+		}
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_ideas = ENG_Priority_Production_Plan
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Standardize_and_simplify_production_planning
+		prerequisite = { 
+			focus = ENG_Central_coordination_of_national_defense_production
+		}
+		icon = GFX_focus_BRA_rubber_war
+		x = 4
+		y = 3
+		relative_position_id = royal_ordinance_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_war = yes
+		}
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_ideas = ENG_Standardize_and_simplify_production_planning
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Synthetic_fuel_program
+		prerequisite = { 
+			focus = ENG_Central_coordination_of_national_defense_production
+		}
+		icon = GFX_focus_generic_stockpile_fuel
+		x = 6
+		y = 3
+		relative_position_id = royal_ordinance_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_war = yes
+		}
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Synthetic_fuel_program
+				bonus = 2
+				uses = 2
+				category = cat_synth_oil
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = {
+						building = synthetic_refinery
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = {
+						building = synthetic_refinery
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = {
+						building = fuel_silo
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = fuel_silo
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = {
+						building = fuel_silo
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = fuel_silo
+					level = 3
+					instant_build = yes
+				}
+			}
+			add_ideas = ENG_Synthetic_fuel_program
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_National_service_plan
+		prerequisite = { 
+			focus = ENG_Central_coordination_of_national_defense_production
+		}
+		icon = GFX_focus_CHL_la_corporacion_araucania
+		x = -2
+		y = 3
+		relative_position_id = royal_ordinance_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_war = yes
+		}
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_ideas = ENG_National_service_plan
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = army_rearmament_focus
+		prerequisite = { focus = ENG_chiefs_of_staff_committee }
+		icon = GFX_generic_army_junta
+		x = -8
+		y = 2
+		relative_position_id = general_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			country_event = ENG_flavor.14
+			set_variable = { ENG_Infantry_equipment_innovation_available = 0 }
+			set_variable = { ENG_Artillery_and_support_weapon_upgrades_available = 0 }
+			set_variable = { ENG_Modernization_of_communications_and_command_available = 0 }
+			set_variable = { ENG_Mechanized_infantry_available = 0 }
+			set_variable = { ENG_Innovation_in_armored_tactics_available = 0 }
+			set_variable = { ENG_Basic_training_for_new_recruits_available = 0 }
+			set_variable = { ENG_Construction_of_elite_special_forces_available = 0 }
+			set_variable = { ENG_Training_of_non_commissioned_officers_and_commanders_available = 0 }
+			unlock_decision_category_tooltip = army_rearmament_focus
+			army_experience = 25
+			add_doctrine_cost_reduction = {
+				name = army_rearmament_focus
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Infantry_equipment_innovation
+		prerequisite = { focus = army_rearmament_focus }
+		icon = GFX_focus_focus_fra_maquis
+		x = -2
+		y = 1
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_tech_bonus = {
+				name = ENG_Infantry_equipment_innovation
+				bonus = 2
+				uses = 1
+				category = infantry_weapons
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_bb_gj  = 0.1 }
+			add_to_variable = { ENG_bb_fy  = 0.1 }
+			custom_effect_tooltip = ENG_Infantry_equipment_innovation_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Artillery_and_support_weapon_upgrades
+		prerequisite = { focus = army_rearmament_focus }
+		icon = GFX_generic_military_equipment
+		x = 0
+		y = 1
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_tech_bonus = {
+				name = ENG_Artillery_and_support_weapon_upgrades
+				bonus = 2
+				uses = 1
+				category = artillery
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_pb_gj  = 0.1 }
+			add_to_variable = { ENG_pb_fy  = 0.1 }
+			custom_effect_tooltip = ENG_Artillery_and_support_weapon_upgradesv_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Modernization_of_communications_and_command
+		prerequisite = { focus = army_rearmament_focus }
+		icon = GFX_generic_support_equipment
+		x = 2
+		y = 1
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			army_experience = 10
+			add_tech_bonus = {
+				name = ENG_Modernization_of_communications_and_command
+				bonus = 2
+				uses = 1
+				category = support_tech	
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_HP  = 0.1 }
+			add_to_variable = { ENG_zyl = 0.06 }
+			custom_effect_tooltip = ENG_Modernization_of_communications_and_command_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Mechanized_infantry
+		prerequisite = { focus = ENG_Infantry_equipment_innovation }
+		prerequisite = { focus = ENG_Artillery_and_support_weapon_upgrades }
+		icon = GFX_focus_FIN_motti_tactics
+		x = -1
+		y = 2
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = {
+				name = ENG_Mechanized_infantry
+				bonus = 2
+				uses = 1
+				category = motorized_equipment
+			}
+			add_to_variable = { ENG_mt_bb_gj  = 0.1 }
+			add_to_variable = { ENG_mt_bb_fy = 0.1 }
+			add_to_variable = { ENG_jxh_gj  = 0.1 }
+			add_to_variable = { ENG_jxh_fy = 0.1 }
+			custom_effect_tooltip = ENG_Mechanized_infantry_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Innovation_in_armored_tactics
+		prerequisite = { focus = ENG_Modernization_of_communications_and_command }
+		prerequisite = { focus = ENG_Artillery_and_support_weapon_upgrades }
+		icon = GFX_focus_generic_license_production
+		x = 1
+		y = 2
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_tech_bonus = {
+				name = ENG_Innovation_in_armored_tactics
+				bonus = 2
+				uses = 1
+				category = armor
+			}
+			add_to_variable = { ENG_tk_gj  = 0.1 }
+			add_to_variable = {ENG_tk_fy = 0.1 }
+			add_to_variable = { ENG_lj_sd  = 0.04 }
+			custom_effect_tooltip = ENG_Innovation_in_armored_tactics_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Basic_training_for_new_recruits
+		prerequisite = { focus = ENG_Mechanized_infantry }
+		icon = GFX_focus_generic_little_entente
+		x = -2
+		y = 3
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			army_experience = 25
+			add_doctrine_cost_reduction = {
+				name = ENG_Basic_training_for_new_recruits
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			add_to_variable = { ENG_lj_zzd_xs  = 0.1 }
+			add_to_variable = { ENG_lj_zzd_hf_xs = 0.2 }
+			custom_effect_tooltip = ENG_Basic_training_for_new_recruits_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Training_of_non_commissioned_officers_and_commanders
+		prerequisite = { focus = ENG_Innovation_in_armored_tactics }
+		icon = GFX_focus_generic_military_mission
+		x = 2
+		y = 3
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			army_experience = 25
+			add_doctrine_cost_reduction = {
+				name = ENG_Training_of_non_commissioned_officers_and_commanders
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			add_to_variable = { ENG_jh_sd  = 0.15 }
+			add_to_variable = { ENG_jh_sx = 0.1 }
+			custom_effect_tooltip = ENG_Training_of_non_commissioned_officers_and_commanders_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Construction_of_elite_special_forces
+		prerequisite = { focus = ENG_Innovation_in_armored_tactics }
+		prerequisite = { focus = ENG_Mechanized_infantry }
+		icon = GFX_focus_generic_women_in_military
+		x = 0
+		y = 3
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_potential_special_forces_tree = yes
+			set_technology = { ENG_units_marine_tech = 1}
+			add_to_variable = { ENG_lj_gj  = 0.1 }
+			add_to_variable = { ENG_lj_fy = 0.1 }
+			add_to_variable = { ENG_tp  = 0.1 }
+			custom_effect_tooltip = ENG_Construction_of_elite_special_forces_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Comprehensive_logistics_reform
+		prerequisite = { focus = ENG_Basic_training_for_new_recruits }
+		icon = GFX_focus_generic_supply_line
+		x = -3
+		y = 4
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_to_variable = { ENG_bj_xh  = -0.1 }
+			add_to_variable = { ENG_xx_bj = 48 }
+			add_to_variable = { ENG_bj_fw = 0.1 }
+			add_to_variable = { ENG_sh = -0.15 }
+			custom_effect_tooltip = ENG_Comprehensive_logistics_reform_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Improved_fortifications_and_trench_tactics
+		prerequisite = { focus = ENG_Basic_training_for_new_recruits focus = ENG_Construction_of_elite_special_forces }
+		icon = GFX_focus_generic_mining_industry
+		x = -1
+		y = 4
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_to_variable = { ENG_zd_qh  = 5 }
+			add_to_variable = { ENG_zd_qh_xs = 0.1 }
+			add_to_variable = { ENG_qh_sd_xs = 0.25 }
+			add_to_variable = { ENG_zc = 0.5 }
+			custom_effect_tooltip =  ENG_Improved_fortifications_and_trench_tactics_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Allied_coordination
+		prerequisite = { focus = ENG_Training_of_non_commissioned_officers_and_commanders focus = ENG_Construction_of_elite_special_forces }
+		icon = GFX_focus_generic_limited_social_mobilization
+		x = 1
+		y = 4
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_to_variable = { ENG_xtx = 0.05 }
+			add_to_variable = { ENG_jd_kd = -0.1 }
+			add_to_variable = { ENG_lj_ky = 0.15 }
+			custom_effect_tooltip =  ENG_Allied_coordination_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Field_hospital_construction
+		prerequisite = { focus = ENG_Training_of_non_commissioned_officers_and_commanders }
+		icon = GFX_focus_LAT_latvia_for_latvians
+		x = 3
+		y = 4
+		relative_position_id = army_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_to_variable = { ENG_HP = 0.05 }
+			add_to_variable = { ENG_sb_jy = -0.15 }
+			add_to_variable = { ENG_bw_cf = -0.1 }
+			custom_effect_tooltip =  ENG_Field_hospital_construction_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = air_rearmament_focus
+		prerequisite = { focus = ENG_chiefs_of_staff_committee }
+		icon = GFX_focus_ENG_RAF
+		x = 8
+		y = 2
+		relative_position_id = general_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+			custom_trigger_tooltip =  {
+				tooltip = air_focus_bypass_tt
+				NOT = {
+					any_owned_state = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+				}
+			}
+		}
+
+		complete_tooltip = {
+			every_state = {
+				limit = { has_state_flag = air_rearmament_focus_2AirBase }
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}		
+			}
+		}
+
+		completion_reward = {
+			country_event = ENG_flavor.15
+			air_experience = 25
+			add_doctrine_cost_reduction = {
+				name = air_rearmament_focus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 1
+					}
+					OR = {
+						region = 1
+						region = 2
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = air_rearmament_focus_2AirBase
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 1
+					}
+					OR = {
+						region = 1
+						region = 2
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}			
+				set_state_flag = air_rearmament_focus_2AirBase
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 1
+					}
+					OR = {
+						region = 1
+						region = 2
+						region = 3
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}			
+				set_state_flag = air_rearmament_focus_2AirBase
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 1
+					}
+					OR = {
+						region = 1
+						region = 2
+						region = 3
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}			
+				set_state_flag = air_rearmament_focus_2AirBase
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 1
+					}
+					OR = {
+						region = 1
+						region = 2
+						region = 3
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}			
+				set_state_flag = air_rearmament_focus_2AirBase
+			}
+
+			if = {
+				limit = {
+					NOT = {
+						any_owned_state = {
+							free_building_slots = {
+								building = air_base
+								size > 1
+							}
+							OR = {
+								region = 1
+								region = 2
+								region = 3
+							}
+						}			
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}			
+					set_state_flag = air_rearmament_focus_2AirBase
+				}
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}			
+					set_state_flag = air_rearmament_focus_2AirBase
+				}
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}			
+					set_state_flag = air_rearmament_focus_2AirBase
+				}
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}			
+					set_state_flag = air_rearmament_focus_2AirBase
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Fighter_technology_upgrade_and_new_aircraft_development
+		prerequisite = { focus = air_rearmament_focus }
+		icon = GFX_focus_generic_copy_plane_designs
+		x = -1
+		y = 1
+		relative_position_id = air_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_tech_bonus = {
+				name = ENG_Fighter_technology_upgrade_and_new_aircraft_development
+				bonus = 2
+				uses = 1
+				category = light_fighter
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 1
+					}
+					OR = {
+						region = 1
+						region = 2
+						region = 3
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}			
+			}
+			add_to_variable = { ENG_air_agility_factor = 0.1 }
+			add_to_variable = { ENG_air_maximum_speed_factor = 0.15 }
+			add_to_variable = { ENG_air_range_factor = 0.05 }
+			add_to_variable = { ENG_air_accidents_factor = -0.15 }
+			custom_effect_tooltip = ENG_Fighter_technology_upgrade_and_new_aircraft_development_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Reform_of_pilot_training_system
+		prerequisite = { focus = air_rearmament_focus }
+		icon = GFX_focus_generic_naval_discipline
+		x = 1
+		y = 1
+		relative_position_id = air_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			air_experience = 15
+			add_doctrine_cost_reduction = {
+				name = ENG_Reform_of_pilot_training_system
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 1
+					}
+					OR = {
+						region = 1
+						region = 2
+						region = 3
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}			
+			}
+			add_to_variable = { ENG_air_mission_efficiency = 0.1 }
+			add_to_variable = { ENG_air_training_xp_gain_factor = 0.05 }
+			add_to_variable = { ENG_air_mission_xp_gain_factor = 0.05 }
+			add_to_variable = { ENG_air_wing_xp_loss_when_killed_factor = -0.15 }
+			custom_effect_tooltip = ENG_Reform_of_pilot_training_system_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Strengthen_air_defense_and_radar_systems
+		prerequisite = { focus = ENG_Fighter_technology_upgrade_and_new_aircraft_development focus = ENG_Reform_of_pilot_training_system }
+		icon = GFX_focus_generic_air_bases
+		x = 0
+		y = 2
+		relative_position_id = air_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_tech_bonus = {
+				name = ENG_Radar_technology_research_and_development
+				bonus = 2
+				uses = 1
+				category = electronics
+			}
+			add_to_variable = { ENG_air_defence_factor = 0.1 }
+			add_to_variable = { ENG_air_detection = 0.1 }
+			add_to_variable = { ENG_air_intercept_efficiency = 0.1 }
+			custom_effect_tooltip = ENG_Strengthen_air_defense_and_radar_systems_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Tactical_improvement_and_joint_operations
+		prerequisite = { focus = ENG_Fighter_technology_upgrade_and_new_aircraft_development }
+		icon = GFX_focus_SOV_women_in_aviation
+		x = -1
+		y = 3
+		relative_position_id = air_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			air_experience = 25
+			add_doctrine_cost_reduction = {
+				name = ENG_Tactical_improvement_and_joint_operations
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 1
+					}
+					OR = {
+						region = 1
+						region = 2
+						region = 3
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}			
+			}
+			add_to_variable = { ENG_air_cas_present_factor = 0.15 }
+			add_to_variable = { ENG_air_cas_efficiency = 0.1 }
+			add_to_variable = { ENG_air_escort_efficiency = 0.1 }
+			custom_effect_tooltip = ENG_Tactical_improvement_and_joint_operations_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Large_formations_and_flexible_operations
+		prerequisite = { focus = ENG_Reform_of_pilot_training_system }
+		icon = GFX_focus_generic_cas_aircraft
+		x = 1
+		y = 3
+		relative_position_id = air_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			air_experience = 25
+			add_doctrine_cost_reduction = {
+				name = ENG_Tactical_improvement_and_joint_operations
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 1
+					}
+					OR = {
+						region = 1
+						region = 2
+						region = 3
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}			
+			}
+			add_to_variable = { ENG_air_agility_factor = 0.05 }
+			add_to_variable = { ENG_air_attack_factor = 0.1 }
+			add_to_variable = { ENG_air_superiority_efficiency = 0.1 }
+			add_to_variable = { ENG_air_mission_efficiency = 0.05 }
+			custom_effect_tooltip = ENG_Large_formations_and_flexible_operations_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Carrier_air_force_development
+		prerequisite = { focus = ENG_Tactical_improvement_and_joint_operations }
+		icon = GFX_focus_SMB_blue_water_fleet
+		x = -2
+		y = 4
+		relative_position_id = air_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Carrier_air_force_development
+				bonus = 2
+				uses = 1
+				category = naval_air
+			}
+			add_to_variable = { ENG_air_nav_efficiency = 0.1 }
+			add_to_variable = { ENG_naval_strike_attack_factor = 0.15 }
+			add_to_variable = { ENG_naval_strike_targetting_factor = 0.15 }
+			custom_effect_tooltip = ENG_Carrier_air_force_development_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Focus_on_night_combat_and_radar_guidance
+		prerequisite = { focus = ENG_Tactical_improvement_and_joint_operations focus = ENG_Large_formations_and_flexible_operations }
+		icon = GFX_goal_generic_build_airforce
+		x = 0
+		y = 4
+		relative_position_id = air_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_to_variable = { ENG_air_night_penalty = -0.25 }
+			add_to_variable = { ENG_air_weather_penalty = -0.25 }
+			add_to_variable = { ENG_air_accidents_factor = -0.25 }
+			add_to_variable = { ENG_air_power_projection_factor = 0.1 }
+			custom_effect_tooltip = ENG_Focus_on_night_combat_and_radar_guidance_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Bomber_Command_and_strategic_bombing
+		prerequisite = { focus = ENG_Large_formations_and_flexible_operations }
+		icon = GFX_focus_SWE_marauder_bombers
+		x = 2
+		y = 4
+		relative_position_id = air_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Bomber_Command_and_strategic_bombing
+				bonus = 2
+				uses = 1
+				category = cat_strategic_bomber
+			}
+			add_to_variable = { ENG_air_bombing = 0.25 }
+			add_to_variable = { ENG_air_bombing_targetting = 0.25 }
+			add_to_variable = { ENG_strategic_bomb_visibility = -0.25 }
+			add_to_variable = { ENG_air_range_factor = 0.1 }
+			custom_effect_tooltip = ENG_Bomber_Command_and_strategic_bombing_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_chiefs_of_staff_committee
+		icon = GFX_focus_eng_chiefs_of_staff_committee
+		prerequisite = { focus = general_rearmament_focus }
+		available = { 
+			
+		}
+		continue_if_invalid = yes
+		x = 0
+		y = 1
+		relative_position_id = general_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}	
+		completion_reward = {
+			army_experience = 25
+			navy_experience = 25
+			air_experience = 25
+			add_ideas = ENG_chiefs_of_staff_committee_idea
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = naval_rearmament_focus
+		prerequisite = { focus = ENG_chiefs_of_staff_committee }
+		icon = GFX_generic_naval_base
+		x = 0
+		y = 2
+		relative_position_id = general_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		bypass = {
+			custom_trigger_tooltip =  {
+				tooltip = naval_effort_tt
+				NOT = {
+					any_owned_state = {
+						free_building_slots = {
+							building = dockyard
+							size > 1
+							include_locked = yes
+						}
+					}
+				}
+			}
+		}
+
+		complete_tooltip = {
+			every_state = {
+				limit = { has_state_flag = ENG_naval_rearmament_focus_1dockyard }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		completion_reward = {
+			navy_experience = 50
+			add_doctrine_cost_reduction = {
+				name = naval_rearmament_focus
+				cost_reduction = 0.5
+				uses = 1
+				category = naval_doctrine
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				set_state_flag = ENG_naval_rearmament_focus_1dockyard
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				set_state_flag = ENG_naval_rearmament_focus_1dockyard
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				set_state_flag = ENG_naval_rearmament_focus_1dockyard
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				set_state_flag = ENG_naval_rearmament_focus_1dockyard
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_secure_the_imperial_shipping_routes
+		prerequisite = { focus = naval_rearmament_focus }
+		icon = GFX_focus_generic_cruiser2
+		x = -2
+		y = 2
+
+		relative_position_id = naval_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_secure_the_imperial_shipping_routes
+				bonus = 2.0
+				ahead_reduction = 0.5
+				uses = 1
+				category = cl_tech
+				category = dd_tech
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_navy_screen_attack_factor = 0.1 }
+			add_to_variable = { ENG_navy_screen_defence_factor = 0.1 }
+			add_to_variable = { ENG_screening_efficiency = 0.1 }
+			add_to_variable = { ENG_convoy_escort_efficiency = 0.1 }
+			custom_effect_tooltip = ENG_secure_the_imperial_shipping_routes_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_The_strengthening_of_the_carrier_strategy
+		prerequisite = { focus = ENG_secure_the_imperial_shipping_routes }
+		icon = GFX_goal_generic_navy_carrier
+		x = -3
+		y = 3
+		relative_position_id = naval_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_The_strengthening_of_the_carrier_strategy
+				bonus = 2.0
+				ahead_reduction = 0.5
+				uses = 1
+				category = cv_tech
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_naval_strike_attack_factor = 0.1 }
+			add_to_variable = { ENG_naval_strike_targetting_factor = 0.1 }
+			add_to_variable = { ENG_sortie_efficiency = 0.2 }
+			add_to_variable = { ENG_carrier_capacity_penalty_reduction = -0.2 }
+			custom_effect_tooltip = ENG_The_strengthening_of_the_carrier_strategy_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Large_fleet_strategy_adjustment
+		prerequisite = { focus = ENG_secure_the_imperial_shipping_routes }
+		icon = GFX_focus_ARG_study_the_battle_of_the_river_plate
+		x = -1
+		y = 3
+		relative_position_id = naval_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Large_fleet_strategy_adjustment
+				bonus = 2.0
+				ahead_reduction = 0.5
+				uses = 1
+				category = bc_tech
+				category = ca_tech
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_navy_capital_ship_attack_factor = 0.1 }
+			add_to_variable = { ENG_navy_capital_ship_defence_factor = 0.1 }
+			add_to_variable = { ENG_naval_light_gun_hit_chance_factor = 0.1 }
+			add_to_variable = { ENG_naval_heavy_gun_hit_chance_factor = 0.1 }
+			custom_effect_tooltip = ENG_Large_fleet_strategy_adjustment_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Technological_innovation_and_ship_modernization
+		prerequisite = { focus = naval_rearmament_focus }
+		icon = GFX_generic_naval_industry
+		x = 2
+		y = 2
+
+		relative_position_id = naval_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_Technological_innovation_and_ship_modernization
+				bonus = 2.0
+				ahead_reduction = 0.5
+				uses = 2
+				category = naval_equipment
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_naval_detection = 0.05 }
+			add_to_variable = { ENG_naval_hit_chance = 0.1 }
+			add_to_variable = { ENG_spotting_chance = 0.1 }
+			add_to_variable = { ENG_navy_max_range_factor = 0.1 }
+			custom_effect_tooltip = ENG_Technological_innovation_and_ship_modernization_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Strengthening_of_the_naval_education_and_training_system
+		prerequisite = { focus = ENG_Technological_innovation_and_ship_modernization }
+		icon = GFX_focus_SWE_coastal_support
+		x = 1
+		y = 3
+
+		relative_position_id = naval_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = ENG_Strengthening_of_the_naval_education_and_training_system
+				cost_reduction = 0.5
+				uses = 1
+				category = naval_doctrine
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_navy_org_factor = 0.15 }
+			add_to_variable = { ENG_naval_morale_factor = 0.25 }
+			add_to_variable = { ENG_naval_coordination = 0.1 }
+			add_to_variable = { ENG_positioning = 0.1 }
+			custom_effect_tooltip = ENG_Strengthening_of_the_naval_education_and_training_system_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Amphibious_combat_capability_improved
+		prerequisite = { focus = ENG_Technological_innovation_and_ship_modernization }
+		icon = GFX_generic_naval_command
+		x = 3
+		y = 3
+
+		relative_position_id = naval_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = ENG_Strengthening_of_the_naval_education_and_training_system
+				cost_reduction = 0.5
+				uses = 1
+				category = naval_doctrine
+			}
+			set_technology = { amphibious_drive = 1 }
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_dl_sj = -0.25 }
+			add_to_variable = { ENG_dl_sd = 0.1 }
+			add_to_variable = { ENG_dl_cf = -0.1 }
+			add_to_variable = { ENG_dl_sx = 10 }
+			custom_effect_tooltip = ENG_Amphibious_combat_capability_improved_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_a_s_warfare
+		prerequisite = { focus = naval_rearmament_focus }
+		icon = GFX_goal_generic_navy_anti_submarine
+		x = 0
+		y = 1
+		relative_position_id = naval_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_asw_warfare
+				bonus = 2
+				ahead_reduction = 1
+				uses = 2
+				category = asw_tech
+			}	
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_naval_detection = 0.05 }
+			add_to_variable = { ENG_navy_submarine_detection_factor = 0.1 }
+			add_to_variable = { ENG_naval_torpedo_damage_reduction_factor = 0.1 }
+			add_to_variable = { ENG_naval_torpedo_enemy_critical_chance_factor = -0.1 }
+			custom_effect_tooltip = ENG_a_s_warfare_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Submarine_force_development
+		prerequisite = { focus = ENG_a_s_warfare }
+		icon = GFX_goal_generic_navy_submarine
+		x = 0
+		y = 2
+		relative_position_id = naval_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_tech_bonus = {
+				name = ENG_asw_warfare
+				bonus = 2
+				ahead_reduction = 1
+				uses = 2
+				category = ss_tech
+			}	
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_navy_submarine_attack_factor = 0.1 }
+			add_to_variable = { ENG_navy_submarine_defence_factor = 0.1 }
+			add_to_variable = { ENG_navy_visibility = -0.1 }
+			add_to_variable = { ENG_naval_torpedo_hit_chance_factor = 0.1 }
+			custom_effect_tooltip = ENG_Submarine_force_development_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = uk_waves_focus
+		prerequisite = { focus = ENG_Strengthening_of_the_naval_education_and_training_system }
+		prerequisite = { focus = ENG_Amphibious_combat_capability_improved }
+		prerequisite = { focus = ENG_The_strengthening_of_the_carrier_strategy }
+		prerequisite = { focus = ENG_Large_fleet_strategy_adjustment }
+		icon = GFX_focus_goal_CAN_Upgrade_Fleet
+		x = 0
+		y = 4
+		relative_position_id = naval_rearmament_focus
+		cost = 4
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			set_technology = {
+				eng_tech_super_battleships_units = 1
+			}
+			add_doctrine_cost_reduction = {
+				name = k_waves_focus
+				cost_reduction = 0.5
+				uses = 2
+				category = naval_doctrine
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_ideas = ENG_uk_waves_focus
+			add_to_variable = { ENG_naval_damage_factor = 0.1 }
+			add_to_variable = { ENG_naval_defense_factor = 0.1 }
+			add_to_variable = { ENG_naval_speed_factor = 0.1 }
+			add_to_variable = { ENG_naval_critical_score_chance_factor = 0.15 }
+			custom_effect_tooltip = uk_waves_focus_tt
+		}
+	}
+
+	#focus = {
+		text_icon = IAR_focus_ENG
+	#	id = uk_embargo_focus
+	#	available = { threat > 0.1 }
+	#	icon = GFX_goal_support_democracy
+	#	x = 12
+	#	y = 0
+	#	cost = 10
+	#	ai_will_do = {
+	#		factor = 1
+	#	}	
+	#	completion_reward = {
+	#		every_other_country = {
+	#			limit = { NOT = { has_government = democratic } }
+	#			add_opinion_modifier = { target = ENG modifier = minor_sanctions }
+	#			add_opinion_modifier = { target = ENG modifier = minor_sanctions_relations } 
+	#		}
+	#	}
+	#}
+
+	### EMPIRE ###
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = uk_empire_focus 
+		mutually_exclusive = { focus = ENG_revisit_colonial_policy }
+		available = {
+			num_subjects > 0
+		} 
+		prerequisite = { focus = ENG_steady_as_she_goes }
+
+		relative_position_id = ENG_steady_as_she_goes
+		icon = GFX_goal_goal_CAN_world_safe_for_democracy
+		x = -7
+		y = 1
+		
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}	
+
+		available_if_capitulated = yes
+
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		completion_reward = {
+			country_event = ENG_flavor.16
+			add_stability = 0.1
+			every_owned_state = {
+				limit = {
+					not = { is_core_of = ROOT }
+					not = { is_on_continent = europe }
+				}
+				add_compliance = 30
+			}
+			unlock_decision_category_tooltip = ENG_the_British_Empire
+			add_to_variable = { ENG_Imperial_cohesion = 10 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt1
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = uk_service_focus 
+		prerequisite = { focus = uk_empire_focus }
+		available = {
+			num_subjects > 0
+		} 
+		icon = GFX_goal_CAN_Expand_Training_Facilities
+		x = -1
+		y = 1
+
+		relative_position_id = uk_empire_focus
+
+		cost = 4
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			army_experience = 25
+			navy_experience = 25
+			air_experience = 25
+			add_ideas = ENG_service_overseas_idea
+			add_to_variable = { ENG_Imperial_cohesion = 5 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt2
+		}
+	}
+	
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Joint_industrial_development_Program
+		prerequisite = { focus = uk_service_focus  }
+		prerequisite = { focus = uk_colonial_focus }
+		available = {
+			OR = {
+				any_country = {
+					original_tag = NZL
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = SAF
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = RAJ
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = AST
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = CAN
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = MAL
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+		bypass = {
+			bypass = {
+				CAN = {
+					exists = no
+				}
+				SAF = {
+					exists = no
+				}
+				RAJ = {
+					exists = no
+				}
+				AST = {
+					exists = no
+				}
+				NZL = {
+					exists = no
+				}
+				MAL = {
+					exists = no
+				}
+				NOT = {
+					any_state = {
+						OR = {
+							is_core_of = ENG
+							is_core_of = CAN
+							is_core_of = SAF
+							is_core_of = AST
+							is_core_of = NZL
+							is_core_of = RAJ
+							is_core_of = MAL
+						}
+						NOT = { state = 320 }
+						NOT = { state = 321 }
+						OWNER = {
+							NOT = { tag = ENG }
+						}
+					}
+				}
+			}
+		}
+		icon = GFX_focus_generic_industry_3
+		x = 0
+		y = 2
+
+		relative_position_id = uk_empire_focus
+
+		cost = 5
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_to_variable = { ENG_Imperial_cohesion = 10 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt1
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = CAN
+						tag = AST
+						tag = NZL
+						tag = SAF
+						tag = RAJ
+						tag = MAL
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Canadian_Air_Force_Expansion_Program
+		prerequisite = { focus = ENG_Joint_industrial_development_Program  }
+		available = {
+			has_war = yes
+			any_country = {
+				original_tag = CAN
+				is_in_faction_with = ROOT
+			}
+		} 
+		bypass = {
+			CAN = {
+				exists = no
+			}
+		}
+		icon = GFX_CAN_airforce
+		x = -3
+		y = 3
+
+		relative_position_id = uk_empire_focus
+
+		cost = 4
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_to_variable = { ENG_Imperial_cohesion = 5 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt2
+			add_ideas = ENG_Canadian_Air_Force_Expansion_Program
+			CAN = {
+				add_ideas = ENG_Canadian_Air_Force_Expansion_Program
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = CAN
+						free_building_slots = {
+							building = arms_factory
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = CAN
+						free_building_slots = {
+							building = arms_factory
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Shipbuilding_in_Australia
+		prerequisite = { focus = ENG_Joint_industrial_development_Program  }
+		available = {
+			has_war = yes
+			any_country = {
+				original_tag = AST
+				is_in_faction_with = ROOT
+			}
+		} 
+		bypass = {
+			AST = {
+				exists = no
+			}
+		}
+		icon = GFX_focus_AST_Royal_Australian_Navy
+		x = -1
+		y = 3
+
+		relative_position_id = uk_empire_focus
+
+		cost = 4
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_to_variable = { ENG_Imperial_cohesion = 5 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt2
+			add_ideas = ENG_Shipbuilding_in_Australia
+			AST = {
+				add_ideas = ENG_Shipbuilding_in_Australia
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = AST
+						free_building_slots = {
+							building = dockyard 
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = dockyard 
+						level = 2
+						instant_build = yes
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = AST
+						free_building_slots = {
+							building = dockyard 
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = dockyard 
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Mining_resources_development_in_South_Africa
+		prerequisite = { focus = ENG_Joint_industrial_development_Program  }
+		available = {
+			has_war = yes
+			any_country = {
+				original_tag = SAF
+				is_in_faction_with = ROOT
+			}
+		} 
+		bypass = {
+			SAF = {
+				exists = no
+			}
+		}
+		icon = GFX_focus_SAF_An_Industrialized_South_Africa
+		x = 1
+		y = 3
+
+		relative_position_id = uk_empire_focus
+
+		cost = 4
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_to_variable = { ENG_Imperial_cohesion = 5 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt2
+			SAF = {
+				275 = {
+					add_resource = {
+						type = steel
+						amount = 128
+					}	
+				}
+				719 = {
+					add_resource = {
+						type = chromium
+						amount = 168
+					}	
+				}
+				give_resource_rights = {
+					receiver = ENG
+					state = 719
+				}
+				give_resource_rights = {
+					receiver = ENG
+					state = 275
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_New_Zealand_Agricultural_Support_Programme
+		prerequisite = { focus = ENG_Joint_industrial_development_Program  }
+		available = {
+			has_war = yes
+			any_country = {
+				original_tag = NZL
+				is_in_faction_with = ROOT
+			}
+		} 
+		bypass = {
+			NZL = {
+				exists = no
+			}
+		}
+		icon = GFX_focus_NZL_New_Zealand_Army
+		x = 3
+		y = 3
+
+		relative_position_id = uk_empire_focus
+
+		cost = 4
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_to_variable = { ENG_Imperial_cohesion = 5 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt2
+			add_ideas = ENG_New_Zealand_Agricultural_Support_Programme
+			NZL = {
+				add_ideas = ENG_New_Zealand_Agricultural_Support_Programme
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = NZL
+						free_building_slots = {
+							building = infrastructure
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = NZL
+						free_building_slots = {
+							building = infrastructure
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Commonwealth_war_aid
+		prerequisite = { focus = ENG_Canadian_Air_Force_Expansion_Program focus = ENG_Shipbuilding_in_Australia }
+		available = {
+			has_war = yes
+			OR = {
+				any_country = {
+					original_tag = NZL
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = SAF
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = RAJ
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = AST
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = CAN
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = MAL
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+		bypass = {
+			bypass = {
+				CAN = {
+					exists = no
+				}
+				SAF = {
+					exists = no
+				}
+				RAJ = {
+					exists = no
+				}
+				AST = {
+					exists = no
+				}
+				NZL = {
+					exists = no
+				}
+				MAL = {
+					exists = no
+				}
+				NOT = {
+					any_state = {
+						OR = {
+							is_core_of = ENG
+							is_core_of = CAN
+							is_core_of = SAF
+							is_core_of = AST
+							is_core_of = NZL
+							is_core_of = RAJ
+							is_core_of = MAL
+						}
+						NOT = { state = 320 }
+						NOT = { state = 321 }
+						OWNER = {
+							NOT = { tag = ENG }
+						}
+					}
+				}
+			}
+		}
+		icon = GFX_focus_generic_the_giant_wakes
+		x = -2
+		y = 4
+
+		relative_position_id = uk_empire_focus
+
+		cost = 4
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_to_variable = { ENG_Imperial_cohesion = -10 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt3
+			add_offsite_building = { type = arms_factory level = 18 }
+			CAN = {
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = CAN
+						industrial_complex > 1
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 2
+					}
+				}
+			}
+			SAF = {
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = SAF
+						industrial_complex > 1
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 2
+					}
+				}
+			}
+			RAJ = {
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = RAJ
+						industrial_complex > 1
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 2
+					}
+				}
+			}
+			AST = {
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = AST
+						industrial_complex > 1
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 2
+					}
+				}
+			}
+			MAL = {
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = MAL
+						industrial_complex > 1
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 2
+					}
+				}
+			}
+			NZL = {
+				random_owned_controlled_state = {
+					limit = {
+						is_fully_controlled_by = NZL
+						industrial_complex > 1
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 2
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Mobilization_of_Commonwealth_forces
+		prerequisite = { focus = ENG_Mining_resources_development_in_South_Africa focus = ENG_Shipbuilding_in_Australia }
+		available = {
+			has_war = yes
+			OR = {
+				any_country = {
+					original_tag = NZL
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = SAF
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = RAJ
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = AST
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = CAN
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = MAL
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+		bypass = {
+			bypass = {
+				CAN = {
+					exists = no
+				}
+				SAF = {
+					exists = no
+				}
+				RAJ = {
+					exists = no
+				}
+				AST = {
+					exists = no
+				}
+				NZL = {
+					exists = no
+				}
+				MAL = {
+					exists = no
+				}
+				NOT = {
+					any_state = {
+						OR = {
+							is_core_of = ENG
+							is_core_of = CAN
+							is_core_of = SAF
+							is_core_of = AST
+							is_core_of = NZL
+							is_core_of = RAJ
+							is_core_of = MAL
+						}
+						NOT = { state = 320 }
+						NOT = { state = 321 }
+						OWNER = {
+							NOT = { tag = ENG }
+						}
+					}
+				}
+			}
+		}
+		icon = GFX_focus_CHL_departemento_de_las_tropas_nacistas_de_asalto
+		x = 0
+		y = 4
+
+		relative_position_id = uk_empire_focus
+
+		cost = 4
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_to_variable = { ENG_Imperial_cohesion = -10 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt3
+			add_ideas = ENG_Mobilization_of_Commonwealth_forces
+			add_manpower = 600000
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = CAN
+						tag = AST
+						tag = NZL
+						tag = SAF
+						tag = RAJ
+						tag = MAL
+					}
+				}
+				add_manpower = -100000
+				add_ideas = ENG_Mobilization_of_Commonwealth_forces
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_The_Commonwealth_Summit
+		prerequisite = { focus = ENG_Mining_resources_development_in_South_Africa focus = ENG_New_Zealand_Agricultural_Support_Programme }
+		available = {
+			has_war = yes
+			OR = {
+				any_country = {
+					original_tag = NZL
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = SAF
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = RAJ
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = AST
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = CAN
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = MAL
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+		bypass = {
+			bypass = {
+				CAN = {
+					exists = no
+				}
+				SAF = {
+					exists = no
+				}
+				RAJ = {
+					exists = no
+				}
+				AST = {
+					exists = no
+				}
+				NZL = {
+					exists = no
+				}
+				MAL = {
+					exists = no
+				}
+				NOT = {
+					any_state = {
+						OR = {
+							is_core_of = ENG
+							is_core_of = CAN
+							is_core_of = SAF
+							is_core_of = AST
+							is_core_of = NZL
+							is_core_of = RAJ
+							is_core_of = MAL
+						}
+						NOT = { state = 320 }
+						NOT = { state = 321 }
+						OWNER = {
+							NOT = { tag = ENG }
+						}
+					}
+				}
+			}
+		}
+		icon = GFX_focus_generic_improve_the_administration
+		x = 2
+		y = 4
+
+		relative_position_id = uk_empire_focus
+
+		cost = 4
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_to_variable = { ENG_Imperial_cohesion = 10 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt1
+			add_ideas = ENG_The_Commonwealth_Summit
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_imperial_federation
+		prerequisite = { focus = ENG_Commonwealth_war_aid }
+		prerequisite = { focus = ENG_Mobilization_of_Commonwealth_forces }
+		prerequisite = { focus = ENG_The_Commonwealth_Summit }
+		available = {
+			ENG_imperial_federation_available = yes
+			OR = {
+				any_country = {
+					original_tag = NZL
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = SAF
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = RAJ
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = AST
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = CAN
+					is_in_faction_with = ROOT
+				}
+				any_country = {
+					original_tag = MAL
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+		bypass = {
+			bypass = {
+				CAN = {
+					exists = no
+				}
+				SAF = {
+					exists = no
+				}
+				RAJ = {
+					exists = no
+				}
+				AST = {
+					exists = no
+				}
+				NZL = {
+					exists = no
+				}
+				MAL = {
+					exists = no
+				}
+				NOT = {
+					any_state = {
+						OR = {
+							is_core_of = ENG
+							is_core_of = CAN
+							is_core_of = SAF
+							is_core_of = AST
+							is_core_of = NZL
+							is_core_of = RAJ
+							is_core_of = MAL
+						}
+						NOT = { state = 320 }
+						NOT = { state = 321 }
+						OWNER = {
+							NOT = { tag = ENG }
+						}
+					}
+				}
+			}
+		}
+		icon = GFX_focus_CAN_god_save_empire
+		x = 0
+		y = 5
+
+		relative_position_id = uk_empire_focus
+
+		cost = 8
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_ideas = ENG_imperial_federation_suzerain
+			IF = {
+				limit = {
+					is_ai = no
+				}
+				annex_country = { target = CAN transfer_troops = no } 
+				every_state = {
+					limit = {
+						is_core_of = CAN
+					}
+				   	add_core_of = ENG
+				}	
+				annex_country = { target = AST transfer_troops = no } 
+				every_state = {
+					limit = {
+						is_core_of = AST
+					}
+				   	add_core_of = ENG
+				}
+				annex_country = { target = NZL transfer_troops = no } 
+				every_state = {
+					limit = {
+						is_core_of = NZL
+					}
+				   	add_core_of = ENG
+				}
+				annex_country = { target = IRE transfer_troops = no } 
+				every_state = {
+					limit = {
+						is_core_of = IRE
+					}
+					add_core_of = ENG
+				} 
+			}
+			every_other_country = {
+				limit = {
+					is_subject_of = ENG
+					NOT = { 
+						has_idea = ENG_imperial_federation_vassal
+					}
+				}
+				add_ideas = ENG_imperial_federation_vassal
+			}
+		}
+	}
+
+	### DECOLONIZATION ###
+
+	### END OF DECOLONIZATION ###
+	
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = uk_colonial_focus 
+		prerequisite = { focus = uk_empire_focus }
+		icon = GFX_focus_research2
+		x = 1
+		y = 1
+		available = {
+			num_subjects > 0
+		} 
+		relative_position_id = uk_empire_focus
+		cost = 4
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_research_slot = 1
+			add_ideas = { ENG_colonial_elite }
+			add_to_variable = { ENG_Imperial_cohesion = 5 }
+			custom_effect_tooltip = ENG_Imperial_cohesion_tt2
+		}
+	}
+	
+
+	
+	### DEMOCRATIC BRANCH - STEADY AS SHE GOES ###
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_steady_as_she_goes
+		mutually_exclusive = { focus = ENG_a_change_in_course }
+		icon = GFX_goal_support_democracy
+
+		x = 38
+		y = 0
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = ENG_abdication_crisis_normal_marriage
+					has_country_flag = ENG_abdication_crisis_morganatic_marriage
+				}
+			}
+		}
+
+		available = { 
+			if = {
+				limit = {
+					NOT = { has_country_flag = ENG_abdication_crisis_changed_mind }
+				}
+				NOT = { has_country_flag = edward_viii_refused_to_abdicate_flag }
+			}
+		}
+		cancel_if_invalid = yes
+
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}	
+		completion_reward = {
+			country_event = ENG_flavor.3
+			add_political_power = 100
+			set_technology = { ENG_units_tech = 1}
+			add_ideas = ENG_steady_as_she_goes_idea
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	### GLOBAL DEFENSE BRANCH ###
+
+	### HOME DEFENCE BRANCH
+
+	### GERMAN WAR ###
+
+	# START IRAQ/IRAN/USSR INTERVENTION #
+
+	# END IRAQ/IRAN/USSR INTERVENTION #
+
+	### END ROAD TO WAR WITH GERMANY ###
+
+	### SCANDINAVIAN BRANCH ####
+
+	### END SCANDINAVIAN BRANCH ###
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_prepare_for_the_inevitable
+		available = {
+			or = {
+				threat > 0.1
+				has_war = yes
+			}
+		}		
+		prerequisite = { focus =  ENG_steady_as_she_goes }
+
+		icon = GFX_Focus_Military_Mobilisation
+		x = 7
+		y = 1
+		
+		relative_position_id =  ENG_steady_as_she_goes
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		
+		completion_reward = {
+			country_event = ENG_flavor.7
+			add_war_support = 0.05
+			add_ideas = ENG_prepare_for_the_inevitable_idea
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Anglo_french_mutual_defense_Treaty
+		available = {
+			is_in_faction_with = FRA
+		}		
+		prerequisite = { focus =  ENG_prepare_for_the_inevitable }
+
+		icon = GFX_focus_chi_reach_out_to_france
+		x = -1
+		y = 1
+		
+		relative_position_id =  ENG_prepare_for_the_inevitable
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}	
+		completion_reward = {
+			add_war_support = 0.05
+			FRA = { 
+				give_guarantee = ENG
+				give_military_access = ENG
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 3000
+					producer = ENG
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 500
+					producer = ENG
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = FRA
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 500
+				producer = FRA
+			}
+			give_guarantee = FRA 
+			give_military_access = FRA 
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Guarantee_Polish_independence
+		available = {
+			threat > 0.1
+			GER = {
+				has_completed_focus = GER_end_of_czechoslovakia
+			}
+		}		
+		prerequisite = { focus =  ENG_prepare_for_the_inevitable }
+
+		icon = GFX_focus_POL_prepare_for_the_inevitable
+		x = 1
+		y = 1
+		
+		relative_position_id =  ENG_prepare_for_the_inevitable
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}	
+		completion_reward = {
+			add_war_support = 0.05
+			give_guarantee = POL 
+			POL = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 3000
+					producer = ENG
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 500
+					producer = ENG
+				}
+			}
+			country_event = ENG_flavor.8
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_End_appeasement
+		available = {
+			GER = {
+				has_completed_focus = GER_end_of_czechoslovakia
+				#or = {
+				#	has_war_with = ENG
+				#	has_war_with = FRA
+				#	has_war_with = POL
+				#}
+			}
+		}		
+		prerequisite = { focus =  ENG_Guarantee_Polish_independence }
+		prerequisite = { focus =  ENG_Anglo_french_mutual_defense_Treaty }
+		icon = GFX_focus_ARG_crackdown_on_corruption
+		x = 0
+		y = 2
+		
+		relative_position_id =  ENG_prepare_for_the_inevitable
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			#country_event = ENG_flavor.21
+			add_political_power = 100
+			add_war_support = 0.05
+			remove_ideas = ENG_appeasement
+			add_timed_idea = { idea = ENG_Emergency_arms_mobilization days = 365 }
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_For_whom_the_bell_tolls
+		available = {
+			has_war = yes
+		}		
+		prerequisite = { focus = ENG_End_appeasement }
+		icon = GFX_focus_AST_never_gallipoli
+		x = 0
+		y = 3
+		
+		relative_position_id =  ENG_prepare_for_the_inevitable
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}	
+		completion_reward = {
+			country_event = ENG_flavor.18
+			add_political_power = 100
+			add_war_support = 0.1
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.1
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Battle_of_Britain
+		available = {
+			has_war_with = GER
+		}		
+		prerequisite = { focus = ENG_For_whom_the_bell_tolls }
+		icon = GFX_focus_ENG_RAF_Armys_Best_Friend
+		x = 3
+		y = 1
+		
+		relative_position_id =  ENG_For_whom_the_bell_tolls
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_timed_idea = { idea = ENG_Battle_of_Britain days = 365 }
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Operational_strategy_in_Africa
+		available = {
+			has_war_with = ITA
+		}		
+		prerequisite = { focus = ENG_Battle_of_Britain }
+		icon = GFX_focus_ENG_Locking_Down_the_Med
+		x = 2
+		y = 2
+		
+		relative_position_id =  ENG_For_whom_the_bell_tolls
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			unlock_decision_category_tooltip = ENG_Operational_strategy_in_Africa
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Complete_closure_of_the_Atlantic
+		available = {
+			has_war_with = GER
+			has_war_with = ITA
+		}		
+		prerequisite = { focus = ENG_Battle_of_Britain }
+		icon = GFX_focus_generic_cruiser_submarines
+		x = 4
+		y = 2
+		
+		relative_position_id =  ENG_For_whom_the_bell_tolls
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					GER = {
+						not = {
+							has_idea = ENG_Block_by_British_Navy
+						}
+					}
+				}
+				GER = {
+					add_ideas = ENG_Block_by_British_Navy
+				}
+			}
+			if = {
+				limit = {
+					ITA = {
+						not = {
+							has_idea = ENG_Block_by_British_Navy
+						}
+					}
+				}
+				ITA = {
+					add_ideas = ENG_Block_by_British_Navy
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_A_thousand_bombs
+		available = {
+			has_war_with = GER
+		}		
+		prerequisite = { focus = ENG_Operational_strategy_in_Africa }
+		prerequisite = { focus = ENG_Complete_closure_of_the_Atlantic }
+		icon = GFX_goal_ENG_RAF_Unconditional_Destruction
+		x = 3
+		y = 3
+		
+		relative_position_id =  ENG_For_whom_the_bell_tolls
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_timed_idea = { idea = ENG_A_thousand_bombs days = 365 }
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Guerrilla_warfare_behind_enemy_lines
+		available = {
+			has_war_with = GER
+		}		
+		prerequisite = { focus = ENG_A_thousand_bombs }
+		icon = GFX_focus_SWE_lottakoren
+		x = 2
+		y = 4
+		
+		relative_position_id =  ENG_For_whom_the_bell_tolls
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = ENG_Guerrilla_warfare_behind_enemy_lines_tt
+			every_other_country = {
+				limit = {
+					has_war_with = GER
+					is_in_faction_with = ENG
+					or = {
+						surrender_progress > 0
+						has_capitulated = yes
+					}
+				}
+				add_ideas = ENG_Guerrilla_warfare_behind_enemy_lines
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Counterattack_on_the_continent
+		available = {
+			has_war_with = GER
+			has_country_flag = ENG_Africa_Strategy_Victory
+		}		
+		prerequisite = { focus = ENG_A_thousand_bombs }
+		icon = GFX_goal_AUS_cantonal_eurotopia
+		x = 4
+		y = 4
+		
+		relative_position_id =  ENG_For_whom_the_bell_tolls
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			unlock_decision_category_tooltip = ENG_Counterattack_on_the_continent
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Darkest_hour
+		available = {
+			has_war_with = GER
+			FRA = {
+				has_war_with = GER
+			}
+			or = {
+				FRA = {
+					has_capitulated = yes
+				}
+				FRA = {
+					surrender_progress > 0.8
+				}
+				FRA = {
+					exists = no
+				}
+				FRA = {
+					is_subject_of = GER
+				}
+			}
+		}		
+		prerequisite = { focus = ENG_For_whom_the_bell_tolls }
+		icon = GFX_ENG_Darkest_hour
+		x = 0
+		y = 2
+		
+		relative_position_id =  ENG_For_whom_the_bell_tolls
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			country_event = TDB.7
+			add_ideas = ENG_Darkest_hour
+			remove_ideas = ENG_The_winner_of_the_world_War1
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Alliance_with_the_Soviet_Union
+		available = {
+			has_war_with = GER
+			SOV = {
+				has_war_with = GER
+				surrender_progress > 0.4
+			}
+		}	
+		bypass = {
+			is_in_faction_with = SOV
+		}	
+		prerequisite = { focus = ENG_Darkest_hour }
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		x = 0
+		y = 4
+		
+		relative_position_id =  ENG_For_whom_the_bell_tolls
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			SOV = {
+				add_ideas = IAR_Allied_aid
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 15000
+					producer = ENG
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 3000
+					producer = ENG
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 1500
+					producer = ENG
+				}
+				add_equipment_to_stockpile = {
+					type = motorized_equipment
+					amount = 500
+					producer = ENG
+				}
+				add_equipment_to_stockpile = {
+					type = convoy
+					amount = 125
+					producer = ENG
+				}
+				add_equipment_to_stockpile = {
+					type = train_equipment
+					amount = 125
+					producer = ENG
+				}
+			}
+			SOV = { 
+				give_military_access = ENG
+			}
+			ENG = {
+				add_to_faction = SOV
+				add_to_faction = TAN
+				add_to_faction = MON
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_War_cabinet
+		available = {
+			has_war = yes
+		}		
+		prerequisite = { focus = ENG_For_whom_the_bell_tolls }
+		icon = GFX_focus_ENG_We_Shall_Never_Surrender
+		x = -3
+		y = 1
+		
+		relative_position_id =  ENG_For_whom_the_bell_tolls
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			ENG_winston_churchill = {
+				add_country_leader_trait = ENG_War_cabinet_trait
+			}
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Wartime_production_expansion
+		available = {
+			has_war = yes
+		}		
+		prerequisite = { focus = ENG_War_cabinet }
+		icon = GFX_focus_generic_the_giant_wakes
+		x = -1
+		y = 1
+		
+		relative_position_id =  ENG_War_cabinet
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = ENG_Wartime_production_expansion
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Mobilize_women
+		available = {
+			has_war = yes
+		}		
+		prerequisite = { focus = ENG_War_cabinet }
+		icon = GFX_focus_SOV_womens_fascist_movement
+		x = 1
+		y = 1
+		
+		relative_position_id =  ENG_War_cabinet
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = ENG_Mobilize_women
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Wartime_press_control
+		available = {
+			has_war = yes
+		}		
+		prerequisite = { focus = ENG_Wartime_production_expansion }
+		prerequisite = { focus = ENG_Mobilize_women }
+		icon = GFX_ENG_bbc
+		x = 0
+		y = 2
+		
+		relative_position_id =  ENG_War_cabinet
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = ENG_Wartime_press_control
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_War_bond_issue
+		available = {
+			has_war = yes
+		}		
+		prerequisite = { focus = ENG_Wartime_press_control }
+		icon = GFX_focus_mex_privatisation
+		x = -1
+		y = 3
+		
+		relative_position_id =  ENG_War_cabinet
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = ENG_War_bond_issue
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Royal_commiseration_army
+		available = {
+			has_war = yes
+		}		
+		prerequisite = { focus = ENG_Wartime_press_control }
+		icon = GFX_focus_eng_god_save_the_king
+		x = 1
+		y = 3
+		
+		relative_position_id =  ENG_War_cabinet
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = ENG_Royal_commiseration_army
+			add_power_balance_value = {
+				id = ENG_example_balance
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Atlantic_charter
+		available = {
+		OR = {
+			date > 1941.1.1
+			surrender_progress > 0.01
+		}
+			has_war = yes
+			USA = {
+				has_war = no
+				has_government = democratic
+			}
+		}		
+		bypass = {
+			is_in_faction_with = USA
+		}	
+		prerequisite = { focus = ENG_For_whom_the_bell_tolls }
+		icon = GFX_focus_ARG_join_the_allies
+		x = -7
+		y = 4
+		
+		relative_position_id =  ENG_prepare_for_the_inevitable
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}	
+		completion_reward = {
+			country_event = ENG_flavor.19
+			country_event = ENG_flavor.20
+			USA = {
+				country_event = ENG_flavor.20
+			}
+			add_political_power = 50
+			add_stability = 0.05
+			USA = { 
+				give_military_access = ENG
+			}
+			ENG = {
+				add_to_faction = USA
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Lend_lease_assistance
+		available = {
+			is_in_faction_with = USA
+		}		
+		prerequisite = { focus = ENG_Atlantic_charter }
+		icon = GFX_focus_generic_american_investments
+		x = -1
+		y = 1
+		
+		relative_position_id =  ENG_Atlantic_charter
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}	
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 30000
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 6000
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 3000
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 1000
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 250
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = train_equipment
+				amount = 250
+				producer = USA
+			}
+			add_ideas = ENG_Lend_lease_assistance
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Atlantic_escort_system
+		available = {
+			is_in_faction_with = USA
+		}		
+		prerequisite = { focus = ENG_Atlantic_charter }
+		icon = GFX_focus_ICE_modernizing_the_coast_guard
+		x = 1
+		y = 1
+		
+		relative_position_id =  ENG_Atlantic_charter
+
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_timed_idea = { idea = ENG_Atlantic_escort_system  days = 1095 }
+			USA = {
+				add_timed_idea = { idea = ENG_Atlantic_escort_system  days = 1095 }
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_British_and_American_tank_technology_exchange
+		available = {
+			is_in_faction_with = USA
+		}		
+		prerequisite = { focus = ENG_Lend_lease_assistance }
+		prerequisite = { focus = ENG_Atlantic_escort_system }
+		icon = GFX_goal_generic_army_tanks
+		x = 0
+		y = 2
+		
+		relative_position_id =  ENG_Atlantic_charter
+		cost = 4
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			set_technology = { USA_ENG_Sherman_tank_destroyer_tech = 1}
+			add_tech_bonus = {
+				name = ENG_British_and_American_tank_technology_exchange
+				bonus = 1
+				ahead_reduction = 2
+				uses = 1
+				category = armor
+			}
+			USA = {
+				add_tech_bonus = {
+					name = ENG_British_and_American_tank_technology_exchange
+					bonus = 1
+					ahead_reduction = 2
+					uses = 1
+					category = armor
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Reorganizing_intelligence_agencies
+		available = {
+			
+		}		
+		prerequisite = { focus = ENG_For_whom_the_bell_tolls }
+		icon = GFX_focus_generic_vatican_agents
+		x = 7
+		y = 4
+		
+		relative_position_id =  ENG_prepare_for_the_inevitable
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			create_intelligence_agency = {
+				name = "军情六处"
+				icon = GFX_intelligence_agency_logo_agency
+			}
+			add_dynamic_modifier = { modifier = ENG_Intelligence_agency }
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_The_establishment_of_Bletchley_Park
+		available = {
+			
+		}		
+		prerequisite = { focus = ENG_Reorganizing_intelligence_agencies }
+		icon = GFX_focus_ICE_embrace_the_workers_revolution
+		x = -1
+		y = 1
+		
+		relative_position_id =  ENG_Reorganizing_intelligence_agencies
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { ENG_crypto_strength = 1 }
+			add_to_variable = { ENG_decryption_power = 25 }
+			add_to_variable = { ENG_decryption_power_factor = 0.15 }
+			custom_effect_tooltip = ENG_The_establishment_of_Bletchley_Park_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Set_up_a_Special_operations_division
+		available = {
+			
+		}		
+		prerequisite = { focus = ENG_Reorganizing_intelligence_agencies }
+		icon = GFX_focus_NOR_lurk_in_the_shadows
+		x = 1
+		y = 1
+		
+		relative_position_id =  ENG_Reorganizing_intelligence_agencies
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { ENG_operative_slot = 1 }
+			add_to_variable = { ENG_operation_outcome = 0.1 }
+			add_to_variable = { ENG_operation_risk = -0.1 }
+			custom_effect_tooltip = ENG_Set_up_a_Special_operations_division_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Start_the_Enigma_project
+		available = {
+			has_war_with = GER
+		}		
+		prerequisite = { focus = ENG_Set_up_a_Special_operations_division focus = ENG_The_establishment_of_Bletchley_Park }
+		icon = GFX_focus_generic_secret_service_agency
+		x = 0
+		y = 2
+		
+		relative_position_id =  ENG_Reorganizing_intelligence_agencies
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_decryption = {
+				target = GER
+				ratio = 0.25
+			}
+			if = {
+				limit = {
+					not = {
+						has_idea = IAR_ENG_Super_Secret
+					}
+				}
+				add_ideas = IAR_ENG_Super_Secret
+			}
+			add_intel = {
+				target = GER
+				civilian_intel = 25
+				army_intel = 25
+				navy_intel = 25
+				airforce_intel = 25
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_MI_Counterintelligence_Operations
+		available = {
+			
+		}		
+		prerequisite = { focus = ENG_Start_the_Enigma_project }
+		icon = GFX_focus_SWE_state_paid_vacation
+		x = -1
+		y = 3
+		
+		relative_position_id =  ENG_Reorganizing_intelligence_agencies
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { ENG_ntelligence_agency_defense = 1.5 }
+			add_to_variable = { ENG_enemy_operative_capture_chance_factor = 0.1 }
+			custom_effect_tooltip = ENG_MI_Counterintelligence_Operations_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Expand_the_global_intelligence_network
+		available = {
+			
+		}		
+		prerequisite = { focus = ENG_Start_the_Enigma_project }
+		icon = GFX_focus_hol_the_fourth_ally
+		x = 1
+		y = 3
+		
+		relative_position_id =  ENG_Reorganizing_intelligence_agencies
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { ENG_intel_network_gain_factor = 0.15 }
+			add_to_variable = { ENG_intel_from_operatives_factor = 0.1 }
+			custom_effect_tooltip = ENG_Expand_the_global_intelligence_network_tt
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Spark_project
+		available = {
+			has_war_with = GER
+			surrender_progress > 0.1
+			NOT = {
+				controls_state = 126
+			}
+		}		
+		icon = GFX_CAN_lets_go_canada
+		x = 20
+		y = 0
+		relative_position_id =  ENG_steady_as_she_goes
+
+		cost = 0.2
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			country_event = ENG_flavor.11
+			add_offsite_building = { type = arms_factory level = 10 }
+			add_offsite_building = { type = industrial_complex level = 10 }
+			add_offsite_building = { type = dockyard level = 10 }
+			add_ideas = ENG_Spark_project
+			annex_country = { target = CAN transfer_troops = yes}
+			every_state = {
+				limit = {
+					is_core_of = CAN
+				}
+				add_core_of = ENG
+			}
+			set_victory_points ={
+				province = 3778
+				value = 50
+			}
+			ENG = {
+				add_to_faction = USA
+			}
+			set_global_flag = ENG_Spark_project_start
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Industrial_exile_program
+		available = {
+			has_war_with = GER
+			ENG_The_British_Isles_have_fallen = yes
+		}		
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 1
+		prerequisite = { focus = ENG_Spark_project }
+		relative_position_id =  ENG_Spark_project
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_offsite_building = { type = arms_factory level = 10 }
+			custom_effect_tooltip = ENG_Circular_focus_policy_tt
+			hidden_effect = {
+				uncomplete_national_focus = {
+		text_icon = IAR_focus_ENG
+					focus = ENG_Industrial_exile_program1
+					uncomplete_children = yes
+					refund_political_power = no
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_Fleet_recovery_program
+		available = {
+			has_war_with = GER
+			ENG_The_British_Isles_have_fallen = yes
+		}		
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = -2
+		y = 1
+		prerequisite = { focus = ENG_Spark_project }
+		relative_position_id =  ENG_Spark_project
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_offsite_building = { type = dockyard level = 10 }
+			custom_effect_tooltip = ENG_Circular_focus_policy_tt
+			hidden_effect = {
+				uncomplete_national_focus = {
+		text_icon = IAR_focus_ENG
+					focus = ENG_Fleet_recovery_program
+					uncomplete_children = yes
+					refund_political_power = no
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = ENG_American_equipment_assistance
+		available = {
+			has_war_with = GER
+			is_in_faction_with = USA
+			ENG_The_British_Isles_have_fallen = yes
+		}		
+		icon = GFX_focus_chi_mission_to_the_us
+		x = 0
+		y = 1
+		prerequisite = { focus = ENG_Spark_project }
+		relative_position_id =  ENG_Spark_project
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 12000
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 3000
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 1500
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis
+				amount = 4500
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = small_plane_airframe
+				amount = 500
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 500
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 250
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = train_equipment
+				amount = 50
+				producer = USA
+			}
+			custom_effect_tooltip = ENG_Circular_focus_policy_tt
+			hidden_effect = {
+				uncomplete_national_focus = {
+		text_icon = IAR_focus_ENG
+					focus = ENG_American_equipment_assistance
+					uncomplete_children = yes
+					refund_political_power = no
+				}
+			}
+		}
+	}
+
+#同盟国国策
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_form_joint_alliance	
+		dynamic = yes 
+		icon = GFX_focus_hol_the_fourth_ally
+		x = 0
+		y = 1
+		cost = 5
+		 
+		available = {
+		}
+		ai_will_do = {
+			base = 1
+		}
+		prerequisite = { focus = ENG_Alliance_with_the_Soviet_Union }
+		relative_position_id =  ENG_Alliance_with_the_Soviet_Union
+
+		completion_reward = {
+			add_dynamic_modifier = { modifier = Allied_form_joint_alliance }
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_political_power_cost = -0.20
+				tooltip = political_power_cost_tt
+			}
+			add_to_variable = { 
+				Allied_consumer_goods_factor = -0.10
+				tooltip = consumer_goods_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				add_dynamic_modifier = { modifier = Allied_form_joint_alliance }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_political_power_cost = -0.10
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = { 
+					Allied_consumer_goods_factor = -0.10
+					tooltip = consumer_goods_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_command
+		
+		icon = GFX_goal_generic_army_doctrines
+		
+		prerequisite = { focus = Allied_form_joint_alliance	 }
+		
+		x = -5
+		y = 1
+		relative_position_id = Allied_form_joint_alliance	
+		cost = 5
+
+		 
+
+		available = {
+			has_stability > 0.5
+		}
+
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP FOCUS_FILTER_AIR_XP }
+
+		completion_reward = {
+			air_experience = 25
+			navy_experience = 25
+			army_experience = 25
+			add_command_power = 25		
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.05
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_army_morale_factor = 0.10
+				tooltip = army_morale_factor_tt
+			}
+			add_to_variable = { 
+				Allied_army_org_factor = 0.10
+				tooltip = army_org_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				air_experience = 25
+				navy_experience = 25
+				army_experience = 25
+				add_command_power = 25		
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.05
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_army_morale_factor = 0.10
+					tooltip = army_morale_factor_tt
+				}
+				add_to_variable = { 
+					Allied_army_org_factor = 0.10
+					tooltip = army_org_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_airforce
+		
+		icon = GFX_focus_NORDIC_dem_airforce
+
+		prerequisite = { focus = Allied_command }
+
+		x = -2
+		y = 1
+		relative_position_id = Allied_command
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_air_defence_factor = 0.10
+				tooltip = air_defence_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_air_defence_factor = 0.10
+					tooltip = air_defence_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_air_exercises
+		icon = GFX_focus_SOV_flying_clubs
+		prerequisite = { focus = Allied_airforce }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_airforce
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_air_agility_factor = 0.10
+				tooltip = air_agility_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_air_agility_factor = 0.10
+					tooltip = air_agility_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_fighter_command
+		icon = GFX_goal_generic_air_fighter2
+		prerequisite = { focus = Allied_air_exercises }
+		x = 0
+		y = 1
+		relative_position_id = Allied_air_exercises
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_air_attack_factor = 0.10
+				tooltip = air_attack_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_air_attack_factor = 0.10
+					tooltip = air_attack_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_air_production
+		
+		icon = GFX_focus_generic_aircraft_production
+		
+		prerequisite = { focus = Allied_fighter_command }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_fighter_command
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			add_ideas = Allied_air_production
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				add_ideas = Allied_air_production
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_navy
+
+		icon = GFX_focus_NORDIC_dem_navy
+
+		prerequisite = { focus = Allied_command }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_command
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_naval_defense_factor = 0.10
+				tooltip = naval_defense_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_naval_defense_factor = 0.10
+					tooltip = naval_defense_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_naval_exercises
+		
+		icon = GFX_focus_generic_naval_discipline
+		
+		prerequisite = { focus = Allied_navy }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_navy
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_naval_damage_factor = 0.10
+				tooltip = naval_damage_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_naval_damage_factor = 0.10
+					tooltip = naval_damage_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+	
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_naval_officer_academy
+		
+		icon = GFX_focus_generic_military_academy
+		
+		prerequisite = { focus = Allied_naval_exercises }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_naval_exercises
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_naval_speed_factor = 0.10
+				tooltip = naval_speed_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_naval_speed_factor = 0.10
+					tooltip = naval_speed_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_naval_research_institute
+		
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		
+		prerequisite = { focus = Allied_naval_officer_academy }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_naval_officer_academy
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = Allied_naval_research_institute
+				bonus = 2
+				uses = 2 
+				category = naval_equipment
+				category = dd_tech
+				category = cl_tech
+				category = bc_tech
+				category = ca_tech
+				category = ss_tech
+				category = cv_tech
+				category = bb_tech
+			}
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				add_tech_bonus = {
+					name = Allied_naval_research_institute
+					bonus = 2
+					uses = 2 
+					category = naval_equipment
+					category = dd_tech
+					category = cl_tech
+					category = bc_tech
+					category = ca_tech
+					category = ss_tech
+					category = cv_tech
+					category = bb_tech
+				}
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_joint_military_exercises
+		
+		icon = GFX_focus_generic_military_mission
+		
+		prerequisite = { focus = Allied_command }
+
+		x = 2
+		y = 1
+		relative_position_id = Allied_command
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_army_attack_factor = 0.05
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = { 
+				Allied_max_planning = 0.05
+				tooltip = max_planning_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_army_attack_factor = 0.05
+					tooltip = army_attack_factor_tt
+				}
+				add_to_variable = { 
+					Allied_max_planning = 0.05
+					tooltip = max_planning_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_unified_recruitment
+		
+		icon = GFX_focus_chi_army_reform
+		
+		prerequisite = { focus = Allied_joint_military_exercises }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_joint_military_exercises
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_conscription = 0.05
+				tooltip = conscription_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_conscription = 0.05
+					tooltip = conscription_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_infantry_first
+		
+		icon = GFX_goal_generic_allies_build_infantry
+		
+		prerequisite = { focus = Allied_unified_recruitment }
+		x = 0
+		y = 1
+		relative_position_id = Allied_unified_recruitment
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = { 
+				Allied_breakthrough_factor = 0.05
+				tooltip = breakthrough_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_army_defence_factor = 0.05
+					tooltip = army_defence_factor_tt
+				}
+				add_to_variable = { 
+					Allied_breakthrough_factor = 0.05
+					tooltip = breakthrough_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_mountaineers
+		
+		icon = GFX_goal_generic_special_forces
+		
+		prerequisite = { focus = Allied_infantry_first }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_infantry_first
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_special_forces_cap = 0.15
+				tooltip = special_forces_cap_tt
+			}
+			add_to_variable = { 
+				Allied_special_forces_attack_factor = 0.10
+				tooltip = special_forces_attack_factor_tt
+			}
+			add_to_variable = { 
+				Allied_special_forces_defence_factor  = 0.10
+				tooltip = special_forces_defence_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_special_forces_cap = 0.15
+					tooltip = special_forces_cap_tt
+				}
+				add_to_variable = { 
+					Allied_special_forces_attack_factor = 0.10
+					tooltip = special_forces_attack_factor_tt
+				}
+				add_to_variable = { 
+					Allied_special_forces_defence_factor  = 0.10
+					tooltip = special_forces_defence_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_shared_intelligence
+		
+		icon = GFX_goal_generic_intelligence_exchange
+		
+		prerequisite = { focus = Allied_form_joint_alliance	 }
+
+		x = 0
+		y = 2
+		relative_position_id = Allied_form_joint_alliance	
+		cost = 5
+
+		 
+
+		available = {
+
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_operative_slot = 1
+				tooltip = operative_slot_tt
+			}
+			add_to_variable = { 
+				Allied_intelligence_agency_defense = 3
+				tooltip = intelligence_agency_defense_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_operative_slot = 1
+					tooltip = operative_slot_tt
+				}
+				add_to_variable = { 
+					Allied_intelligence_agency_defense = 3
+					tooltip = intelligence_agency_defense_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_economic_union
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = Allied_shared_intelligence }
+
+		x = 0
+		y = 2
+		relative_position_id = Allied_shared_intelligence
+		cost = 5
+
+		 
+
+		available = {
+		}
+		
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_consumer_goods_factor = -0.15
+				tooltip = consumer_goods_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_consumer_goods_factor = -0.15
+					tooltip = consumer_goods_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_research
+
+		icon = GFX_focus_NORDIC_dem_capstone_research
+
+		prerequisite = { focus = Allied_form_joint_alliance	 }
+
+		x = 5
+		y = 1
+		relative_position_id = Allied_form_joint_alliance	
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			add_to_tech_sharing_group = IAR_Allied_research
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				add_to_tech_sharing_group = IAR_Allied_research
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_nordic_construction_developments
+		
+		icon = GFX_goal_generic_construction
+		
+		prerequisite = { focus = Allied_research }
+
+		x = -1
+		y = 1
+		relative_position_id = Allied_research
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_political_power_cost = 0.05
+				tooltip = political_power_cost_tt
+			}
+			add_to_variable = { 
+				Allied_production_speed_buildings_factor = 0.05
+				tooltip = production_speed_buildings_factor_tt
+			}
+			add_to_variable = { 
+				Allied_global_building_slots_factor = 0.05
+				tooltip = global_building_slots_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_political_power_cost = 0.05
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = { 
+					Allied_production_speed_buildings_factor = 0.05
+					tooltip = production_speed_buildings_factor_tt
+				}
+				add_to_variable = { 
+					Allied_global_building_slots_factor = 0.05
+					tooltip = global_building_slots_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_nordic_industry
+
+		icon = GFX_focus_NORDIC_dem_civilian
+
+		prerequisite = { focus = Allied_nordic_construction_developments }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_nordic_construction_developments
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_political_power_cost = 0.05
+				tooltip = political_power_cost_tt
+			}
+			add_to_variable = { 
+				Allied_production_speed_buildings_factor = 0.05
+				tooltip = production_speed_buildings_factor_tt
+			}
+			add_to_variable = { 
+				Allied_global_building_slots_factor = 0.05
+				tooltip = global_building_slots_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_political_power_cost = 0.05
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = { 
+					Allied_production_speed_buildings_factor = 0.05
+					tooltip = production_speed_buildings_factor_tt
+				}
+				add_to_variable = { 
+					Allied_global_building_slots_factor = 0.05
+					tooltip = global_building_slots_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_civilian_contributions
+		
+		icon = GFX_focus_SWI_issue_war_bonds
+		
+		prerequisite = { focus = Allied_nordic_industry }
+
+		x = 0
+		y = 1
+
+		relative_position_id = Allied_nordic_industry
+
+		cost = 5
+
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_political_power_cost = 0.05
+				tooltip = political_power_cost_tt
+			}
+			add_to_variable = { 
+				Allied_supply_node_range = 0.10
+				tooltip = supply_node_range_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_political_power_cost = 0.05
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = { 
+					Allied_supply_node_range = 0.10
+					tooltip = supply_node_range_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_develop_resources
+		
+		icon = GFX_focus_generic_mining_industry
+		
+		prerequisite = { focus = Allied_civilian_contributions }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_civilian_contributions
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_political_power_cost = 0.05
+				tooltip = political_power_cost_tt
+			}
+			add_to_variable = { 
+				Allied_local_resources_factor = 0.25
+				tooltip = local_resources_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_political_power_cost = 0.05
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = { 
+					Allied_local_resources_factor = 0.25
+					tooltip = local_resources_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_materiel_design
+		
+		icon = GFX_focus_generic_reorient_production
+		
+		prerequisite = { focus = Allied_research }
+
+		x = 1
+		y = 1
+		relative_position_id = Allied_research
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_political_power_cost = 0.05
+				tooltip = political_power_cost_tt
+			}
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_industrial_capacity_factory = 0.10
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = { 
+				Allied_industrial_capacity_dockyard = 0.10
+				tooltip = industrial_capacity_dockyard_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_political_power_cost = 0.05
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_industrial_capacity_factory = 0.10
+					tooltip = industrial_capacity_factory_tt
+				}
+				add_to_variable = { 
+					Allied_industrial_capacity_dockyard = 0.10
+					tooltip = industrial_capacity_dockyard_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_standarized_parts
+		
+		icon = GFX_focus_SWE_let_fly_all_guns
+		
+		prerequisite = { focus = Allied_materiel_design }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_materiel_design
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_political_power_cost = 0.05
+				tooltip = political_power_cost_tt
+			}
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_production_factory_max_efficiency_factor = 0.10
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			add_to_variable = { 
+				Allied_production_factory_efficiency_gain_factor = 0.10
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_political_power_cost = 0.05
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_production_factory_max_efficiency_factor = 0.10
+					tooltip = production_factory_max_efficiency_factor_tt
+				}
+				add_to_variable = { 
+					Allied_production_factory_efficiency_gain_factor = 0.10
+					tooltip = production_factory_efficiency_gain_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_machine_tools_research
+		
+		icon = GFX_focus_generic_modernize_industry
+		
+		prerequisite = { focus = Allied_standarized_parts }
+
+		x = 0
+		y = 1
+		relative_position_id = Allied_standarized_parts
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_political_power_cost = 0.05
+				tooltip = political_power_cost_tt
+			}
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_production_factory_start_efficiency_factor = 0.10
+				tooltip = production_factory_start_efficiency_factor_tt
+			}
+			add_to_variable = { 
+				Allied_line_change_production_efficiency_factor = 0.10
+				tooltip = line_change_production_efficiency_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_political_power_cost = 0.05
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_production_factory_start_efficiency_factor = 0.10
+					tooltip = production_factory_start_efficiency_factor_tt
+				}
+				add_to_variable = { 
+					Allied_line_change_production_efficiency_factor = 0.10
+					tooltip = line_change_production_efficiency_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	focus = {
+		text_icon = IAR_focus_ENG
+		id = Allied_military_industry_hub
+		
+		icon = GFX_goal_generic_construct_mil_factory
+		
+		prerequisite = { focus = Allied_machine_tools_research }
+		x = 0
+		y = 1
+		relative_position_id = Allied_machine_tools_research
+		cost = 5
+
+		 
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = Allied_form_joint_alliance_tt
+			add_to_variable = { 
+				Allied_political_power_cost = 0.05
+				tooltip = political_power_cost_tt
+			}
+			add_to_variable = { 
+				Allied_consumer_goods_factor = 0.025
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = { 
+				Allied_industrial_capacity_factory = 0.05
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = { 
+				Allied_industrial_capacity_dockyard = 0.05
+				tooltip = industrial_capacity_dockyard_tt
+			}
+			add_to_variable = { 
+				Allied_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			add_to_variable = { 
+				Allied_production_factory_efficiency_gain_factor = 0.05
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			add_to_variable = { 
+				Allied_production_factory_start_efficiency_factor = 0.05
+				tooltip = production_factory_start_efficiency_factor_tt
+			}
+			add_to_variable = { 
+				Allied_line_change_production_efficiency_factor = 0.05
+				tooltip = line_change_production_efficiency_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = SOV
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = Allied_form_joint_alliance_tt
+				add_to_variable = { 
+					Allied_political_power_cost = 0.05
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = { 
+					Allied_consumer_goods_factor = 0.025
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = { 
+					Allied_industrial_capacity_factory = 0.05
+					tooltip = industrial_capacity_factory_tt
+				}
+				add_to_variable = { 
+					Allied_industrial_capacity_dockyard = 0.05
+					tooltip = industrial_capacity_dockyard_tt
+				}
+				add_to_variable = { 
+					Allied_production_factory_max_efficiency_factor = 0.05
+					tooltip = production_factory_max_efficiency_factor_tt
+				}
+				add_to_variable = { 
+					Allied_production_factory_efficiency_gain_factor = 0.05
+					tooltip = production_factory_efficiency_gain_factor_tt
+				}
+				add_to_variable = { 
+					Allied_production_factory_start_efficiency_factor = 0.05
+					tooltip = production_factory_start_efficiency_factor_tt
+				}
+				add_to_variable = { 
+					Allied_line_change_production_efficiency_factor = 0.05
+					tooltip = line_change_production_efficiency_factor_tt
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+
+	}
+
+}
+

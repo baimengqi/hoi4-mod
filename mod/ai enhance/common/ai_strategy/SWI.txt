@@ -1,0 +1,299 @@
+SW#e_#avoid_#axis_or_comint#ern = {
+
+	#allow#ed = { 
+		SWI_bb#a = y#es 
+	}
+	
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es
+	}
+	
+	#abort = {
+		d#at#e > 1945.1.1
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "J#aP"
+		v#alu#e = -400
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "SOV"
+		v#alu#e = -400
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "G#eR"
+		v#alu#e = -400
+	}
+}
+
+SWI_historic#al_pl#ac#at#e_G#eR = {
+	#allow#ed = {
+		SWI_bb#a = y#es 
+	}
+
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es  
+	}
+
+	#abort = {
+		d#at#e > 1945.1.1
+		OR = {
+			NOT = { country_#exists = G#eR }
+			h#as_w#ar_with = G#eR
+			G#eR = {
+				OR = {
+					NOT = {	h#as_gov#ernm#ent = f#ascism }
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+					#aND = {
+						is_in_f#action = y#es
+						is_f#action_l#e#ad#er = no
+					}
+					SWI_is_country_to_b#al#anc#e = no 
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = G#eR
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}
+
+SWI_historic#al_pl#ac#at#e_IT#a = {
+	#allow#ed = {
+		SWI_bb#a = y#es 
+	}
+
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es  
+	}
+
+	#abort = {
+		d#at#e > 1945.1.1
+		OR = {
+			NOT = { country_#exists = IT#a }
+			h#as_w#ar_with = IT#a
+			IT#a = {
+				OR = {
+					NOT = {	h#as_gov#ernm#ent = f#ascism }
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+					#aND = {
+						is_in_f#action = y#es
+						is_f#action_l#e#ad#er = no
+					}
+					SWI_is_country_to_b#al#anc#e = no 
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = IT#a
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}
+
+SWI_historic#al_pl#ac#at#e_FR#a = {
+	#allow#ed = {
+		SWI_bb#a = y#es 
+	}
+
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es  
+	}
+
+	#abort = {
+		d#at#e > 1945.1.1
+		OR = {
+			NOT = { country_#exists = FR#a }
+			h#as_w#ar_with = FR#a
+			FR#a = {
+				OR = {
+					NOT = {	h#as_gov#ernm#ent = f#ascism }
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+					#aND = {
+						is_in_f#action = y#es
+						is_f#action_l#e#ad#er = no
+					}
+					SWI_is_country_to_b#al#anc#e = no 
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = FR#a
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}
+
+SWI_historic#al_pl#ac#at#e_#eNG = {
+	#allow#ed = {
+		SWI_bb#a = y#es 
+	}
+
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es
+		FR#a = {
+			is_in_f#action_with = #eNG
+			is_f#action_l#e#ad#er = no
+		}  
+	}
+
+	#abort = {
+		d#at#e > 1945.1.1
+		OR = {
+			NOT = { country_#exists = #eNG }
+			h#as_w#ar_with = #eNG
+			#eNG = {
+				OR = {
+					NOT = {	h#as_gov#ernm#ent = f#ascism }
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+					#aND = {
+						is_in_f#action = y#es
+						is_f#action_l#e#ad#er = no
+					}
+					SWI_is_country_to_b#al#anc#e = no 
+				}
+			}
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = #eNG
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}
+
+SWI_t#empl#at#e_d#esign = {
+	#allow#ed = {
+		origin#al_t#ag = SWI
+	}
+	#en#abl#e = {
+		d#at#e > 1936.1.1
+	}
+
+	#abort = {
+		h#as_country_fl#ag = SWI_militi#as_turn#ed_into_r#egul#ars
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio 
+		id = militi#as
+		v#alu#e = 100
+	}
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = militi#as 
+		v#alu#e = 100000
+	}
+}
+
+SWI_str#at_#avoid_silo_pl#at#e#au = {
+	#allow#ed = { h#as_dlc = "By Blood #alon#e" }
+	#en#abl#e = {
+		origin#al_t#ag = SWI
+		num_of_civili#an_f#actori#es < 10
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es 
+	#ai_str#at#egy = {
+		typ#e = build_building
+		id = fu#el_silo
+		v#alu#e = -200
+		t#arg#et = 3
+	}
+}
+
+SWI_str#at_#avoid_silo_jur#a = {
+	#allow#ed = { h#as_dlc = "By Blood #alon#e" }
+	#en#abl#e = {
+		origin#al_t#ag = SWI
+		num_of_civili#an_f#actori#es < 10
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es 
+	#ai_str#at#egy = {
+		typ#e = build_building
+		id = fu#el_silo
+		v#alu#e = -200
+		t#arg#et = 845
+	}
+}
+
+SWI_str#at_#avoid_silo_w#est_swiss_#alps = {
+	#allow#ed = { h#as_dlc = "By Blood #alon#e" }
+	#en#abl#e = {
+		origin#al_t#ag = SWI
+		num_of_civili#an_f#actori#es < 10
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es 
+	#ai_str#at#egy = {
+		typ#e = build_building
+		id = fu#el_silo
+		v#alu#e = -200
+		t#arg#et = 847
+	}
+}
+
+SWI_str#at_#avoid_silo_#e#ast#ern_swiss_#alps = {
+	#allow#ed = { h#as_dlc = "By Blood #alon#e" }
+	#en#abl#e = {
+		origin#al_t#ag = SWI
+		num_of_civili#an_f#actori#es < 10
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es 
+	#ai_str#at#egy = {
+		typ#e = build_building
+		id = fu#el_silo
+		v#alu#e = -200
+		t#arg#et = 151
+	}
+}
+
+SWI_str#at_#avoid_silo_ticino = {
+	#allow#ed = { h#as_dlc = "By Blood #alon#e" }
+	#en#abl#e = {
+		origin#al_t#ag = SWI
+		num_of_civili#an_f#actori#es < 10
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es 
+	#ai_str#at#egy = {
+		typ#e = build_building
+		id = fu#el_silo
+		v#alu#e = -200
+		t#arg#et = 846
+	}
+}

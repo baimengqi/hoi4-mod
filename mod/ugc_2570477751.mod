@@ -1,0 +1,26 @@
+version="1.14.1"
+tags={
+	"Alternative History"
+	"Gameplay"
+}
+dependencies={
+	"Kaiserreich(CN.Ver)"
+	"Kaiserreich"
+	"The New Order: Last Days of Europe"
+	"FPS Map"
+	"[Touhou project mod] Remnants of the Apocalypse"
+	"BlackICE Historical Immersion Mod"
+	"The Coming Storm"
+	"The Road to 56"
+	"The road to 56 CN"
+	"Millennium Dawn: A Modern Day Mod"
+	"Old World Blues"
+	"Kaiserredux: A Kaiserreich Expansion"
+	"Kaiserredux汉化"
+	"Hearts of Iron IV: The Great War"
+	"Equestria at War"
+}
+name="Doomsday Zombies Redux"
+supported_version="1.15.4"
+path="D:/Game/steam/steamapps/workshop/content/394360/2570477751"
+remote_file_id="2570477751"

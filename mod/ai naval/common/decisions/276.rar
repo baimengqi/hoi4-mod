@@ -1,0 +1,930 @@
+276 = {
+
+105678 = {
+
+		icon = generic_research
+
+		name = "设计航母"
+			
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = no
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 0
+
+		complete_effect  = {
+		create_equipment_variant = {
+    name = "航母"								
+    type = ship_hull_carrier_1
+    name_group = FIN_SS_HISTORICAL
+    role_icon_index = 1
+    show_position = no
+    modules = {
+            fixed_ship_deck_slot_1 = ship_deck_space
+			
+			
+			
+			fixed_ship_engine_slot = carrier_ship_engine_1
+			
+			
+			
+    }
+}
+        		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+}
+101057 = {
+
+		icon = generic_research
+
+		name = "火星航母"
+			
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = no
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 0
+
+		complete_effect  = {
+			ROOT = {
+
+
+
+create_ship = {
+        type = ship_hull_carrier_1
+        equipment_variant = 航母
+        name = "火星航母"
+       start_experience_factor = 1
+       amount = 3
+}
+create_ship = {
+        type = ship_hull_carrier_1
+        equipment_variant = 航母
+        name = "火星航母"
+       start_experience_factor = 1
+       amount = 3
+}
+create_ship = {
+        type = ship_hull_carrier_1
+        equipment_variant = 航母
+        name = "火星航母"
+       start_experience_factor = 1
+       amount = 3
+}
+create_ship = {
+        type = ship_hull_carrier_1
+        equipment_variant = 航母
+        name = "火星航母"
+       start_experience_factor = 1
+       amount = 3
+}
+
+
+
+
+        		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+}
+}
+
+
+
+
+
+
+
+
+
+175678 = {
+
+		icon = generic_research
+
+		name = "设计战列"
+			
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = no
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 0
+
+		complete_effect  = {
+		create_equipment_variant = {
+    name = "战列"								
+    type = ship_hull_heavy_2
+    name_group = FIN_SS_HISTORICAL
+    role_icon_index = 1
+    show_position = no
+    modules = {
+            fixed_ship_battery_slot = ship_heavy_battery_1
+		
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			
+			fixed_ship_engine_slot = heavy_ship_engine_1
+			
+			fixed_ship_armor_slot = ship_armor_bb_1
+			
+    }
+}
+        		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+}
+10105812 = {
+
+		icon = generic_research
+
+		name = "火星战列"
+			
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = no
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 0
+
+		complete_effect  = {
+			ROOT = {
+
+
+create_ship = {
+        type = ship_hull_heavy_2
+        equipment_variant = 战列
+        name = "火星战列"
+       start_experience_factor = 1
+       amount = 3
+}
+create_ship = {
+        type = ship_hull_heavy_2
+        equipment_variant = 战列
+        name = "火星战列"
+       start_experience_factor = 1
+       amount = 3
+}
+create_ship = {
+        type = ship_hull_heavy_2
+        equipment_variant = 战列
+        name = "火星战列"
+       start_experience_factor = 1
+       amount = 3
+}
+create_ship = {
+        type = ship_hull_heavy_2
+        equipment_variant = 战列
+        name = "火星战列"
+       start_experience_factor = 1
+       amount = 3
+}
+create_ship = {
+        type = ship_hull_heavy_2
+        equipment_variant = 战列
+        name = "火星战列"
+       start_experience_factor = 1
+       amount = 3
+}
+create_ship = {
+        type = ship_hull_heavy_2
+        equipment_variant = 战列
+        name = "火星战列"
+       start_experience_factor = 1
+       amount = 3
+}
+create_ship = {
+        type = ship_hull_heavy_2
+        equipment_variant = 战列
+        name = "火星战列"
+       start_experience_factor = 1
+       amount = 3
+}
+create_ship = {
+        type = ship_hull_heavy_2
+        equipment_variant = 战列
+        name = "火星战列"
+       start_experience_factor = 1
+       amount = 3
+}
+
+        		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+}
+}
+
+2378 = {
+
+		icon = generic_research
+
+		name = "设计驱逐"
+			
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = no
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 0
+
+		complete_effect  = {
+		create_equipment_variant = {
+    name = "驱逐"								
+    type = ship_hull_light_2
+    name_group = FIN_SS_HISTORICAL
+    role_icon_index = 1
+    show_position = no
+    modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			
+			fixed_ship_engine_slot = light_ship_engine_1
+			
+    }
+}
+        		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+}
+101059 = {
+
+		icon = generic_research
+
+		name = "火星驱逐"
+			
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = no
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 0
+
+		complete_effect  = {
+			ROOT = {
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+ create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+ create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+ create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+ create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+ create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+ create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+ create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+ create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_light_2
+        equipment_variant = 驱逐
+        name = "火星驱逐"
+        start_experience_factor = 1
+}
+
+
+
+
+        		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+}
+}
+
+
+
+
+1756733 = {
+
+		icon = generic_research
+
+		name = "设计轻巡"
+			
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = no
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 0
+
+		complete_effect  = {
+		create_equipment_variant = {
+    name = "轻巡"								
+    type = ship_hull_cruiser_2
+    name_group = FIN_SS_HISTORICAL
+    role_icon_index = 1
+    show_position = no
+    modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			
+    }
+}
+        		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+}
+111059 = {
+
+		icon = generic_research
+
+		name = "火星轻巡"
+			
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = no
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 0
+
+		complete_effect  = {
+			ROOT = {
+
+
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+ create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+ create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+create_ship = {
+        type = ship_hull_cruiser_2
+        equipment_variant = 轻巡
+        name = "火星轻巡"
+        start_experience_factor = 1
+}
+
+
+
+
+
+        		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+}
+}
+}

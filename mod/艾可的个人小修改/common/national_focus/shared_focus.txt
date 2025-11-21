@@ -1,0 +1,41 @@
+shared_focus = {
+	#空白共享国策
+	id = SUC_empty_shared_focus
+	# prerequisite = {focus = SUC_succubus_assimilation_ceremony}
+	icon = GFX_goal_generic_production
+	available = {
+	}
+	allow_branch = {
+		has_global_flag = SUC_open_the_gate_flag
+	}
+	offset = {
+		x = -25
+		y = 0
+		trigger = {
+			OR = {
+				has_completed_focus = SUC_ellie_seize_power
+				has_completed_focus = SUC_invasion_of_neighbours
+				has_completed_focus = SUC_rebuild_empire
+			}
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+		}
+		}
+	cost = 1
+	x = 80
+	y = 7
+	available_if_capitulated = yes
+	completion_reward = {
+        add_political_power = 150
+		add_equipment_to_stockpile = {
+            type = infantry_equipment
+            amount = 10000
+            producer = suc
+        }
+
+
+
+	}
+}

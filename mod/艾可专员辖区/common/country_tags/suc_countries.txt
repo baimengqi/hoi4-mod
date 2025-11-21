@@ -1,0 +1,3 @@
+SUC = "countries/Succubus.txt"
+SCP = "countries/Succubus_Pasture.txt"
+SRK = "countries/SRK.txt"

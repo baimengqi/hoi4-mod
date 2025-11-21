@@ -1,0 +1,95 @@
+field_hospital = {
+			battalion_mult = {
+				category = category_front_line
+				max_organisation = 0.25 #Mp also has a mult
+				default_morale = 0.5
+			}
+		}
+
+category_light_infantry = {
+			soft_attack = 0.25
+			hard_attack = 0.25
+		}
+
+陆军 category_army
+坦克衍生 category_all_armor
+坦克 category_tanks
+所有步兵 category_all_infantry
+机动步兵 category_vehicle_infantry
+轻步兵 category_light_infantry
+前线部队 category_front_line
+
+
+hp max_strength
+组织度 max_organisation
+软攻 soft_attack
+硬攻 hard_attack
+突破 breakthrough
+防御 defense
+补给 supply_consumption_factor
+
+缴获		equipment_capture_factor = 0.1 #More than reg maintenance (0.05)
+回收		recovery = 0.1 #More than reg maintenance (0)
+燃油容量 fuel_capacity 
+燃油消耗 fuel_consumption = 2
+
+
+        #unit 文件在\Hearts of Iron IV\common\units\
+		infantry = 步兵营
+		cavalry = 骑兵营
+		motorized = 摩托化
+		mechanized = 机械化
+		artillery_brigade = 炮兵营
+		light_armor = 轻型坦克
+		medium_armor = 中型坦克
+		heavy_armor = 重型坦克
+		modern_armor = 现代坦克
+		super_heavy_armor = 超重坦
+		marine = 海军突击队
+		paratrooper = 伞兵
+		amphibious_armor = 两栖坦克 （丁真坦克，就两栖螺旋桨上面的那个科技）
+		light_tank_amphibious_chassis  = 轻型两栖坦克
+		medium_tank_amphibious_chassis  = 中型两栖坦克
+		heavy_tank_amphibious_chassis  = 重型两栖坦克
+		amphibious_mechanized = 两栖机械化步兵
+		anti_tank_brigade = 反坦克炮
+		anti_air_brigade = 防空炮
+		armored_car = 装甲车
+		artillery_brigade = 火炮
+		mot_artillery_brigade = 摩托化火炮
+		rocket_artillery_brigade = 火箭炮
+		motorized_rocket_brigade = 摩托化火箭炮
+		mountaineers = 山地步兵
+		light_sp_anti_air_brigade = 轻防空
+		medium_sp_anti_air_brigade = 中防空
+		heavy_sp_anti_air_brigade = 重防空
+		super_heavy_sp_anti_air_brigade = 超重防空
+		modern_sp_anti_air_brigade = 现坦自行防空
+		light_sp_artillery_brigade = 轻自火
+		medium_sp_artillery_brigade = 中自火
+		heavy_sp_artillery_brigade = 重自火
+		super_heavy_sp_artillery_brigade = 超重自火
+		modern_sp_artillery_brigade = 现坦自火
+		light_tank_destroyer_brigade = 轻坦歼
+		medium_tank_destroyer_brigade = 中坦歼
+		heavy_tank_destroyer_brigade = 重坦歼
+		super_heavy_tank_destroyer_brigade = 超重坦歼
+		modern_tank_destroyer_brigade = 现坦坦歼
+	#support_unit 
+		engineer = 工兵连
+		artillery = 炮兵支援连
+		recon = 侦察连
+		military_police = 宪兵
+		mot_recon = 摩托侦查
+		armored_car_recon = 装甲车侦查
+		light_tank_recon = 轻坦克侦查
+		anti_air 防空
+		anti_tank 反坦
+		armored_car_recon 装甲车侦查
+		field_hospital 医院
+		logistics_company 后勤
+		maintenance_company 维修
+		rocket_artillery 火箭炮
+		signal_company 通讯
+
+

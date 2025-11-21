@@ -1,0 +1,1058 @@
+leader_traits = {
+
+	succubus_commander = {
+		type = all
+		trait_type = personality_trait
+		modifier = {
+			offence = 0.2
+			defence = 0.2
+
+			# army_speed_factor = 0.2
+			army_attack_factor = 0.1
+			army_defence_factor = 0.1
+			
+			# army_org_factor = 0.08
+			land_reinforce_rate  = 0.15
+
+			# experience_gain_army_factor = 0.1
+			# experience_gain_army_unit_factor = 0.1
+
+			terrain_penalty_reduction = 0.3
+
+			supply_consumption_factor = -0.15
+
+			equipment_capture = 0.15
+			equipment_capture_factor = 0.2
+
+			land_reinforce_rate = 0.1
+
+			desert = {
+				movement = 0.15
+			}
+			hills = {
+				movement = 0.15
+			}
+			forest = {
+				movement = 0.15
+			}
+			mountain = {
+				movement = 0.15
+			}
+			plains = {
+				movement = 0.15
+			}
+			urban = {
+				movement = 0.15
+			}
+			jungle = {
+				movement = 0.15
+			}
+			marsh = {
+				movement = 0.15
+			}
+		}
+		
+		non_shared_modifier = {
+			experience_gain_factor = 1
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		corps_commander_modifier = {
+			max_commander_army_size = 16
+		}
+		field_marshal_modifier = {
+			max_army_group_size = 2
+		}
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	succubus_security_commander = {
+		type = all
+		trait_type = personality_trait
+		modifier = {
+			offence = 0.2
+			defence = 0.1
+
+			# army_speed_factor = 0.2
+			army_attack_factor = 0.1
+			army_defence_factor = 0.1
+			
+			# army_org_factor = 0.08
+			land_reinforce_rate  = 0.10
+
+			# experience_gain_army_factor = 0.1
+			# experience_gain_army_unit_factor = 0.1
+
+			terrain_penalty_reduction = 0.1
+
+			supply_consumption_factor = -0.20
+
+			equipment_capture = 0.20
+			equipment_capture_factor = 0.2
+
+			land_reinforce_rate = 0.1
+
+			desert = {
+				movement = 0.10
+			}
+			hills = {
+				movement = 0.10
+			}
+			forest = {
+				movement = 0.10
+			}
+			mountain = {
+				movement = 0.10
+			}
+			plains = {
+				movement = 0.10
+			}
+			urban = {
+				attack = 0.5
+				defence = 0.5
+				movement = 0.20
+			}
+			jungle = {
+				movement = 0.10
+			}
+			marsh = {
+				movement = 0.10
+			}
+		}
+		
+		non_shared_modifier = {
+			experience_gain_factor = 1
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		corps_commander_modifier = {
+			max_commander_army_size = 16
+		}
+		field_marshal_modifier = {
+			max_army_group_size = 2
+		}
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	saint_one_commander = {
+		type = all
+		trait_type = personality_trait
+		modifier = {
+			offence = 0.2
+			defence = 0.2
+
+			# army_speed_factor = 0.2
+			army_attack_factor = 0.1
+			army_defence_factor = 0.1
+			
+			# army_org_factor = 0.08
+			land_reinforce_rate  = 0.15
+
+			# experience_gain_army_factor = 0.1
+			# experience_gain_army_unit_factor = 0.1
+
+			terrain_penalty_reduction = 0.3
+
+			supply_consumption_factor = -0.15
+
+			equipment_capture = 0.15
+			equipment_capture_factor = 0.2
+
+			land_reinforce_rate = 0.1
+
+			desert = {
+				movement = 0.15
+			}
+			hills = {
+				movement = 0.15
+			}
+			forest = {
+				movement = 0.15
+			}
+			mountain = {
+				movement = 0.15
+			}
+			plains = {
+				movement = 0.15
+			}
+			urban = {
+				movement = 0.15
+			}
+			jungle = {
+				movement = 0.15
+			}
+			marsh = {
+				movement = 0.15
+			}
+		}
+		
+		non_shared_modifier = {
+			experience_gain_factor = 1
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		corps_commander_modifier = {
+			max_commander_army_size = 16
+		}
+		field_marshal_modifier = {
+			max_army_group_size = 2
+		}
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	blood_clan_commander = {
+		type = all
+		trait_type = personality_trait
+		modifier = {
+			extra_paratrooper_supply_grace = 240
+			supply_consumption_factor = -0.20
+			land_night_attack = 0.5
+			night = {
+				attack = 0.2
+			}
+			river = {
+				attack = -0.1
+				movement = -0.10
+			}
+			amphibious = {
+				attack = -0.1
+				movement = -0.10
+			}
+			marsh = {
+				attack = -0.1
+				movement = -0.10
+			}
+		}
+
+		enable_ability = glider_planes
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	beastmen_guerrilla_commander = {
+		type = all
+		trait_type = personality_trait
+		modifier = {
+			dig_in_speed_factor = 0.2
+			terrain_penalty_reduction = 0.20
+			acclimatization_cold_climate_gain_factor = 0.1
+			acclimatization_hot_climate_gain_factor = 0.1
+			equipment_capture = 0.2
+			equipment_capture_factor = 0.3
+		}
+
+		enable_ability = makeshift_bridges
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	succubus_nightmare_commander = {
+		type = all
+		trait_type = personality_trait
+		modifier = {
+		army_attack_factor = 0.4
+		army_defence_factor = 0.1
+		army_org_factor = 0.1
+		land_reinforce_rate  = 0.15
+		cas_damage_reduction = 0.4
+		night = {
+			attack = 0.3
+		}
+
+	}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	Louise_fetters = {
+		type = corps_commander
+		trait_type = personality_trait
+		modifier = {
+			army_attack_factor = 0.15
+			army_defence_factor = 0.15
+			# army_org_regain=0.25
+			army_speed_factor = 0.15
+			org_loss_when_moving = -0.5
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+	
+	Panzer_vor = {
+		type = corps_commander
+		trait_type = personality_trait
+		modifier = {
+			army_armor_speed_factor = 0.2
+			army_armor_attack_factor = 0.15
+			army_armor_defence_factor = 0.20
+			# army_fuel_consumption_factor = -0.1
+			terrain_penalty_reduction = 0.15
+			acclimatization_cold_climate_gain_factor = 0.1
+			acclimatization_hot_climate_gain_factor = 0.1
+		}    
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+	
+	Stubbornness_of_seedbed = {
+		type = corps_commander
+		trait_type = personality_trait
+		modifier = {
+			#pocket_penalty=-0.25
+			planning_speed = 0.1
+			#max_planning_factor=0.25
+		}
+		corps_commander_modifier = {
+			max_commander_army_size = 36
+		}
+		field_marshal_modifier = {
+			max_army_group_size = 2
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	Xiaoyicha_fetters={
+		type = corps_commander
+		trait_type = personality_trait
+		modifier = {
+			army_attack_factor = 0.2
+			army_defence_factor = 0.2
+			# army_org_regain=0.2
+			army_speed_factor = 0.1
+			org_loss_when_moving = -0.2
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}   
+	Painter_intuition={
+		type = corps_commander
+		trait_type = personality_trait
+		modifier = {
+			army_infantry_defence_factor = 0.15
+			planning_speed = 0.30
+			# max_planning_factor=0.40
+		}    
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+	Constant_character = {
+		type = corps_commander
+		trait_type = personality_trait
+		modifier = {
+			promote_cost_factor = -0.5
+			reassignment_duration_factor = 0.5
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	#安颜特质
+	succubus_rose = {
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			supply_consumption_factor = -0.15
+			planning_speed = 0.15
+			max_planning_factor = 0.15
+		}
+		corps_commander_modifier = {
+			max_commander_army_size = 16
+		}
+		field_marshal_modifier = {
+			max_army_group_size = 2
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	#血色修女特质
+	scarlet_nun_commander = {
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			terrain_penalty_reduction = 0.30
+			army_infantry_attack_factor = 0.6
+			experience_loss_factor = -0.6
+			org_loss_when_moving = -0.4
+			max_planning_factor = 0.4
+			equipment_capture_factor = -0.2
+			dig_in_speed_factor = -0.2
+			extra_marine_supply_grace = 120
+			extra_paratrooper_supply_grace = 120
+
+			desert = {
+				movement = 0.3
+			}
+			hills = {
+				movement = 0.3
+			}
+			forest = {
+				movement = 0.3
+			}
+			mountain = {
+				movement = 0.3
+			}
+			plains = {
+				movement = 0.3
+			}
+			urban = {
+				movement = 0.3
+			}
+			jungle = {
+				movement = 0.3
+			}
+			marsh = {
+				movement = 0.3
+			}
+		}
+		non_shared_modifier = {
+			experience_gain_factor = 0.8
+		}
+		corps_commander_modifier = {
+			max_commander_army_size = -25
+		}
+		field_marshal_modifier = {
+			max_army_group_size = -2
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	# 天羽三重奏（欲望学院）
+	succubus_tianyu_fail_traits = {
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			army_defence_factor = 0.2
+			supply_consumption_factor = -0.1
+			planning_speed = -0.1
+			max_planning_factor = -0.1
+		}
+		corps_commander_modifier = {
+			max_commander_army_size = 4
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+	
+	succubus_tianyu_normal_traits = {
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			army_attack_factor = 0.1
+			army_defence_factor = 0.2
+			supply_consumption_factor = -0.1
+			org_loss_when_moving = -0.1
+		}
+		corps_commander_modifier = {
+			max_commander_army_size = 6
+		}
+		field_marshal_modifier = {
+			max_army_group_size = 1
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	succubus_tianyu_perfect_traits = {
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			army_attack_factor = 0.2
+			army_defence_factor = 0.1
+			army_speed_factor = 0.25
+			supply_consumption_factor = -0.15
+			army_org_regain=0.2
+			org_loss_when_moving = -0.15
+			terrain_penalty_reduction = 0.2
+		}
+		corps_commander_modifier = {
+			max_commander_army_size = 10
+		}
+		field_marshal_modifier = {
+			max_army_group_size = 1
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	
+	#夏玖的~~
+	longxigongji = {
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = { 
+			breakthrough_factor = 0.75
+			army_attack_factor = 0.75
+			army_org_factor = 0.3
+			army_speed_factor = 0.5
+		}
+		corps_commander_modifier = {
+			max_commander_army_size = 8
+		}
+		field_marshal_modifier = {
+			max_army_group_size = 1
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	succubus_true_loong = {
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = { 
+			army_defence_factor = 0.4
+			army_org_factor = 0.2
+			army_org_regain = 0.2
+			army_speed_factor = 0.1
+			org_loss_when_moving = -0.20
+			max_planning_factor = 0.1
+		}
+		corps_commander_modifier = {
+			max_commander_army_size = 24
+		}
+		field_marshal_modifier = {
+			max_army_group_size = 3
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	#狼狼的特质~
+	huguogong = {
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			experience_gain_army_factor = 0.3
+			experience_loss_factor = -0.3
+			army_infantry_attack_factor = 0.15
+			army_infantry_defence_factor = 0.15
+			army_artillery_attack_factor = 0.1
+			army_artillery_defence_factor = 0.1
+			max_planning_factor = 0.2
+			planning_speed = 0.5
+			army_org_factor = 0.2
+			army_org_regain = 0.2
+			army_speed_factor = 0.15
+			breakthrough_factor = 0.3
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	
+	succubus_corp_maid_traits = { #玛丽亚娜（陆军）
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			experience_gain_army_unit_factor = 0.3
+			max_planning_factor = 0.1
+			planning_speed = 0.2
+			army_org_factor = 0.1
+			army_org_regain = 0.1
+			experience_loss_factor = -0.3
+			supply_consumption_factor = -0.10
+			org_loss_when_moving = -0.10
+			equipment_capture = 0.2
+			equipment_capture_factor = 0.1
+			army_infantry_defence_factor = 0.2
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	succubus_unique_charm = { #阁幕
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			experience_gain_army_unit_factor = 0.2
+			army_org_factor = 0.1
+			army_org_regain = 0.15
+			equipment_capture_factor = 0.15
+		}
+		corps_commander_modifier = {
+			max_commander_army_size = 14
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	succubus_watchout_tanks = { #阁幕
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			army_armor_speed_factor = 0.2
+			army_armor_attack_factor = 0.15
+			army_armor_defence_factor = 0.20
+			breakthrough_factor = 0.3
+			terrain_penalty_reduction = 0.10
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	succubus_unknown_monster = { #鵺
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			max_planning_factor = 0.4
+			planning_speed = 0.2
+			enemy_army_bonus_air_superiority_factor = -0.50
+			dig_in_speed_factor = 0.2
+			max_dig_in = 0.3
+			army_speed_factor = 0.2
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+	
+	
+
+
+
+
+
+
+
+	#克苏鲁
+	SUC_Cthulhu_traits = {
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			experience_gain_army_factor = 0.3
+			experience_gain_navel_factor = 0.3
+			experience_loss_factor = -0.3
+			army_infantry_attack_factor = 0.2
+			army_infantry_defence_factor = 0.2
+			army_artillery_attack_factor = 0.1
+			army_artillery_defence_factor = 0.1
+			max_planning_factor = 0.2
+			planning_speed = 0.5
+			army_org_factor = 0.2
+			army_org_regain = 0.2
+			army_speed_factor = 0.45
+			breakthrough_factor = 0.3
+			amphibious_invasion = 0.8 # 30% faster invasions
+			invasion_preparation = -0.6
+			extra_marine_supply_grace = 480
+		}
+		corps_commander_modifier = {
+			max_commander_army_size = 40
+		}
+		field_marshal_modifier = {
+			max_army_group_size = 3
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+	#勃艮第NPC
+	suc_brg_from_hell = {
+		type = corps_commander
+		trait_type = personality_trait
+
+		modifier = {
+			terrain_penalty_reduction = 0.10
+			acclimatization_cold_climate_gain_factor = 0.3
+			acclimatization_hot_climate_gain_factor = 0.3
+			org_loss_when_moving = -0.30
+			max_dig_in_factor = 0.30
+			army_morale_factor = 0.20
+		}
+		attack_skill = 1
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	operative_succubus = { #魅魔间谍
+		type = operative
+		trait_type = personality_trait
+		new_commander_weight = {
+			factor = 0 # only from events
+		}
+
+		modifier = { 
+			intel_network_gain_factor = 0.5
+
+			own_operative_capture_chance_factor = -1
+			own_operative_detection_chance_factor = -0.75
+
+			operation_cost = -0.5
+			operation_outcome = 0.5
+			operation_rist = 0.5
+			boost_ideology_mission_factor = 0.5
+		}
+	}
+
+	
+	tag_operative_bwynsya = { #指认坐标-布温西亚
+		type = operative
+		trait_type = personality_trait
+		new_commander_weight = {
+			factor = 0 # only from events
+		}
+
+		modifier = { 
+		}
+	}
+	tag_operative_tinyra = { #指认坐标-性感
+		type = operative
+		trait_type = personality_trait
+		new_commander_weight = {
+			factor = 0 # only from events
+		}
+
+		modifier = { 
+		}
+	}
+	tag_operative_ohirrya = { #指认坐标-红茶
+		type = operative
+		trait_type = personality_trait
+		new_commander_weight = {
+			factor = 0 # only from events
+		}
+
+		modifier = { 
+		}
+	}
+	tag_operative_wyslyss = { #指认坐标-幼小
+		type = operative
+		trait_type = personality_trait
+		new_commander_weight = {
+			factor = 0 # only from events
+		}
+
+		modifier = { 
+		}
+	}
+	tag_operative_jilvienne = { #指认坐标-学生
+		type = operative
+		trait_type = personality_trait
+		new_commander_weight = {
+			factor = 0 # only from events
+		}
+
+		modifier = { 
+		}
+	}
+	tag_operative_selie = { #指认坐标-涩猎
+		type = operative
+		trait_type = personality_trait
+		new_commander_weight = {
+			factor = 0 # only from events
+		}
+
+		modifier = { 
+		}
+	}
+
+
+	kitty_fish = { #河野姬若
+		type = navy
+		trait_type = personality_trait
+		modifier = {
+			water_shallow_sea = {
+				attack = 0.1
+				movement = 0.1
+				defence = 0.1
+			}
+			screening_efficiency = 0.5 #屏卫效率+50%
+			navy_visibility = -0.2 #可见度-20%
+			naval_torpedo_hit_chance_factor = 0.3 #鱼雷命中几率+30%
+			naval_torpedo_cooldown_factor = -0.40 #鱼雷冷却-40% 
+			naval_torpedo_screen_penetration_factor = 0.40 #鱼雷穿透屏卫舰+40%
+			navy_anti_air_attack_factor = 0.5 #海军对空攻击+50%
+			naval_damage_factor = 0.3 #伤害+30%
+			naval_speed_factor = 0.3 #海军速度+30%
+
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	kawano_sickly = { #河野姬若的病弱
+		type = navy
+		trait_type = personality_trait
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+
+	succubus_navy_maid_traits = { #玛丽亚娜（海军）
+		type = navy
+		trait_type = personality_trait
+		modifier = {
+			water_shallow_sea = {
+				attack = 0.1
+				movement = 0.1
+				defence = 0.1
+			}
+			screening_efficiency = 0.5 #屏卫效率+50%
+			navy_visibility = -0.3 #可见度-20%
+			naval_damage_factor = 0.2 #伤害+30%
+			naval_speed_factor = 0.2 #海军速度+30%
+			convoy_escort_efficiency = 0.20
+			sortie_efficiency = 0.15
+			screening_without_screens = 0.3
+			naval_retreat_speed = 0.2
+			naval_retreat_chance = 0.1
+
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+
+	tentacle_navy_leader = { #触手指挥官
+		type = navy
+		trait_type = personality_trait
+		
+		modifier = {
+			water_deep_ocean = {
+				attack = 0.1
+				movement = 0.1
+				defence = 0.1
+			}
+			navy_submarine_attack_factor = 0.4 #潜艇攻击力
+			navy_visibility = -0.2 #可见度-20%
+			naval_torpedo_screen_penetration_factor = 0.40 #鱼雷穿透屏卫舰+40%
+			naval_torpedo_hit_chance_factor = 0.2 #鱼雷命中几率+30%
+			spotting_chance = 0.2 #索敌效果+20%
+			mines_sweeping_by_fleets_factor = 0.25
+			naval_mines_effect_reduction = 0.25
+			mines_planting_by_fleets_factor = 0.25
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	tentaclefy_suc_navy_leader = { #触手化指挥官
+		type = navy
+		trait_type = personality_trait
+		
+		modifier = {
+			navy_visibility = -0.1 #可见度-20%
+			naval_torpedo_screen_penetration_factor = 0.10 #鱼雷穿透屏卫舰+40%
+			naval_torpedo_hit_chance_factor = 0.1 #鱼雷命中几率+30%
+			naval_damage_factor = 0.1 #伤害
+			spotting_chance = 0.2 #索敌效果+20%
+			naval_speed_factor = 0.2 #海军速度
+			mines_sweeping_by_fleets_factor = 0.10
+			naval_mines_effect_reduction = 0.10
+			mines_planting_by_fleets_factor = 0.10
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	suc_atlantis_navy_leader = { #斯库拉
+	type = navy
+	trait_type = personality_trait
+
+	modifier = {
+		water_deep_ocean = {
+			attack = 0.1
+			movement = 0.1
+			defence = 0.1
+		}
+		screening_efficiency = 0.5 #屏卫效率
+		navy_visibility = -0.3 #可见度
+		navy_anti_air_attack_factor = 0.2 #海军对空攻击
+		naval_damage_factor = 0.3 #伤害
+		naval_speed_factor = 0.4 #海军速度
+		spotting_chance = 0.4 #索敌效果
+		positioning = 0.40
+		naval_torpedo_screen_penetration_factor = 0.10 #鱼雷穿透屏卫舰
+		naval_torpedo_hit_chance_factor = 0.2 #鱼雷命中几率
+		naval_retreat_chance = 0.20
+		ships_at_battle_start = 0.10
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+}
+	suc_northland_navy_leader = { #提尔比茨
+	type = navy
+	trait_type = personality_trait
+
+	modifier = {
+		naval_attrition = -0.12
+		positioning = 0.30
+		naval_retreat_chance = 0.5
+		naval_retreat_speed = 0.25
+		convoy_retreat_speed = 0.15
+		navy_capital_ship_defence_factor = 0.4
+		navy_capital_ship_attack_factor = 0.4
+		navy_anti_air_attack_factor = -0.4	
+		critical_receive_chance = -0.25
+		naval_critical_score_chance_factor = 0.1
+		naval_critical_effect_factor = -0.5
+		shore_bombardment_bonus = 0.25
+		navy_org = 5
+		naval_enemy_retreat_chance = 0.5
+		ships_at_battle_start = 0.10
+}
+new_commander_weight = {
+	factor = 0
+}
+
+}
+
+suc_retia_adolf_navy_leader = { #雷蒂娅·阿道夫
+	type = navy
+	trait_type = personality_trait
+
+	modifier = {
+		naval_attrition = -0.12
+		positioning = 0.20
+		navy_capital_ship_defence_factor = 0.4
+		navy_capital_ship_attack_factor = 0.4
+		navy_anti_air_attack_factor = 0.2	
+		critical_receive_chance = -0.25
+		naval_critical_score_chance_factor = 0.2
+		naval_critical_effect_factor = -0.5
+		shore_bombardment_bonus = 0.25
+		navy_org = 15
+		ships_at_battle_start = 0.10
+}
+new_commander_weight = {
+	factor = 0
+}
+
+}
+
+	suc_operative_selie_eyes = { #涩猎
+		type = operative
+		trait_type = personality_trait
+
+		new_commander_weight = {
+			factor = 0 # only from events
+		}
+
+		cost = 400
+		gain_xp_leader = {
+			NOT = { operative_leader_mission = no_mission }
+			NOT = { has_nationality = FROM }
+		}
+
+		modifier = {
+			own_operative_detection_chance_factor = -2.0 #我方特工被发现概率
+			operation_infiltrate_outcome = 2.0 #渗透效率
+			operation_infiltrate_risk = -1.0 #渗透风险
+			operation_capture_cipher_outcome = 2.0 #获取密码效率
+			operation_steal_tech_risk = -1.0 #科技盗窃风险
+			operation_steal_tech_outcome = 2.0 #科技盗窃效率
+			enemy_operative_intel_extraction_rate = -1.0 #泄露给敌人情报
+			operation_rescue_operative_risk = -1.0 #营救风险
+			operation_rescue_operative_cost = -0.5 #营救花费
+			operation_coup_government_risk = -0.5 #政治宣传效率
+			operation_coup_government_cost = -0.5 #政治宣传花费
+			boost_ideology_mission_factor = 2.0 #意识形态宣传效率
+			intelligence_agency_defense = 5 #反间谍
+
+		}
+	}
+
+
+
+	suc_hypertension_navy_leader = { #阿坟喵
+	type = navy
+	trait_type = personality_trait
+	sub_unit_modifiers = {
+		cv_nav_bomber = {
+			air_attack_factor = 0.1
+			air_mission_efficiency = 0.1
+		}
+		cv_cas = {
+			air_attack_factor = 0.1
+			air_mission_efficiency = 0.1
+		}
+	}	
+
+	modifier = {
+		water_deep_ocean = {
+			attack = 0.1
+			movement = 0.1
+			defence = 0.1
+		}
+		naval_damage_factor = 0.3 #伤害
+		naval_defense_factor = -0.2 #防御
+		naval_speed_factor = 0.4 #海军速度
+		spotting_chance = 0.3 #索敌效果
+		positioning = 0.10
+		navy_visibility = -0.1 #可见度
+		navy_anti_air_attack_factor = 0.2 #海军对空攻击
+		naval_enemy_retreat_chance = -0.2 #敌人撤退概率
+		navy_org = -5 #海军组织度
+		naval_retreat_chance = -0.25
+		naval_critical_score_chance_factor = 0.2
+		sortie_efficiency = 0.4 #出击效率
+		navy_carrier_air_targetting_factor = 0.1
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+}
+}

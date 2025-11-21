@@ -1,0 +1,67 @@
+
+ai = {
+
+     ai_jiaqiang1 = {
+		  icon = generic_naval
+		allowed = { always = yes }
+		visible = {
+                   is_ai = no
+			NOT = { has_idea = ai_jiaqiang }
+			      }
+		           fire_only_once = yes
+		           cost = 0
+          complete_effect = {
+		           every_country = {
+				   add_ideas = ai_jiaqiang1
+          }
+      }
+     }
+    
+	  
+     ai_jiaqiang2 = {
+	 icon = generic_naval
+		allowed = { always = yes }
+		visible = {
+                   is_ai = no
+			NOT = { has_idea = ai_sangshi }
+			      }
+		           fire_only_once = yes
+		           cost = 0
+complete_effect = {
+		           every_country = {
+				   add_ideas = ai_jiaqiang2
+          }
+      }
+     }
+
+     HP_jiaqiang = {
+	 icon = generic_naval
+		allowed = { always = yes }
+		visible = {
+                   is_ai = no
+			NOT = { has_idea = HP_jiaqiang }
+			      }
+		           fire_only_once = yes
+		           cost = 0
+complete_effect = {
+		           every_country = {
+				   add_ideas = HP_jiaqiang
+          }
+
+ 
+
+
+      }
+	  
+     }
+      
+	  kai_gua = {
+		  cost = 0
+		  ai_will_do = {
+     factor = 0
+     }
+          complete_effect = {
+               add_ideas = kai_gua
+      }
+}
+}

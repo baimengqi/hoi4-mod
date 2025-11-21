@@ -1,0 +1,66 @@
+# Str#at#egi#es us#ed to w#eight op#er#ativ#e mission
+#
+# Not#e th#at #an op#er#ativ#e mission h#as to b#e #en#abl#ed through str#at#egi#es first
+# b#efor#e its pot#enti#al t#arg#ets #ar#e #ev#alu#at#ed.
+#
+# Th#e w#eight s#et in str#at#egi#es is #add#ed to th#e w#eight of th#e t#arg#et #as
+# d#et#ermin#ed in scor#ers/country/op#er#ativ#e_mission_scor#er.txt
+
+# #en#abl#e som#e missions for #all countri#es h#aving #an #ag#ency
+#en#abl#e_op#er#ativ#e_missions = {
+
+	# #en#abl#ed onc#e th#e first op#er#ativ#e h#as b#e#en r#ecruit#ed
+	#en#abl#e = {
+		#any_op#er#ativ#e_l#e#ad#er = { #alw#ays = y#es }
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = build_int#el_n#etwork
+		v#alu#e = 100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = count#er_int#ellig#enc#e
+		v#alu#e = 100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = qui#et_n#etwork
+		v#alu#e = 100
+	}
+
+#	#ai_str#at#egy = {
+#		typ#e = op#er#ativ#e_mission
+#		mission = boost_id#eology
+#		v#alu#e = 100
+#	}
+
+#	#ai_str#at#egy = {
+#		typ#e = op#er#ativ#e_mission
+#		mission = prop#ag#and#a
+#		v#alu#e = 100
+#	}
+
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = root_out_r#esist#anc#e
+		v#alu#e = 100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = control_tr#ad#e
+		v#alu#e = 100
+	}
+
+#	#ai_str#at#egy = {
+#		typ#e = op#er#ativ#e_mission
+#		mission = diplom#atic_pr#essur#e
+#		v#alu#e = 100
+#	}
+
+}

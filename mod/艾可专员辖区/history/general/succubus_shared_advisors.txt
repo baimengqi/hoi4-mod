@@ -1,0 +1,2213 @@
+# Characters shared by the succubus countries
+# for each country, generate one instance of the characters
+every_possible_country = {
+	limit = {
+		NOT = {
+			tag = SUC
+		}
+	}
+	generate_character = {
+		token_base = SUC_Eiko
+		name = SUC_Eiko_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_SUC_Eiko"
+				small = "gfx/leaders/SUC/idea_SUC_Eiko.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Eiko.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Eiko.dds"
+			}
+		}
+
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					suc_scientist_trait_lust_bless
+					scientist_trait_genius
+					scientist_trait_resourceful
+					scientist_trait_fast_learner
+					 }
+			skills = {
+				specialization_nuclear = 3
+			}
+			visible = {
+				owner = {
+					OR = {
+						has_country_flag = cooperation_with_succubus_flag
+						has_completed_focus = SUC_rebuild_empire
+						has_completed_focus = SUC_rebuild_empire_ROA
+						AND = {
+							OR = {
+								has_completed_focus = SUC_protect_eiko
+								has_completed_focus = SUC_protect_eiko_ROA
+							}
+							has_country_flag = SUC_eiko_resisted_flag
+						}
+					}
+				}
+			}
+		}
+
+		advisor = {
+			slot = theorist
+
+			idea_token = SUC_Eiko_advisor
+			desc = SUC_Eiko_desc
+
+			allowed = {
+			}
+
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+
+            available = {
+					has_country_flag = cooperation_with_succubus_flag
+            }
+
+            traits = { suc_Eiko_theorist }
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Ellie
+		name = SUC_Ellie_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_SUC_Ellie"
+				small = "gfx/leaders/SUC/idea_SUC_Ellie.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Ellie.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Ellie.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_nuclear_specialist
+					scientist_trait_nuclear_warfare_expert
+					scientist_trait_nuclear_power_expert
+					scientist_trait_resourceful
+					scientist_trait_fast_learner
+					 }
+			skills = {
+				specialization_nuclear = 5
+			}
+			visible = {
+				owner = {
+					OR = {
+						has_country_flag = cooperation_with_succubus_flag
+						has_completed_focus = SUC_eiko_ellie_choose
+						has_completed_focus = SUC_protect_eiko
+						has_completed_focus = SUC_protect_eiko_ROA
+					}
+				}
+			}
+		}
+		advisor = {
+			slot = theorist
+
+			idea_token = SUC_Ellie_advisor
+			desc = SUC_Ellie_desc
+
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+            available = {
+					has_country_flag = cooperation_with_succubus_flag
+            }
+
+            traits = { suc_Ellie_theorist }
+		}
+
+	}
+
+	generate_character = {
+		token_base = SUC_Alice
+		name = SUC_Alice_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Alice.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Alice.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Alice.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Alice.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_armored_specialist
+					 }
+			skills = {
+				specialization_land = 1
+			}
+			visible = {
+				owner = {
+					OR = {
+						has_completed_focus = SUC_lust_mobile_equipment
+						has_country_flag = cooperation_with_succubus_flag
+					}
+				}
+			}
+		}
+		advisor={
+			cost = 100
+			slot = army_chief
+			idea_token = SUC_Alice_advisor
+			desc = SUC_Alice_desc
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+            available = {
+					has_country_flag = cooperation_with_succubus_flag
+            }
+			
+			traits = {
+				suc_Alice_advisor
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Lilia
+		name = SUC_Lilia_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Lilia.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Lilia.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Lilia.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Lilia.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_armored_specialist
+					 }
+			skills = {
+				specialization_land = 1
+			}
+			visible = {
+				owner = {
+					OR = {
+						has_completed_focus = SUC_lust_mobile_equipment
+						has_country_flag = cooperation_with_succubus_flag
+					}
+				}
+			}
+		}
+		advisor={
+			cost = 100
+			slot = army_chief
+			idea_token = SUC_Lilia_advisor
+			desc = SUC_Lilia_desc
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+            available = {
+					has_country_flag = cooperation_with_succubus_flag
+            }
+			
+			traits = {
+				suc_Lilia_advisor
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Mia
+		name = SUC_Mia_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Mia.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Mia.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Mia.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Mia.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_artillery_specialist
+					 }
+			skills = {
+				specialization_land = 1
+			}
+			visible = {
+				owner = {
+					OR = {
+						has_completed_focus = SUC_lust_conventional_weapon
+						has_country_flag = cooperation_with_succubus_flag
+					}
+				}
+			}
+		}
+		advisor={
+			cost = 100
+			slot = army_chief
+			idea_token = SUC_Mia_advisor
+			desc = SUC_Mia_desc
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+            available = {
+					has_country_flag = cooperation_with_succubus_flag
+            }
+			
+			traits = {
+				suc_Mia_advisor
+			}
+		}
+	}
+
+	
+	
+	generate_character = {
+		token_base = SUC_fish
+		name = SUC_fish_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large="gfx/leaders/SUC/GFX_Portrait_SUC_Fish.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Fish.dds"
+			}
+		}
+
+		advisor = {
+			cost = 100
+			slot = political_advisor
+
+			idea_token = SUC_fish_advisor
+			desc = SUC_fish_desc
+
+			allowed = {
+			}
+
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+
+            available = {
+					has_country_flag = cooperation_with_succubus_flag
+            }
+			
+			traits = { succubus_RBQ }
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Mariana
+		name = SUC_Mariana_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Mariana2.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Mariana2.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Mariana2.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Mariana2.dds"
+			}
+			navy = {
+				large = "gfx/leaders/SUC/GFX_portrait_Mariana2.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Mariana2.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					suc_scientist_trait_mariana
+					scientist_trait_surface_ship_specialist
+					scientist_trait_fast_learner
+					scientist_trait_resourceful
+					 }
+			skills = {
+				specialization_naval = 2
+			}
+			visible = {
+				owner = {
+						has_country_flag = Suc_Mariana_become_sci_flag
+				}
+			}
+		}
+
+		advisor = {
+			cost = 100
+			slot = political_advisor
+
+			idea_token = SUC_Mariana_advisor
+			desc = SUC_Mariana_desc
+
+			allowed = {
+			}
+
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+
+            available = {
+                has_country_flag = SUC_find_the_succubus_maid_flag
+				NOT = { has_country_flag = SUC_eiko_gived_in_flag }
+				is_country_leader = no
+            }
+			
+			traits = { succubus_worker }
+		}
+	}
+
+	
+		generate_character = {
+		token_base = SUC_Mariana_Navy
+		name = SUC_Mariana_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Mariana2.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Mariana2.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Mariana2.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Mariana2.dds"
+			}
+			navy = {
+				large = "gfx/leaders/SUC/GFX_portrait_Mariana2.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Mariana2.dds"
+			}
+		}
+	}
+
+generate_character = {
+	token_base = SUC_Anja
+name = SUC_Anja_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+portraits = {
+	civilian = {
+		large = "gfx/leaders/SUC/GFX_portrait_Anja.dds"
+		small = "gfx/leaders/SUC/GFX_portrait_Anja_small.dds"
+	}
+	navy = {
+		large = "gfx/leaders/SUC/GFX_portrait_Anja.dds"
+		small = "gfx/leaders/SUC/GFX_portrait_Anja_small.dds"
+	}
+}
+
+advisor = {
+	cost = 100
+	slot = political_advisor
+
+	idea_token = SUC_Anja_advisor
+	desc = SUC_Anja_desc
+
+	allowed = {
+	}
+
+	visible = {
+		OR = {
+			original_tag = SUC
+			is_ai = no
+		}
+		OR = {
+		tag = SUC
+		has_country_flag = find_the_cabinet_of_succubus_flag
+	}
+	}
+	available = {
+			OR = {
+				has_completed_focus = SUC_rebuild_government
+			has_country_flag = cooperation_with_succubus_flag
+		}
+				is_country_leader = no
+	}
+	
+	traits = { suc_Anja_advisor }
+}
+
+}
+	
+	generate_character = {
+		token_base = SUC_0
+		name = SUC_0_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+		
+		portraits = {
+			civilian = {
+				large="gfx/leaders/SUC/GFX_Portrait_SUC_0.dds"
+				small = "gfx/leaders/SUC/idea_SUC_0.dds"
+			}
+		}
+
+		advisor = {
+			cost = 100
+			slot = political_advisor
+			idea_token = SUC_0_advisor
+			desc = SUC_0_desc
+
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+            available = {
+				OR = {
+					has_completed_focus = SUC_rebuild_government
+					has_country_flag = find_the_cabinet_of_succubus_flag
+				}
+				NOT = { has_country_flag = SUC_eiko_gived_in_flag }
+            }
+			
+			traits = { succubus_propagandist }
+		}
+	}
+	
+	generate_character = {
+		token_base = SUC_1
+		name = SUC_1_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+		
+		portraits = {
+			civilian = {
+				large="gfx/leaders/SUC/GFX_Portrait_SUC_1.dds"
+				small = "gfx/leaders/SUC/idea_SUC_1.dds"
+			}
+		}
+
+		advisor = {
+			cost = 100
+			slot = political_advisor
+			idea_token = SUC_1_advisor
+			desc = SUC_1_desc
+
+			
+		visible = {
+			OR = {
+			tag = SUC
+			has_country_flag = cooperation_with_succubus_flag
+			}
+		}
+
+            available = {
+					has_country_flag = find_the_cabinet_of_succubus_flag
+			}
+			traits = { succubus_advocate_coop }
+		}
+	}
+
+	
+	generate_character = {
+		token_base = SUC_2
+		name = SUC_2_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large="gfx/leaders/SUC/GFX_Portrait_SUC_2.dds"
+				small = "gfx/leaders/SUC/idea_SUC_2.dds"
+			}
+		}
+
+		advisor = {
+			cost = 100
+			slot = political_advisor
+
+			idea_token = SUC_2_advisor
+			desc = SUC_2_desc
+
+			
+		visible = {
+			OR = {
+			tag = SUC
+			has_country_flag = cooperation_with_succubus_flag
+			}
+		}
+
+            available = {
+					has_country_flag = find_the_cabinet_of_succubus_flag
+			}
+			traits = { succubus_slave_owner }
+		}
+	}
+
+	
+	generate_character = {
+		token_base = SUC_3
+		name = SUC_3_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large="gfx/leaders/SUC/GFX_Portrait_SUC_3.dds"
+				small = "gfx/leaders/SUC/idea_SUC_3.dds"
+			}
+		}
+
+		advisor = {
+			cost = 100
+			slot = political_advisor
+
+			idea_token = SUC_3_advisor
+			desc = SUC_3_desc
+
+			
+		visible = {
+			OR = {
+			tag = SUC
+			has_country_flag = cooperation_with_succubus_flag
+			}
+		}
+
+            available = {
+				has_intelligence_agency  = yes 
+				has_country_flag = find_the_cabinet_of_succubus_flag
+			}
+			
+			traits = { succubus_decrypt }
+		}
+	}
+	
+	generate_character = {
+		token_base = SUC_4
+		name = SUC_4_name
+		portraits = {
+			civilian = {
+				large="gfx/leaders/SUC/GFX_Portrait_SUC_4.dds"
+				small = "gfx/leaders/SUC/idea_SUC_4.dds"
+			}
+		}
+
+		advisor = {
+			cost = 100
+			slot = political_advisor
+
+			idea_token = SUC_4_advisor
+			desc = SUC_4_desc
+
+		visible = {
+			OR = {
+			tag = SUC
+			has_country_flag = cooperation_with_succubus_flag
+			}
+		}
+
+            available = {
+				has_country_flag = find_the_cabinet_of_succubus_flag
+				has_country_flag = SUC_get_De_celia_flag
+            }
+			research_bonus = {
+				support_tech = 0.2
+			}
+			traits = { succubus_bloody_nurse }
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_demo_scientist_advisor
+		name = SUC_demo_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large="gfx/leaders/SUC/Portrait_SUC_Demo_weapon_Grynana.dds"
+				small = "gfx/leaders/SUC/Portrait_SUC_Demo_weapon_Grynana_small.dds"
+			}
+		}
+		
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_rocketry_specialist
+					scientist_trait_electronics_specialist
+					scientist_trait_guidance_systems_expert
+					scientist_trait_genius
+					scientist_trait_brilliant_theorist
+					 }
+			skills = {
+				specialization_air = 5
+			}
+			visible = {
+				owner = {
+					OR = {
+						has_completed_focus = SUC_demo_research
+						has_country_flag = find_the_cabinet_of_succubus_flag
+					}
+				}
+			}
+		}
+
+		advisor = {
+			slot = theorist
+
+			idea_token = SUC_demo_scientist_advisor
+			desc = SUC_demo_desc
+
+		visible = {
+			OR = {
+			tag = SUC
+			has_country_flag = cooperation_with_succubus_flag
+			}
+		}
+            available = {
+				OR = {
+					has_completed_focus = SUC_demo_research
+					has_country_flag = find_the_cabinet_of_succubus_flag
+				}
+            }
+			
+			traits = { suc_Demo_weapon_theorist }
+		}
+	}
+
+	generate_character = {
+	token_base = SUC_planners_high_command_advisor
+	name = SUC_planners_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+	portraits = {
+		civilian = {
+			large="gfx/leaders/SUC/Portrait_SUC_planners_Prisaya.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_planners_Prisaya_small.dds"
+		}
+		army = {
+			large="gfx/leaders/SUC/Portrait_SUC_planners_Prisaya.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_planners_Prisaya_small.dds"
+		}
+	}
+
+	advisor = {
+		slot = high_command
+
+		idea_token = SUC_planners_high_command_advisor
+		desc = SUC_planners_desc
+
+		visible = {
+			OR = {
+			tag = SUC
+			has_country_flag = cooperation_with_succubus_flag
+			}
+		}
+		available = {
+			OR = {
+				has_completed_focus = SUC_learn_local_doctrine
+				has_country_flag = find_the_cabinet_of_succubus_flag
+			}
+		}
+		
+		traits = { suc_planners_high_command }
+	}
+}
+
+	generate_character = {
+		token_base = SUC_De_celia
+		name = SUC_De_celia_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_De_celia.dds"
+				small = "gfx/leaders/SUC/idea_SUC_De_celia.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_De_celia.dds"
+				small = "gfx/leaders/SUC/idea_SUC_De_celia.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = air_chief
+			idea_token = SUC_De_celia_advisor
+			desc = SUC_De_celia_desc
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+            available = {
+					has_country_flag = SUC_get_De_celia_flag
+            }
+			
+			research_bonus = {
+				night_vision = 2.0
+			}
+			traits = {
+				suc_De_celia_advisor
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Damian
+		name = SUC_Damian_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Damian.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Damian.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Damian.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Damian.dds"
+			}
+		}
+		advisor = {
+			slot = theorist
+
+			idea_token = SUC_Damian_advisor
+			desc = SUC_Damian_desc
+
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+            available = {
+					has_country_flag = SUC_get_damian_flag
+            }
+
+            traits = { suc_Damian_theorist }
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Skoura
+		name = SUC_Skoura_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Skoura.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Skoura.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Skoura.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Skoura.dds"
+			}
+			
+			navy = {
+				large = "gfx/leaders/SUC/GFX_portrait_Skoura.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Skoura.dds"
+			}
+		}
+		
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					suc_scientist_trait_Scylla
+					scientist_trait_gifted_engineer
+					scientist_trait_resourceful
+					scientist_trait_submarine_specialist
+					 }
+			skills = {
+				specialization_naval = 1
+			}
+			visible = {
+				owner = {
+						has_country_flag = SUC_get_skoura_flag
+				}
+			}
+		}
+		advisor={
+			cost = 100
+			slot = navy_chief
+			idea_token = SUC_Skoura_advisor
+			desc = SUC_Skoura_desc
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+            available = {
+					has_country_flag = SUC_get_skoura_flag
+            }
+			
+			traits = {
+				suc_Skoura_advisor
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Seigo
+		name = SUC_Seigo_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Seigo.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Seigo.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Seigo.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Seigo.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = army_chief
+			idea_token = SUC_Seigo_advisor
+			desc = SUC_Seigo_desc
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+            available = {
+					has_country_flag = SUC_get_seigo_flag
+            }
+			
+			traits = {
+				suc_Seigo_advisor
+			}
+		}
+	}
+
+
+	generate_character = {
+		token_base = SUC_Kujou
+		name = SUC_Kujou_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_anyan
+		name = SUC_anyan_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Anyan.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Anyan.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Anyan.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Anyan.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_brilliant_theorist
+					scientist_trait_bright
+					 }
+			skills = {
+				specialization_land = 2
+			}
+			visible = {
+				owner = {
+						has_country_flag = SUC_have_anyan_flag
+				}
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Xiaoyicha
+		name = SUC_Xiaoyicha_Name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Xiaoyicha_0.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Xiaoyicha2.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Xiaoyicha_0.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Xiaoyicha2.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					suc_scientist_trait_xiaoyicha
+					scientist_trait_armored_specialist
+					scientist_trait_brilliant_theorist
+					scientist_trait_bright
+					scientist_trait_fast_learner
+					 }
+			skills = {
+				specialization_land = 3
+			}
+			visible = {
+				owner = {
+						has_country_flag = SUC_get_Xiaoyicha_flag
+				}
+			}
+		}
+		advisor={
+			cost = 100
+			slot = army_chief
+			idea_token = SUC_xiaoyicha_advisor
+			desc = SUC_Xiaoyicha_desc
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+            available = {
+					has_country_flag = SUC_get_Xiaoyicha_flag
+            }
+			
+			research_bonus = {
+				armor = 0.2
+			 }
+			traits = {
+				suc_Xiaoyicha_advisor
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Longwen
+		name = SUC_Longwen_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Longwen.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Longwen.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Longwen.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Longwen.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_artillery_specialist
+					scientist_trait_genius
+					scientist_trait_bright
+					 }
+			skills = {
+				specialization_land = 2
+			}
+			visible = {
+				owner = {
+						has_country_flag = SUC_get_longwen_flag
+				}
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Ningfu
+		name = SUC_Ningfu_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Ningfu.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Ningfu.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Ningfu.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Ningfu.dds"
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_xiajiu
+		name = SUC_xiajiu_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_xiajiu2.dds"
+				small = "gfx/leaders/SUC/idea_SUC_xiajiu.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_xiajiu2.dds"
+				small = "gfx/leaders/SUC/idea_SUC_xiajiu.dds"
+			}
+		}
+	}
+	
+	generate_character = {
+		token_base = SUC_attia
+		name = SUC_attia_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				small = "gfx/leaders/SUC/idea_SUC_Attia.dds"
+			}
+			army = {
+				small = "gfx/leaders/SUC/idea_SUC_Attia.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = air_chief
+			idea_token = SUC_Attia_advisor
+			desc = SUC_attia_desc
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				OR = {
+				has_country_flag = SUC_get_attia_flag
+				has_country_flag = cooperation_with_succubus_flag
+				}
+			}
+            available = {
+					has_country_flag = SUC_get_attia_flag
+            }
+			
+			traits = {
+				suc_Attia_advisor
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Kawano
+		name = SUC_Kawano_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Kawano.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Kawano.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Kawano.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Kawano.dds"
+			}
+			
+			navy = {
+				large = "gfx/leaders/SUC/GFX_portrait_Kawano.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Kawano.dds"
+			}
+		}
+		
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					suc_scientist_trait_kawano
+					scientist_trait_gifted_engineer
+					scientist_trait_resourceful
+					scientist_trait_schrodingers_trait
+					scientist_trait_surface_ship_specialist
+					 }
+			skills = {
+				specialization_naval = 2
+			}
+			visible = {
+				owner = {
+						has_country_flag = SUC_get_kawano_flag
+				}
+			}
+		}
+
+		advisor={
+			cost = 100
+			slot = navy_chief
+			idea_token = SUC_Kawano_Himewaka
+			desc = SUC_Kawano_desc
+			allowed = {
+			}
+			
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				OR = {
+				has_country_flag = cooperation_with_succubus_flag
+				has_country_flag = SUC_get_kawano_flag
+			}
+			}
+            available = {
+					has_country_flag = SUC_get_kawano_flag
+            }
+			research_bonus = {
+				naval_equipment = 0.2
+			}
+			traits = {
+				succubus_ship_armour
+			}
+		}
+		
+
+	}
+
+	
+	generate_character = {
+		token_base = SUC_Tirpitz
+		name = SUC_Tirpitz_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Tirpitz.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Tirpitz.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Tirpitz.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Tirpitz.dds"
+			}
+			
+			navy = {
+				large = "gfx/leaders/SUC/GFX_portrait_Tirpitz.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Tirpitz.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = navy_chief
+			idea_token = SUC_Tirpitz_advisor
+			desc = SUC_Tirpitz_desc
+			allowed = {}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				OR = {
+				has_country_flag = SUC_get_Tirpitz_flag
+				has_country_flag = cooperation_with_succubus_flag
+			}
+		}
+            available = {
+					has_country_flag = SUC_get_Tirpitz_flag
+            }
+			traits = {
+				suc_Tirpitz_advisor
+			}
+		}
+		
+
+	}
+	
+	generate_character = {
+		token_base = SUC_Langlang
+	name = SUC_langlang_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+portraits = {
+	civilian = {
+		large = "gfx/leaders/SUC/GFX_large_langlang.dds"
+		small = "gfx/leaders/SUC/GFX_small_langlang.dds"
+	}
+	army = {
+		large = "gfx/leaders/SUC/GFX_large_langlang.dds"
+		small = "gfx/leaders/SUC/GFX_small_langlang.dds"
+	}
+}
+advisor={
+	cost = 100
+	slot = army_chief
+	idea_token = SUC_Langlang_advisor
+	desc = SUC_langlang_desc
+	allowed = {
+	}
+	visible = {
+		OR = {
+			original_tag = SUC
+			is_ai = no
+		}
+		has_country_flag = cooperation_with_succubus_flag
+}
+	available = {
+		has_country_flag = suc_love_langlang
+	}
+	traits = {
+		succubus_Langlang_advisor
+	}
+}
+
+
+}
+
+
+generate_character = {
+	token_base = SUC_Kim_Tae
+name = SUC_Kim_Tae_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+portraits = {
+	civilian = {
+		large = "gfx/leaders/SUC/Portrait_SUC_Kim_Tae.dds"
+		small = "gfx/leaders/SUC/idea_SUC_Kim_Tae.dds"
+	}
+}
+
+advisor = {
+	cost = 100
+	slot = political_advisor
+
+	idea_token = SUC_Kim_Tae_advisor
+	desc = SUC_Kim_Tae_desc
+
+	allowed = {
+	}
+
+	visible = {
+		OR = {
+			original_tag = SUC
+			is_ai = no
+		}
+		has_country_flag = cooperation_with_succubus_flag
+}
+	available = {
+		has_country_flag = SUC_get_Kim_Tae_flag
+	}
+	
+	traits = { succubus_Kim_Tae_advisor }
+}
+}
+
+generate_character = {
+	token_base = SUC_tianyu_normal
+	name = SUC_tianyu_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+	portraits = {
+		civilian = {
+			large = "gfx/leaders/SUC/GFX_portrait_tianyu.dds"
+			small = "gfx/leaders/SUC/idea_SUC_tianyu.dds"
+		}
+		army = {
+			large = "gfx/leaders/SUC/GFX_portrait_tianyu.dds"
+			small = "gfx/leaders/SUC/idea_SUC_tianyu.dds"
+		}
+	}
+}
+
+
+generate_character = {
+	token_base = SUC_xiaoling_normal
+		name = SUC_xiaoling_normal_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+		
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_xiaoling_normal.dds"
+				small = "gfx/leaders/SUC/idea_SUC_xiaoling_normal.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_xiaoling_normal.dds"
+				small = "gfx/leaders/SUC/idea_SUC_xiaoling_normal.dds"
+			}
+		}
+		advisor={
+			slot = high_command
+			
+			idea_token = SUC_xiaoling_normal_advisor
+			desc = SUC_Xiaoling_normal_desc
+			
+			ledger = army
+			
+			visible = {
+				OR = {
+					original_tag = SUC
+					has_country_flag = cooperation_with_succubus_flag
+				}
+				is_ai = no
+			}
+			available = {
+				OR = {
+					has_country_flag = college_of_succubus_flag
+				}
+			}
+
+			traits = { succubus_xiaoling_normal_traits }
+			
+			cost = 50
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+
+
+	
+	
+generate_character = {
+	token_base = SUC_Shiven
+		name = SUC_Shiven_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Shiven.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_Shiven_small.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					suc_scientist_trait_lust_bless
+					scientist_trait_genius
+					 }
+			skills = {
+				specialization_nuclear = 1
+			}
+			visible = {
+				owner = {
+						has_idea = unificate_lust_church
+				}
+			}
+		}
+
+		advisor = {
+			cost = 100
+			slot = political_advisor
+
+			idea_token = SUC_Shiven_advisor
+			desc = SUC_Shiven_desc
+
+			allowed = {
+			}
+
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				OR = {
+				tag = SUC
+				has_country_flag = cooperation_with_succubus_flag
+			}
+			}
+            available = {
+			    has_idea = unificate_lust_church
+            }
+			
+			traits = { suc_Shiven_advisor }
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Kalera
+		name = SUC_Kalera_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+	portraits = {
+		civilian = {
+			large = "gfx/leaders/SUC/GFX_portrait_Kalera.dds"
+			small = "gfx/leaders/SUC/GFX_portrait_Kalera_small.dds"
+		}
+		army = {
+			large = "gfx/leaders/SUC/GFX_portrait_Kalera.dds"
+			small = "gfx/leaders/SUC/GFX_portrait_Kalera_small.dds"
+		}
+	}
+
+}
+
+
+
+generate_character = {
+	token_base = SUC_Afen_cat
+name = SUC_Afen_cat_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+portraits = {
+	civilian = {
+		large = "gfx/leaders/SUC/GFX_portrait_Afen_cat.dds"
+		small = "gfx/leaders/SUC/GFX_portrait_Afen_cat_small.dds"
+	}
+	navy = {
+		large = "gfx/leaders/SUC/GFX_portrait_Afen_cat.dds"
+		small = "gfx/leaders/SUC/GFX_portrait_Afen_cat_small.dds"
+	}
+}
+
+advisor = {
+	cost = 100
+	slot = navy_chief
+
+	idea_token = SUC_Afen_cat_advisor
+	desc = SUC_Afen_cat_desc
+
+	allowed = {
+	}
+	visible = {
+		OR = {
+			original_tag = SUC
+			is_ai = no
+		}
+		OR = {
+		tag = SUC
+		has_country_flag = cooperation_with_succubus_flag
+	}
+	}
+
+	available = {
+		has_country_flag = SUC_last_Afen_cat_flag
+	}
+	
+	traits = { suc_Afen_cat_advisor }
+}
+
+}
+
+
+
+	generate_character = {
+		token_base = SUC_gemu
+		name = SUC_gemu_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Gemu.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_Gemu_small.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Gemu.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_Gemu_small.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_armored_specialist
+					scientist_trait_fast_learner
+					 }
+			skills = {
+				specialization_land = 1
+			}
+			visible = {
+				owner = {
+						has_country_flag = SUC_sex_gemu_flag
+				}
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_nue
+		name = SUC_nue_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/Portrait_SUC_NUE.dds"
+				small = "gfx/leaders/SUC/Portrait_SUC_NUE_small.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/Portrait_SUC_NUE.dds"
+				small = "gfx/leaders/SUC/Portrait_SUC_NUE_small.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_helicopter_expert
+					scientist_trait_jet_expert
+					scientist_trait_genius
+					 }
+			skills = {
+				specialization_air = 3
+			}
+			visible = {
+				owner = {
+						has_country_flag = SUC_sex_nue_flag
+				}
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_comet
+		name = SUC_comet_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_SUC_comet.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_SUC_comet_small.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_SUC_comet.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_SUC_comet_small.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_electronics_specialist
+					scientist_trait_guidance_systems_expert
+					scientist_trait_genius
+					 }
+			skills = {
+				specialization_air = 3
+			}
+			visible = {
+				owner = {
+						has_country_flag = SUC_sex_over_SUC_comet_flag
+				}
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Ophelina
+		name = SUC_Ophelina_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Ophelina.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_suc_Ophelina_small.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Ophelina.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_suc_Ophelina_small.dds"
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Retia_Adolf
+		name = SUC_Retia_Adolf_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_SUC_Retia_Adolf2.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_SUC_Retia_Adolf2_small.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_SUC_Retia_Adolf2.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_SUC_Retia_Adolf2_small.dds"
+			}
+			navy = {
+				large = "gfx/leaders/SUC/GFX_portrait_SUC_Retia_Adolf2.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_SUC_Retia_Adolf2_small.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					suc_scientist_trait_retia_adolf
+					scientist_trait_surface_ship_specialist
+					scientist_trait_genius
+					scientist_trait_brilliant_theorist
+					 }
+			skills = {
+				specialization_naval = 5
+			}
+			visible = {
+				owner = {
+						has_country_flag = SUC_retia_adolf_raped_flag
+				}
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_shiina
+		name = SUC_shiina_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Shiina.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_suc_Shiina_small.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Shiina.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_suc_Shiina_small.dds"
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_chenyi
+		name = SUC_chenyi_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Chenyi.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_suc_Chenyi_small.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_suc_Chenyi.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_suc_Chenyi_small.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_jet_expert
+					scientist_trait_bombs_expert
+					scientist_trait_genius
+					 }
+			skills = {
+				specialization_air = 3
+			}
+			visible = {
+				owner = {
+						has_country_flag = SUC_rape_chenyi_flag
+				}
+			}
+		}
+	}
+	
+	generate_character = {
+		token_base = SUC_security_cabinet
+		name = SUC_security_cabinet_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			army = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_Cabinet_Zaehyla.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_Cabinet_Zaehyla_small.dds"
+			}
+			civilian = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_Cabinet_Zaehyla.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_Cabinet_Zaehyla_small.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_armored_specialist
+					scientist_trait_brilliant_theorist
+					scientist_trait_resourceful
+					 }
+			skills = {
+				specialization_land = 3
+			}
+			visible = {
+				OWNER = {
+					OR = {
+						has_completed_focus = SUC_establishment_of_succubus_security_department
+						has_country_flag = PMC_of_succubus_flag
+					}
+				}
+			}
+		}
+
+		advisor = {
+			cost = 100
+			slot = political_advisor
+
+			idea_token = SUC_security_cabinet_advisor
+			desc = SUC_security_cabinet_desc
+
+			allowed = {
+				#original_tag = SUC
+			}
+
+			visible = {
+					OR = {
+					original_tag = SUC
+					has_country_flag = cooperation_with_succubus_flag
+					}
+			}
+
+            available = {
+					OR = {
+					has_completed_focus = SUC_establishment_of_succubus_security_department
+					has_country_flag = PMC_of_succubus_flag
+					}
+            }
+			
+			traits = { suc_security_cabinet }
+		}
+	}
+
+
+		generate_character = {
+		token_base = suc_security_intelligence
+		name = suc_security_intelligence_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			army = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_Cabinet_Intelligence_Fyrelera.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_Cabinet_Intelligence_Fyrelera_small.dds"
+			}
+			civilian = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_Cabinet_Intelligence_Fyrelera.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_Cabinet_Intelligence_Fyrelera_small.dds"
+			}
+		}
+		scientist = {
+			traits = {
+					suc_scientist_trait_succubus
+					scientist_trait_helicopter_expert
+					scientist_trait_guidance_systems_expert
+					scientist_trait_resourceful
+					scientist_trait_fast_learner
+					 }
+			skills = {
+				specialization_air = 3
+			}
+			visible = {
+				OWNER = {
+					OR = {
+						has_completed_focus = SUC_establishment_of_succubus_security_department
+						has_country_flag = PMC_of_succubus_flag
+					}
+				}
+			}
+		}
+
+		advisor = {
+			cost = 100
+			slot = political_advisor
+
+			idea_token = suc_security_intelligence_advisor
+			desc = SUC_security_intelligence_desc
+
+			allowed = {
+				#original_tag = SUC
+			}
+			
+			visible = {
+					OR = {
+					original_tag = SUC
+					has_country_flag = cooperation_with_succubus_flag
+					}
+			}
+
+            available = {
+					OR = {
+					has_completed_focus = SUC_establishment_of_succubus_security_department
+					has_country_flag = PMC_of_succubus_flag
+					}
+            }
+			
+			traits = { suc_security_intelligence }
+		}
+	}
+
+
+	generate_character = {
+		token_base = SUC_Security_General_1
+		name = SUC_Security_General_1_meridrya_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			army = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_General_1_Meridrya.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_General_1_Meridrya_small.dds"
+			}
+			civilian = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_General_1_Meridrya.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_General_1_Meridrya_small.dds"
+			}
+		}
+	}
+	generate_character = {
+		token_base = SUC_Security_General_2
+		name = SUC_Security_General_2_iphisith_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			army = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_General_2_Iphisith.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_General_2_Iphisith_small.dds"
+			}
+			civilian = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_General_2_Iphisith.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_General_2_Iphisith_small.dds"
+			}
+		}
+	}
+	generate_character = {
+		token_base = SUC_Security_General_3
+		name = SUC_Security_General_3_lilinsea_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			army = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_General_3_Lilinsea.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_General_3_Lilinsea_small.dds"
+			}
+			civilian = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_General_3_Lilinsea.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_General_3_Lilinsea_small.dds"
+			}
+		}
+	}
+	generate_character = {
+		token_base = SUC_Security_General_4
+		name = SUC_Security_General_4_uhrorin_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+				}
+		}
+
+		portraits = {
+			army = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_General_4_Uhrorin.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_General_4_Uhrorin_small.dds"
+			}
+			civilian = {
+			large="gfx/leaders/SUC/Portrait_SUC_Security_General_4_Uhrorin.dds"
+			small = "gfx/leaders/SUC/Portrait_SUC_Security_General_4_Uhrorin_small.dds"
+			}
+		}
+	}
+
+	generate_character = {
+		token_base = SUC_Grey
+		name = SUC_Grey_name
+		allowed_civil_war = {
+			OR = {
+				tag = SUC 
+				has_country_flag = cooperation_with_succubus_flag
+			}
+		}
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Grey.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_Grey_small.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Grey.dds"
+				small = "gfx/leaders/SUC/GFX_portrait_Grey_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = political_advisor
+			idea_token = SUC_Grey_advisor
+			desc = SUC_Grey_in_eiko_road_desc
+			allowed = {
+			}
+			visible = {
+				OR = {
+					original_tag = SUC
+					is_ai = no
+				}
+				has_country_flag = cooperation_with_succubus_flag
+			}
+			
+			traits = {
+				suc_Grey_advisor
+			}
+		}
+	}
+}
+

@@ -1,0 +1,219 @@
+ideas = {
+
+	country = {
+
+ai_jiaqiang1 = {
+
+			picture = chi_army_corruption
+
+			allowed = {
+				original_tag = ROOT
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+			industrial_capacity_factory = 10
+		industrial_capacity_dockyard = 10
+		production_lack_of_resource_penalty_factor = -1
+		
+		global_building_slots_factor = 10
+		
+		army_fuel_consumption_factor = -1
+		navy_fuel_consumption_factor = -1
+		air_fuel_consumption_factor = -1
+		monthly_population = 10
+		supply_consumption_factor = -10		
+		land_reinforce_rate = 1
+		training_time_army_factor = -0.8
+		mobilization_speed = 10
+		experience_gain_factor = 1
+				experience_gain_army_factor = 1
+				experience_gain_navy_factor = 1
+				experience_gain_air_factor = 1
+		
+		
+		
+		
+		experience_gain_factor = 1
+				ai_focus_aggressive_factor = 5
+				ai_desired_divisions_factor = 10
+		
+		research_speed_factor = 2
+		add_research_slot = 2
+		special_project_speed_factor = 1
+			}
+			equipment_bonus = {
+			small_plane_airframe = {
+                    build_cost_ic = 10000
+					
+				}
+			
+					}
+		}
+
+
+ai_jiaqiang2 = {
+
+			picture = chi_army_corruption
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+        industrial_capacity_factory = 10
+		industrial_capacity_dockyard = 10
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		ai_desired_divisions_factor = 10
+		
+	
+		
+		
+		
+			
+		
+		
+		
+			}
+				
+			}
+
+
+		
+
+#飞机加强
+HP_jiaqiang = {
+
+			picture = chi_army_corruption
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+						
+			modifier = {
+				army_org_factor = 0.5
+		army_morale_factor = 0.5
+		army_strength_factor = 0.5
+		
+			}
+		}	
+
+
+kai_gua = {
+
+			picture = chi_army_corruption
+
+			allowed = {
+				original_tag = ROOT
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				resistance_target = -100#抵抗目标
+		resistance_target_on_our_occupied_states = 100#我们被敌人占领地区的抵抗目标
+		resistance_decay = 100#抵抗下降速度
+		resistance_decay_on_our_occupied_states = -100#我们被敌人占领地区的抵抗下降速度
+		resistance_growth = -100#抵抗增长速度
+		resistance_growth_on_our_occupied_states = #我们被敌人占领地区的抵抗增长速度
+		compliance_starting_value = 100#初始顺从度
+		compliance_growth = 100#顺从度增长速度
+		compliance_gain = 100#每日顺从度增长 1 = 1%
+		compliance_growth_on_our_occupied_states = -100#我们被敌人占领地区的顺从度增长速度
+		required_garrison_factor = 0#驻军需求
+
+army_org_factor = 100#陆军组织度
+		army_morale_factor = 100#组织度恢复
+		army_strength_factor = HP100#（黄条）
+army_attack_factor = 100#陆军攻击
+		army_defence_factor = 100#陆军防御
+		breakthrough_factor = 100#突破
+		army_speed_factor = 100#陆军师速度
+enemy_army_bonus_air_superiority_factor = -100#敌方空中支援（-0.1 = -10%敌方空中优势）
+cas_damage_reduction = 100
+navy_visibility = -100#可见度
+		spotting_chance = 100#索敌速度
+naval_damage_factor = 100#海军伤害
+		naval_defense_factor = 100#海军防御
+		naval_speed_factor = 100#海军速度
+		navy_max_range_factor = 100#海军最大航程参数
+naval_critical_score_chance_factor 100#致命一击的概率
+air_attack_factor = 100#对空攻击
+		air_defence_factor = 100#空中防御
+		air_agility_factor = 100#空中机动
+		air_range_factor = 100#空军航程
+		air_maximum_speed_factor = 100#最大速度
+air_cas_present_factor = 100#近地支援
+air_strategic_bomber_bombing_factor = 100#战略轰炸
+stability_weekly = 100#每周稳定度增长
+war_support_weekly = 100#每周战争支持度增长
+
+civilian/army/navy/airforce_intel_factor = 100#获得别国民用/陆军/海军/空军情报的百分比加成 10=10%
+		civilian/army/navy/airforce_intel_to_others = -100#民用/陆军/海军/空军泄露给别国的情报百分比 10=10%
+		operation_outcome = 100#任务效率
+		operation_risk = -100#任务风险	
+		crypto_strength	= 100#加密等级
+		decryption_power = 100#解密能力
+		intel_from_combat_factor = 100#从战斗中获得的情报 百分比
+		intel_from_operatives_factor = 100#特工渗透获得的情报 百分比
+		intelligence_agency_defense = 100#反间谍
+		subversive_activites_upkeep = -100#颠覆活动成本
+		
+		enemy_operative_capture_chance_factor = 100#捕获敌方特工的几率 百分比修正
+		enemy_operative_detection_chance = 100#捕获敌方特工的几率 基础值（给一点都是质变） 10=10%
+		own_operative_capture_chance_factor = -100#我方特工被捕获的几率 百分比修正
+		own_operative_detection_chance = -100#我方特工被捕获的几率 基础值（给一点都是质变） -10=-10%
+	
+		
+		send_volunteer_size = 120#可以派遣志愿军的师数量 1=1个师
+		send_volunteers_tension = 0#派遣志愿军所需的世界紧张度
+		
+		justify_war_goal_time = -100#正当化战争目标所需时间
+		join_faction_tension = -100#加入阵营紧张度限制
+		
+
+			}
+		}
+
+
+
+
+
+
+
+
+
+
+
+}
+}		
+

@@ -1,0 +1,199 @@
+focus_tree = {
+	# 核心圈国策
+	id = succubus_inner_circle_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 0
+			tag = SUC
+		}
+	}
+	shared_focus = SUC_empty_shared_focus
+	default = no
+
+	focus = {
+		id = GER_ascension_of_goebbels
+		icon = GFX_focus_GER_ascension_of_goebbels
+		# prerequisite = { focus = GER_fuhrerprinzip }
+
+		x = 3
+		y = 1
+		# relative_position_id = GER_fuhrerprinzip
+		cost = 2
+		
+		available = {
+			is_ai = no
+
+			NOT = {
+				has_country_leader = {
+					ruling_only = yes
+					character = GER_joseph_goebbels
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = GER_inner_circle_event_pending_flag
+				}
+				NOT = { has_country_flag = GER_inner_circle_event_pending_flag }
+			}
+			GER_inner_circle_is_ascension_cd_over = yes
+			if = {
+				limit = {
+					has_country_flag = GER_inner_circle_cd_flag
+				}
+				custom_trigger_tooltip = {
+					tooltip = GER_inner_circle_cd_days_tt
+					NOT = {	has_country_flag = GER_inner_circle_cd_flag }
+				}
+			}
+		}
+
+		# Focus will need to pause while events are pending
+		cancel_if_invalid = no
+		continue_if_invalid = no
+
+		# search_filters = { FOCUS_FILTER_INNER_CIRCLE FOCUS_FILTER_POLITICAL_CHARACTER FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
+		select_effect = { #Necessary to prevent AI from getting stuck if the focus is paused due to available trigger returning false
+			set_country_flag = GER_goebbels_ascension_flag
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = {
+				localization_key = GER_ascension_of_character_tt
+				CHARACTER = GER_joseph_goebbels
+			}
+			show_ideas_tooltip = GER_goebbels_reich_minister_of_propaganda
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = {
+				localization_key = GER_ascension_of_character_focus_tt
+				CHARACTER = GER_joseph_goebbels
+			}
+
+			if = { #Just to make it easy to debug stuff for development
+				limit = {
+					OR = {
+						check_variable = { GER_ascended_advisor_1 = 5 }
+						check_variable = { GER_ascended_advisor_2 = 5 }
+						check_variable = { GER_ascended_advisor_3 = 5 }
+					}
+				}
+				log = "Advisor was already there. STOP CHEATING!"
+			}
+			else_if = { # ASCENDED ADVISORS FULL - NEED TO REPLACE SOMEONE
+				limit = {
+					check_variable = { GER_ascended_advisor_1 = 0 compare = not_equals }
+					check_variable = { GER_ascended_advisor_2 = 0 compare = not_equals }
+					check_variable = { GER_ascended_advisor_3 = 0 compare = not_equals }
+				}
+				hidden_effect = {
+					set_variable = { GER_ascending_advisor = 5 }
+					country_event = GER_inner_circle.01
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = {
+					localization_key = GER_event_to_replace_ascended_advisor_tt
+					EVENT = GER_inner_circle.01.t
+					CHARACTER = GER_joseph_goebbels
+				}
+			}
+			else = {
+				hidden_effect = {
+					add_ideas = GER_goebbels_reich_minister_of_propaganda
+				}
+				if = {
+					limit = {
+						check_variable = { GER_ascended_advisor_1 = 0 }
+					}
+					set_variable = { GER_ascended_advisor_1 = 5 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { GER_ascended_advisor_2 = 0 }
+					}
+					set_variable = { GER_ascended_advisor_2 = 5 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { GER_ascended_advisor_3 = 0 }
+					}
+					set_variable = { GER_ascended_advisor_3 = 5 }
+				}
+			}
+
+			hidden_effect = {
+				country_event = { id = GER_inner_circle_goebbels.01 days = GER_inner_circle_days_to_start_focus random_days = GER_inner_circle_random_days }
+				clr_country_flag = GER_goebbels_ascension_flag
+
+				GER_inner_circle_set_ascension_cd = yes
+
+				set_country_flag = { #Flag to prevent AI from taking the focus again after advisor has been replaced
+					flag = GER_goebbels_was_ascended_flag
+					days = 1500 # Clear after ~4 years 
+					value = 1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GER_ministry_of_public_enlightenment
+		icon = GFX_focus_GER_reich_ministry_of_public_enlightenment
+		prerequisite = { focus = GER_ascension_of_goebbels }
+
+		text_icon = GER_inner_circle_focus_style
+
+		x = 0
+		y = 1
+		relative_position_id = GER_ascension_of_goebbels
+		cost = @inner_circle_time_tier_1
+		
+		available = {
+			if = { #ADVISOR WORKING ON THE FOCUS (Show progress)
+				limit = {
+					has_country_flag = GER_ministry_of_public_enlightenment_in_progress_flag
+				}
+				set_temp_variable = { temp_focus_days = @inner_circle_time_tier_1 } #For tooltip purposes
+				multiply_temp_variable = { temp_focus_days = 7 } #The constant uses focus cost which is in weeks, so convert to days
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = GER_inner_circle_focus_in_progress_tt
+						CHARACTER = GER_joseph_goebbels
+						FLAG_DAYS = [?GER_ministry_of_public_enlightenment_in_progress_flag:days]
+					}
+					always = no 
+				}
+			}
+			else = { #NOT BEEN WORKED ON (Just Explain)
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = GER_focus_can_only_be_completed_by_advisor_tt
+						CHARACTER = GER_joseph_goebbels
+						FOCUS = GER_ascension_of_goebbels
+					}
+					always = no
+				}
+			}
+		}
+
+		# search_filters = { FOCUS_FILTER_INNER_CIRCLE FOCUS_FILTER_POLITICAL_CHARACTER FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.05
+			}
+
+			add_stability = 0.05
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+			swap_ideas = {
+				remove_idea = GER_goebbels_reich_minister_of_propaganda
+				add_idea = GER_goebbels_reich_minister_of_propaganda_ministry
+			}
+		}
+	}
+}

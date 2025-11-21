@@ -1,0 +1,10 @@
+version="2.0"
+tags={
+	"Balance"
+	"Technologies"
+}
+name="重坦大炮加强"
+picture="thumbnail.png"
+supported_version="1.16.9"
+path="D:/Game/steam/steamapps/workshop/content/394360/2990123253"
+remote_file_id="2990123253"

@@ -1,0 +1,8 @@
+version="1"
+tags={
+	"Technologies"
+}
+name="弱势单位及奇迹武器强化重置"
+supported_version="1.16.9"
+path="D:/Game/steam/steamapps/workshop/content/394360/3590337520"
+remote_file_id="3590337520"

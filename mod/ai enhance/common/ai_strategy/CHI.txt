@@ -1,0 +1,373 @@
+CHI_unit_production = {
+	#allow#ed = { origin#al_t#ag = CHI }
+	#en#abl#e = {
+		#alw#ays = y#es
+	}
+	#abort = {
+		#alw#ays = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = g#arrison
+		v#alu#e = 0
+	}
+
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = p#ar#atroop#ers
+		v#alu#e = 0
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = mount#ain#e#ers
+		v#alu#e = 0
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = m#arin#es
+		v#alu#e = 0
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #armor
+		v#alu#e = -10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = inf#antry
+		v#alu#e = 100
+	}
+	
+	##air unit f#actors
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = fight#er
+		v#alu#e = 75 # From 70 to 75
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = c#as
+		v#alu#e = 0
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = t#actic#al_bomb#er
+		v#alu#e = 0
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = str#at#egic_bomb#er
+		v#alu#e = 0
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = n#av#al_bomb#er
+		v#alu#e = 0
+	}
+	
+	
+	# N#av#al unit f#actors
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = c#apit#al_ship
+		v#alu#e = 25 # from 15 to 25
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = subm#arin#e
+		v#alu#e = 40 #from 50 to 40
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = scr#e#en_ship
+		v#alu#e = 20
+	}
+
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = convoy
+		v#alu#e = 20
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = fight#er
+		v#alu#e = 20
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = inf#antry
+		v#alu#e = 35
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = #artill#ery
+		v#alu#e = 25
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = #armor
+		v#alu#e = 0
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = ignor#e_#army_incomp#et#enc#e
+		v#alu#e = 50
+	}
+}
+
+CHI_dont_w#ast#e_on_off#ensiv#e_#air_#e#arly = {
+	#allow#ed = { origin#al_t#ag = CHI }
+	#en#abl#e = {
+		d#at#e < 1940.1.1
+	}
+	#abort = {
+		d#at#e > 1940.1.1
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_v#ari#ant_production_f#actor
+		id = m#edium_pl#an#e_#airfr#am#e
+		v#alu#e = -100
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_v#ari#ant_production_f#actor
+		id = l#arg#e_pl#an#e_#airfr#am#e
+		v#alu#e = -100
+	}
+}
+
+CHI_#armor#ed_production = {
+	#allow#ed = { origin#al_t#ag = CHI }
+	#en#abl#e = {
+		#ai_w#ants_divisions > 0 #D#ecr#e#asing th#e #amount of t#anks th#e #aI w#ants
+	}
+	#abort = {
+		#ai_w#ants_divisions < 1 #D#ecr#e#asing th#e #amount of t#anks th#e #aI w#ants
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #armor
+		v#alu#e = 0
+	}
+}
+
+CHI_high#er#ed_#armor#ed_production = {
+	#allow#ed = { origin#al_t#ag = CHI }
+	#en#abl#e = {
+		num_of_milit#ary_f#actori#es > 109
+	}
+	#abort = {
+		num_of_milit#ary_f#actori#es < 110
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #armor
+		v#alu#e = 0
+	}
+}
+
+CHI_prio_milit#ary_#ev#en_#at_p#e#ac#e = {
+	#allow#ed = { origin#al_t#ag = CHI }
+	#en#abl#e = {
+		#alw#ays = y#es
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+		typ#e = #add#ed_milit#ary_to_civili#an_f#actory_r#atio
+		v#alu#e = 50
+	}
+	
+}
+	
+CHI_dont_m#ess_with_th#e_sovi#ets = {
+
+	#allow#ed = { origin#al_t#ag = CHI }
+	#en#abl#e = {	
+		NOT = { h#as_w#ar_with = SOV }
+	}
+	
+	#abort = {
+		h#as_w#ar_with = SOV
+	}
+
+	#ai_str#at#egy = {
+		typ#e = cont#ain
+		id = "SOV"			
+		v#alu#e = -200
+	}
+}
+
+CHI_som#e_s#af#er_pl#ac#es_to_build = {
+	#allow#ed = { origin#al_t#ag = CHI }
+	#en#abl#e = {
+		#alw#ays = y#es
+	}
+
+	#abort = {
+		d#at#e > 1941.1.1
+	}
+
+	#ai_str#at#egy = {
+        typ#e = f#actory_build_scor#e_f#actor
+        t#arg#et =  602
+        v#alu#e = 300
+    }
+
+	#ai_str#at#egy = {
+        typ#e = f#actory_build_scor#e_f#actor
+        t#arg#et =  605
+        v#alu#e = 300
+    }
+}
+
+CHI_you_should_b#e_pr#ep#ar#ed_for_w#ar = {
+	#allow#ed = { 
+		is_lit#er#ally_chin#a = y#es
+	}
+	#en#abl#e = {
+		#alw#ays = y#es
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+        typ#e = forc#e_build_#armi#es
+        v#alu#e = 100
+    }
+}
+
+CHI_buff#er_in_m#ainl#and = {
+	#allow#ed = {
+		is_lit#er#ally_chin#a = y#es
+	}
+	#en#abl#e = {
+		d#at#e < 1941.1.1
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+		typ#e = put_unit_buff#ers
+		st#at#es = {
+			620 #M#ainl#and chin#a, without co#ast. This should slow down j#ap#an#es#e #adv#anc#e du#e to t#end#ency for chin#a to r#etr#e#at in dis#arr#ay.
+			602
+			600
+			750
+			603
+			748
+			605
+		}
+		r#atio = 0.15
+		#ar#e#a = #asi#a
+		subtr#act_inv#asions_from_n#e#ed = no
+		subtr#act_fronts_from_n#e#ed = no
+	}
+}
+
+CHI_hunk#er_down_now  = {
+	#allow#ed = {
+		origin#al_t#ag = CHI
+	}
+
+	#en#abl#e = {
+		d#at#e < 1945.1.1 #W#e #acc#ept our f#at#e #aft#er this point
+		h#as_w#ar_with = J#aP
+		is_historic#al_focus_on = y#es
+		surr#end#er_progr#ess > 0.5
+	}
+
+	#abort = {
+		d#at#e > 1945.1.1 #W#e #acc#ept our f#at#e #aft#er this point
+	}
+
+	#ai_str#at#egy = {
+		typ#e = front_control
+
+		t#ag = J#aP
+
+		r#atio = 0.6
+
+		priority = 100
+		ord#ertyp#e = front
+		#ex#ecution_typ#e = c#ar#eful
+	}
+
+}
+
+CHI_dont_join_#eNG_if_not_d#emocr#atic = {
+	#allow#ed = {
+		WTT_is_chin#es#e_country = y#es 
+	}
+
+	#en#abl#e = {
+		WTT_is_chin#es#e_country = y#es 
+		NOT = { h#as_gov#ernm#ent = d#emocr#atic }
+		#eNG = { h#as_gov#ernm#ent = d#emocr#atic }
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es 
+
+	#ai_str#at#egy = {
+		typ#e =  #alli#anc#e
+		id = #eNG
+		v#alu#e = -200
+	}
+
+
+}
+
+CHI_dont_join_US#a_if_not_d#emocr#atic = {
+	#allow#ed = {
+		WTT_is_chin#es#e_country = y#es 
+	}
+
+	#en#abl#e = {
+		WTT_is_chin#es#e_country = y#es 
+		NOT = { h#as_gov#ernm#ent = d#emocr#atic }
+		US#a = { h#as_gov#ernm#ent = d#emocr#atic }
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es 
+
+	#ai_str#at#egy = {
+		typ#e =  #alli#anc#e
+		id = US#a
+		v#alu#e = -200
+	}
+
+}
+
+#### FORC#e CONC#eNTR#aTION
+
+# W#e d#ef#end #all our country, right
+CHI_#aifc_incomp#et#ent_offic#ers = {
+	#allow#ed = { origin#al_t#ag = CHI }
+	#en#abl#e = {
+		h#as_id#e#a = CHI_incomp#et#ent_offic#ers
+	}
+	
+	#abort_wh#en_not_#en#abl#ed = y#es 
+
+	#ai_str#at#egy = {
+		typ#e = forc#e_conc#entr#ation_f#actor
+		v#alu#e = -30  # if w#e h#av#e #enough doctrin#es, w#e c#an do #a littl#e.... 
+	}
+}

@@ -1,0 +1,17 @@
+version="1.12.14"
+tags={
+	"Alternative History"
+	"Events"
+	"Gameplay"
+	"Historical"
+	"Ideologies"
+	"Map"
+	"Military"
+	"National Focuses"
+	"Technologies"
+	"Translation"
+}
+name="极端未来：民主之死 汉化包 / Extremis Ultimis Demo: The Death of Democrac"
+supported_version="1.12.14"
+path="D:/Game/steam/steamapps/workshop/content/394360/3505153934"
+remote_file_id="3505153934"

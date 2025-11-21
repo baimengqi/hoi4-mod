@@ -1,0 +1,449 @@
+suc_heavy_naval_guns = {
+		abbreviation = "shng"
+		category = lc_main_armament
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			breakthrough = 40 #LC Needs breakthrough
+			soft_attack = 390 #SH Cannon: 35
+			hard_attack = 360 #SH Cannon: 45
+			ap_attack = 240 #SH Cannon: 225
+			build_cost_ic = 40 #SH Cannon: 12.5
+			maximum_speed = -0.6 #SH Cannon: -0.6
+			reliability = -0.2 #SH Cannon: -0.35
+		}
+
+		dismantle_cost_ic = 1
+		xp_cost = 1
+		can_convert_from = {
+			module_category = lc_main_armament
+			convert_cost_ic = 16 #Heavy Howitzer: 7
+		}
+		build_cost_resources = {
+			lust_mineral = 16
+		}
+	}
+
+
+
+	suc_high_impact_obliterator_cannon = {
+		abbreviation = "shioc"
+		category = lc_main_armament
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			breakthrough = 25 #LC Needs breakthrough
+			soft_attack = 240 #Advanced AT Cannon: 25
+			hard_attack = 450 #Advanced AT Cannon: 45 
+			ap_attack = 280 #Advanced AT Cannon: 200 
+			build_cost_ic = 30 #Advanced AT Cannon: 7 
+			maximum_speed = -0.4 #Advanced AT Cannon: -0.4 
+			reliability = -0.1 #Advanced AT Cannon: -0.2 
+		}
+
+		dismantle_cost_ic = 1
+		xp_cost = 1
+		can_convert_from = {
+			module_category = lc_main_armament
+			convert_cost_ic = 16 #Advanced AT Cannon: 7
+		}
+		build_cost_resources = {
+			lust_mineral = 16
+		}
+	}
+
+	
+
+
+	################################
+	###### SECONDARY ARMAMENT ######
+	################################
+
+	suc_medium_naval_guns = {
+		abbreviation = "smng"
+		category = lc_secondary_armament
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			breakthrough = 25 #LC Needs breakthrough
+			soft_attack = 135 #SH Cannon: 35
+			hard_attack = 165 #SH Cannon: 45
+			ap_attack = 230 #SH Cannon: 225
+			build_cost_ic = 32 #SH Cannon: 12.5
+			maximum_speed = -0.4 #SH Cannon: -0.6
+			reliability = -0.1 #SH Cannon: -0.35
+		}
+
+		dismantle_cost_ic = 1
+		xp_cost = 1
+		can_convert_from = {
+			module_category = lc_secondary_armament
+			convert_cost_ic = 12 #Heavy Howitzer: 7
+		}
+		build_cost_resources = {
+			lust_mineral = 8
+		}
+	}
+
+
+	suc_super_heavy_howitzer = {
+		abbreviation = "sshh"
+		category = lc_secondary_armament
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			breakthrough = 20 #LC Needs breakthrough
+			#breakthrough = -8 #Heavy Howitzer: -4
+			soft_attack = 390 #Heavy Howitzer: 55
+			hard_attack = 24 #Heavy Howitzer: 2
+			ap_attack = 65 #Heavy Howitzer: 60
+			build_cost_ic = 24 #Heavy Howitzer: 7
+			maximum_speed = -0.4 #Heavy Howitzer:  -0.5
+			reliability = -0.1 #Heavy Howitzer: -0.3
+
+			additional_collateral_damage = 500
+		}
+
+		dismantle_cost_ic = 1
+		xp_cost = 1
+		can_convert_from = {
+			module_category = lc_secondary_armament
+			convert_cost_ic = 10 #Heavy Howitzer: 7
+		}
+		build_cost_resources = {
+			lust_mineral = 8
+		}
+	}
+
+	suc_heavy_high_velocity_cannons = {
+		abbreviation = "shhvc"
+		category = lc_secondary_armament
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			breakthrough = 15 #LC Needs breakthrough
+			soft_attack = 180 #Advanced AT Cannon: 25
+			hard_attack = 360 #Advanced AT Cannon: 45 
+			ap_attack = 250 #Advanced AT Cannon: 200 
+			build_cost_ic = 24 #Advanced AT Cannon: 7 
+			maximum_speed = -0.3 #Advanced AT Cannon: -0.4 
+			reliability = -0.05 #Advanced AT Cannon: -0.2 
+		}
+
+		dismantle_cost_ic = 1
+		xp_cost = 1
+		can_convert_from = {
+			module_category = lc_secondary_armament
+			convert_cost_ic = 12 #Advanced AT Cannon: 7
+		}
+		build_cost_resources = {
+			lust_mineral = 8
+		}
+	}
+
+    lc_eighty_eight_gatting_cannon = {
+		abbreviation = "slc88"
+		category = lc_secondary_armament
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 128
+			hard_attack = 256
+			ap_attack = 180
+			air_attack = 24
+			build_cost_ic = 32
+			reliability = -0.20
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+		can_convert_from = {
+			module_category = lc_secondary_armament
+			convert_cost_ic = 16
+		}
+		build_cost_resources = {
+			lust_mineral = 8
+		}
+	}
+
+
+	################################
+	##### ADDITIONAL ARMAMENT ######
+	################################
+
+    lc_fifty_seven_gatting_cannon = {
+		abbreviation = "slc57"
+		category = lc_additional_armament
+		sfx = sfx_ui_sd_module_turret
+		
+		
+		
+
+		
+
+		add_stats = {
+			soft_attack = 72
+			hard_attack = 72
+			ap_attack = 90
+			air_attack = 36
+			build_cost_ic = 16
+			reliability = -0.10
+		}
+		dismantle_cost_ic = 8
+		xp_cost = 8
+		can_convert_from = {
+			module_category = lc_additional_armament
+			convert_cost_ic = 8
+		}
+		build_cost_resources = {
+			lust_mineral = 4
+		}
+	}
+
+    lc_twenty_three_gatting_cannon = {
+		abbreviation = "slc23"
+		category = lc_additional_armament
+		sfx = sfx_ui_sd_module_turret
+		
+		
+		
+
+
+		add_stats = {
+			soft_attack = 48
+			hard_attack = 24
+			ap_attack = 30
+			air_attack = 30
+			build_cost_ic = 8
+			reliability = -0.075
+		}
+		dismantle_cost_ic = 4
+		xp_cost = 4
+		can_convert_from = {
+			module_category = lc_additional_armament
+			convert_cost_ic = 4
+		}
+		build_cost_resources = {
+			lust_mineral = 2
+		}
+	}
+
+    suc_flamethrower_turret = { #催淫瓦斯喷射器
+		abbreviation = "sftt"
+		category = lc_additional_armament
+		sfx = sfx_ui_sd_module_turret
+		
+
+		add_stats = {
+			soft_attack = 24
+			breakthrough = 12
+			build_cost_ic = 0.6
+			reliability = -0.10
+		}
+		dismantle_cost_ic = 0.5
+
+		can_convert_from = {
+			module_category = lc_additional_armament
+			convert_cost_ic = 0.5
+		}
+		xp_cost = 2
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+
+
+
+
+
+
+	suc_light_anti_air_battery = {
+		abbreviation = "slaab"
+		category = lc_additional_armament
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			soft_attack = 60 #Advanced AA Cannon: 10
+			hard_attack = 30 #Advanced AA Cannon: 5
+			ap_attack = 30 #Advanced AA Cannon: 30
+			air_attack = 150 #Advanced AA Cannon: 46
+			build_cost_ic = 8 #Advanced AA Cannon: 4
+			#reliability = -0.05 #Advanced AA Cannon: -0.1
+		}
+
+		dismantle_cost_ic = 1
+		xp_cost = 1
+		can_convert_from = {
+			module_category = lc_additional_armament
+			convert_cost_ic = 8 #Advanced AA Cannon: 7
+		}
+		build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+
+
+	################################
+	###### SPECIAL FEATURES ########
+	################################
+
+	# Radio Modules below are copies of regular tanks (I, II, III)
+	
+	suc_radio = {
+		abbreviation = "slcr"
+		category = lc_radio_module
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 1
+		}
+		xp_cost = 1
+		multiply_stats = {
+			defense = 0.6
+			breakthrough = 0.8
+            reliability = -0.10
+		}
+        build_cost_resources = {
+			lust_mineral = 1
+		}
+	}
+
+	
+
+	suc_command_center = {
+		abbreviation = "scoc"
+		category = lc_radio_module
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 6 #Advanced Radio: 2.5
+		}
+		xp_cost = 1
+		multiply_stats = {
+			defense = 0.8 #Advanced Radio: 0.60
+			breakthrough = 1 #Advanced Radio: 0.40
+		}
+        build_cost_resources = {
+			lust_mineral = 1
+		}
+	}	
+
+	suc_aircraft_catapult = {
+		abbreviation = "sacc"
+		category = lc_aerial_deployment
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			recon = 10 #TODO_Manu: Verify that this actually works
+			air_attack = 2
+			build_cost_ic = 6
+			
+		}
+		xp_cost = 1
+	}
+
+	suc_helipad = {
+		abbreviation = "shel"
+		category = lc_aerial_deployment
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			recon = 16 #TODO_Manu: Verify that this actually works
+			
+			air_attack = 48
+			build_cost_ic = 4
+			
+            soft_attack = 64
+            hard_attack = 64
+            ap_attack = 64
+		}
+		xp_cost = 1
+	}
+
+
+
+
+
+	suc_obstacle_clearance_gear = {
+		abbreviation = "socg"
+		category = lc_external_features
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			entrenchment = 16 #Dozer Blade: 1
+			build_cost_ic = 2 #Dozer Blade: 1
+			fuel_consumption = 1 #Dozer Blade: 0
+		}
+		xp_cost = 1
+	}
+
+	suc_radar = {
+		abbreviation = "srdr"
+		category = lc_external_features
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 10 #Advanced Radio: 2.5
+		}
+		xp_cost = 1
+		multiply_stats = {
+			defense = 0.5
+            breakthrough = 0.5 #Advanced Radio: 0.60
+			air_attack = 1
+            soft_attack = 0.2
+            hard_attack = 0.2
+		}
+	}
+
+	suc_internal_fuel_tanks = {
+		abbreviation = "seft"
+		category = lc_structural_features
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			fuel_capacity = 600 #Fuel Drum: 100
+			build_cost_ic = 2 #Fuel Drum: 1
+			maximum_speed = -0.15 #Fuel Drum: -0.25
+		}
+		xp_cost = 3
+	}
+
+
+
+
+	suc_bunker_emplacement = {
+		abbreviation = "sbke"
+		category = lc_structural_features
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			defense = 10
+			armor_value = 50
+			breakthrough = 30
+			hardness = 150
+			build_cost_ic = 8
+			fuel_consumption = 1
+		}
+		xp_cost = 1
+	}
+
+	suc_stabilizers = {
+		abbreviation = "sstabs"
+		category = lc_structural_features
+		sfx = sfx_ui_sd_module_turret
+
+		multiply_stats = {
+			defense = 0.20
+			breakthrough = 0.20
+			soft_attack = 0.15
+			hard_attack = 0.15
+			ap_attack = 0.15
+			air_attack = 0.15
+			reliability = -0.10
+		}
+		xp_cost = 1
+
+	}
+
+
+
+
+

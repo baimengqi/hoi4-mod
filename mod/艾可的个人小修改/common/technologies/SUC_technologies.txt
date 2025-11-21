@@ -1,0 +1,1158 @@
+technologies = {
+	succubus_company_equipment_0_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipments = {
+			# infantry_equipment_3
+			succubus_company_equipment_0
+		}
+	}
+	
+	succubus_company_equipment_1_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipments = {
+			# infantry_equipment_3 = 1
+			succubus_company_equipment_1
+		}
+	}
+
+	
+	succubus_company_equipment_2_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipments = {
+			# infantry_equipment_3 = 1
+			succubus_company_equipment_2
+		}
+	}
+
+	succubus_infantry_0_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			succubus_infantry
+			# succubus_penal_battalion = 1
+			# succubus_penal_battalion = 1
+		}
+	}
+
+	succubus_infantry_1_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		succubus_infantry = {
+			soft_attack = 0.25               # Soft Attack
+			hard_attack = 0.25               # Hard Attack
+			air_attack = 0.25                # Air Attack
+			ap_attack = 0.25                 # Piercing
+			breakthrough = 0.25              # Breakthrough
+			defense = 0.25                   # Defense
+
+			#Size Definitions
+			max_strength = 5
+			max_organisation = 10
+			# maximum_speed = 0.6
+			default_morale = 0.1
+			manpower = 25
+
+			forest = {
+				movement = 0.25
+			}
+			hills = {
+				movement = 0.25
+			}
+			mountain = {
+				movement = 0.25
+			}
+			marsh = {
+				movement = 0.25
+			}
+			plains = {
+				movement = 0.25
+			}
+			desert = {
+				movement = 0.25
+			}
+			river = {
+				movement = 0.25
+			}
+			amphibious = {
+				movement = 0.25
+			}
+		}
+	}
+
+	eight_gatting_cannon_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			eight_gatting_cannon
+			suc_8mm_minigun
+			suc_8mm_minigun_2x
+			suc_minigun_defense_turret
+			suc_minigun_defense_turret_2x
+		}
+	}
+	
+	fifteen_gatting_cannon_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			fifteen_gatting_cannon
+		}
+	}
+
+	twenty_three_gatting_cannon_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			twenty_three_gatting_cannon
+			suc_23mm_vulcan
+			suc_23mm_vulcan_2x
+			suc_vulcan_defense_turret
+			suc_vulcan_defense_turret_2x
+		}
+	}
+
+	fifty_seven_gatting_cannon_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			fifty_seven_gatting_cannon
+			suc_57mm_plane_anti_tank_cannon
+		}
+	}
+
+	eighty_eight_gatting_cannon_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			eighty_eight_gatting_cannon
+			suc_gunship_cannon
+		}
+	}
+
+	succubus_desire_net_tech = {
+		allow = {
+			always = no
+		}
+		coordination_bonus = 0.02
+		static_anti_air_hit_chance_factor = 0.2
+
+		research_cost = 1
+		start_year = 1936
+		
+		enable_equipment_modules = {
+			#succubus_desire_net_tank_rad = 1
+			#tank_lust_fire_control_system = 1
+			#ship_suc_radar = 1
+			#ship_suc_lust_sonar = 1
+			#airplane_lust_radar = 1
+		}
+	}
+
+	succubus_desire_defend_net_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			ship_lust_fire_control_system
+			ship_lust_fire_control_system_2
+			suc_ship_lust_anti_air
+		}
+	}
+
+	lust_complex_nuclear_reactor_tech = {
+		allow = {
+			always = no
+		}
+
+		start_year = 1936
+		enable_building = {
+			building = lust_complex_nuclear_reactor
+			level = 1
+		}
+	}
+
+	ship_succubus_optimal_design_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			suc_ship_half_bio_retrofit
+			suc_ship_nursery_on_ship
+		}
+	}
+
+	ship_succubus_maid_tech = {						  # 驻舰女仆队——(艾可线)
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			suc_ship_maid_team
+		}
+	}
+
+	ship_succubus_rbq_tech = {							# 驻舰rbq——(爱莉线)
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			suc_ship_rbq
+		}
+	}
+
+	suc_ship_idol_tech = {								# 驻舰偶像——(新的那条国策线)
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			suc_ship_idol
+		}
+	}
+
+	suc_ship_temple_tech = {							# 舰上淫神圣殿
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			suc_ship_temple
+		}
+	}
+
+	ship_lust_submarine_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			suc_AIP_submarine_snorkel
+			suc_ship_lust_torpedo
+			suc_ship_lust_torpedo_sub
+		}
+	}
+
+	ship_lust_aircraft_carrier_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			suc_ship_airplane_launcher
+			suc_ship_shield_bb
+			suc_ship_shield_bc
+			suc_ship_shield_cruiser
+			suc_ship_shield_carrier_deck
+			suc_ship_abyss_deck_space
+		}
+	}
+
+	ship_lust_laser_gunship_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			ship_defend_lust_laser_battery
+			ship_light_lust_laser_battery
+			ship_medium_lust_laser_battery
+			ship_heavy_lust_laser_battery
+			ship_super_heavy_lust_laser_battery
+			suc_ship_armor_bb
+			suc_ship_armor_bc
+			suc_ship_armor_cruiser
+		}
+	}
+
+	succubus_engine_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			succubus_tank_engine
+			suc_jet_engine_1x
+			suc_jet_engine_2x
+			suc_jet_engine_3x
+			suc_jet_engine_4x
+			suc_jet_engine_6x
+			ship_suc_light_ship_engine
+			ship_suc_sub_ship_engine
+			ship_suc_cruiser_ship_engine
+			ship_suc_heavy_ship_engine
+			ship_suc_carrier_ship_engine
+			ship_suc_LC_light_ship_engine
+			ship_suc_LC_sub_ship_engine
+			ship_suc_LC_cruiser_ship_engine
+			ship_suc_LC_heavy_ship_engine
+			ship_suc_LC_carrier_ship_engine
+		}
+	}
+	lust_armor_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			succubus_slave_in_tank
+			succubus_ambush_tentacles
+			suc_bunker_emplacement
+			suc_internal_fuel_tanks
+			suc_obstacle_clearance_gear
+suc_heavy_naval_guns
+suc_high_impact_obliterator_cannon
+suc_medium_naval_guns
+ suc_super_heavy_howitzer
+  suc_heavy_high_velocity_cannons
+  lc_twenty_three_gatting_cannon
+  lc_fifty_seven_gatting_cannon
+  lc_eighty_eight_gatting_cannon
+  suc_light_anti_air_battery
+  suc_flamethrower_turret
+  suc_radio
+  suc_command_center
+  suc_radar
+  suc_aircraft_catapult
+  suc_helipad
+  suc_stabilizers
+
+
+
+
+
+		}
+	}
+	lust_division_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			succubus_squeezer
+			succubus_tentacle
+		}
+	}
+	lust_division_tech_ROA = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			succubus_squeezer_ROA
+			succubus_tentacle_ROA
+		}
+	}
+	suc_lust_gas_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			lust_fuel_tanks_small
+			lust_fuel_tanks_medium
+			lust_fuel_tanks_large
+			succubus_tank_gasthrower
+		}
+	}
+	foreign_division_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			succubus_beastmen_trooper
+			succubus_blood_clan_trooper
+		}
+	}
+	suc_anti_ship_missile_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			suc_plane_anti_ship_missile
+			suc_anti_ship_missile
+			suc_anti_ship_missile_s
+			suc_anti_ship_missile_ss
+		}
+	}
+	suc_ship_620_anti_air_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			suc_ship_620_anti_air
+			suc_ship_620_secondaries
+		}
+	}
+	suc_tentacle_torpedo_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			suc_tentacle_torpedo
+			suc_tentacle_torpedo_sub
+			suc_plane_anti_ship_torpedo
+		}
+	}
+
+	suc_lust_railgun_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			succubus_light_lust_railgun
+			succubus_heavy_lust_railgun
+			ship_medium_lust_railgun_battery
+			ship_heavy_lust_railgun_battery
+			ship_super_heavy_lust_railgun_battery
+		}
+	}
+
+	lust_industrial_improved_tech = {
+		production_factory_max_efficiency_factor = 0.2
+		line_change_production_efficiency_factor = 0.3
+		production_factory_efficiency_gain_factor = 0.1
+		production_factory_start_efficiency_factor = 0.1
+		equipment_conversion_speed = 0.10
+		industrial_capacity_factory = 0.2
+		industrial_capacity_dockyard = 0.2
+		industry_air_damage_factor = -0.2
+		global_building_slots_factor = 0.2
+		production_speed_buildings_factor = 0.20
+		industry_repair_factor = 0.20
+		local_resources_factor = 0.10
+		fuel_gain_factor_from_states = 0.5
+		fuel_gain_factor = 0.20
+		allow = {
+			always = no
+		}
+		research_cost = 1
+		start_year = 1936
+	}
+
+	lust_industrial_improved_tech_produce = {
+		production_factory_max_efficiency_factor = 0.2
+		line_change_production_efficiency_factor = 0.3
+		production_factory_efficiency_gain_factor = 0.1
+		production_factory_start_efficiency_factor = 0.1
+		equipment_conversion_speed = 0.10
+		allow = {
+			always = no
+		}
+		research_cost = 1
+		start_year = 1936
+	}
+
+	lust_industrial_improved_tech_factory = {
+		industrial_capacity_factory = 0.2
+		industrial_capacity_dockyard = 0.2
+		industry_air_damage_factor = -0.2
+		global_building_slots_factor = 0.2
+		allow = {
+			always = no
+		}
+		research_cost = 1
+		start_year = 1936
+	}
+
+	lust_industrial_improved_tech_build = {
+		production_speed_buildings_factor = 0.40
+		industry_repair_factor = 0.40
+		allow = {
+			always = no
+		}
+		research_cost = 1
+		start_year = 1936
+	}
+
+  sp_suc_lust_complex_nuclear_produce = {
+		nuclear_production_factor = 0.4
+		production_speed_nuclear_reactor_factor = 0.2
+		allow = {
+			always = no
+		}
+		research_cost = 1
+		start_year = 1936
+	}
+
+  sp_suc_lust_complex_nuclear_civ_power = {
+		production_factory_efficiency_gain_factor = 0.1
+		industrial_capacity_factory = 0.2
+		industrial_capacity_dockyard = 0.2
+		production_speed_buildings_factor = 0.10
+		industry_repair_factor = 0.10
+		allow = {
+			always = no
+		}
+		research_cost = 1
+		start_year = 1936
+	}
+
+  sp_suc_lust_complex_mechanical_rape = {
+		political_power_gain = 0.30
+		compliance_growth = 0.1
+		allow = {
+			always = no
+		}
+		research_cost = 1
+		start_year = 1936
+	}
+
+	succubus_Clausewitz_engine_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+			succubus_Clausewitz_tank_engine
+		}
+	}
+	
+	tech_suc_beastmen_trooper_upgrade_one = {
+		succubus_beastmen_trooper = {
+			max_organisation = 5
+			soft_attack = 0.05
+			acclimatization_cold_climate_gain_factor = 0.1
+			mountain = {
+				attack = 0.05
+				defence = 0.05
+			}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+	
+	tech_suc_beastmen_trooper_upgrade_two = {
+		succubus_beastmen_trooper = {
+			max_organisation = 5
+			soft_attack = 0.05
+			acclimatization_cold_climate_gain_factor = 0.2
+			land_night_attack = 0.1
+			mountain = {
+				attack = 0.05
+				defence = 0.05
+				movement = 0.1
+			}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+	tech_suc_beastmen_trooper_upgrade_three = {
+		succubus_beastmen_trooper = {
+
+			forest = {
+				attack = 0.02
+				movement = 0.05
+			}
+			urban = {
+				attack = 0.05 
+				movement = 0.05
+			}
+			mountain = {
+				attack = 0.05
+				defence = 0.05
+				movement = 0.1
+			}
+			jungle = {
+				attack = 0.05
+				movement = 0.1
+			}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+	
+	tech_suc_land_criser_upgrade_one = {
+		land_cruiser = {
+			forest = {
+			attack = 0.05 #More than reg eng (0)
+			defence = 0.1 #Less than reg engineers (0.25)
+		}
+
+		hills = {
+			attack = 0.05 # more than reg engineers (0)
+			defence = 0.1
+		}
+
+		jungle = {
+			attack = 0.05
+			defence = 0.1 #Less than reg engineers (0.25)
+		}
+
+		marsh = {
+			attack = 0.05 #More than reg eng (0)
+			defence = 0.1 #Less than reg engineers (0.25)
+			movement = 0.1 #Less than reg engineers (0.25)
+		}
+
+		fort = {
+			attack = 0.25 #More than reg engineers (0.1)
+			defence = 0.1 #Less than reg engineers (0.25)
+		}
+
+		river = {
+			attack = 0.05 #More than reg engineers (0)
+			defence = 0.1 #Less than reg engineers (0.25)
+			movement = 0.25
+		}
+
+		amphibious = {
+			attack = 0.15
+		}
+
+		urban = {
+			attack = 0.2 #More than regular enginners (0)
+			movement = 0.05 #More than reg engineers (0)
+		}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+	tech_suc_land_criser_upgrade_two = {
+		land_cruiser = {
+		max_strength = 10
+		casualty_trickleback = 0.25
+		experience_loss_factor = -0.25
+		equipment_capture_factor = 0.5
+		recovery = 0.5
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+	tech_suc_land_criser_upgrade_three = {
+		enable_subunits = {
+			land_cruiser_group
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+
+
+
+	tech_suc_blood_clan_trooper_upgrade_one = {
+		succubus_blood_clan_trooper = {
+			max_organisation = 5
+			soft_attack = 0.05
+			casualty_trickleback = 0.025
+			experience_loss_factor = -0.025
+			river = {
+				attack = 0.05
+				movement = 0.1
+			}
+			amphibious = {
+				attack = 0.05
+				movement = 0.1
+			}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+	
+	tech_suc_blood_clan_trooper_upgrade_two = {
+		succubus_blood_clan_trooper = {
+			max_organisation = 5
+			soft_attack = 0.05
+			land_night_attack = 0.1
+			casualty_trickleback = 0.025
+			experience_loss_factor = -0.025
+			river = {
+				attack = 0.1
+				movement = 0.1
+			}
+			amphibious = {
+				attack = 0.1
+				movement = 0.1
+			}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+	tech_suc_blood_clan_trooper_upgrade_three = {
+		succubus_blood_clan_trooper = {
+
+			forest = {
+				attack = 0.02
+				movement = 0.05
+			}
+			urban = {
+				attack = 0.05 
+				movement = 0.05
+			}
+			mountain = {
+				attack = 0.05
+				movement = 0.1
+			}
+			jungle = {
+				attack = 0.05
+				movement = 0.1
+			}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+	tech_suc_support_division_upgrade_one = {
+land_cruiser = {
+			forest = {
+			attack = 0.05 #More than reg eng (0)
+			defence = 0.1 #Less than reg engineers (0.25)
+		}
+
+		hills = {
+			attack = 0.05 # more than reg engineers (0)
+			defence = 0.1
+		}
+
+		jungle = {
+			attack = 0.05
+			defence = 0.1 #Less than reg engineers (0.25)
+		}
+
+		marsh = {
+			attack = 0.05 #More than reg eng (0)
+			defence = 0.1 #Less than reg engineers (0.25)
+			movement = 0.1 #Less than reg engineers (0.25)
+		}
+
+		fort = {
+			attack = 0.25 #More than reg engineers (0.1)
+			defence = 0.1 #Less than reg engineers (0.25)
+		}
+
+		river = {
+			attack = 0.05 #More than reg engineers (0)
+			defence = 0.1 #Less than reg engineers (0.25)
+			movement = 0.25
+		}
+
+		amphibious = {
+			attack = 0.15
+		}
+
+		urban = {
+			attack = 0.2 #More than regular enginners (0)
+			movement = 0.05 #More than reg engineers (0)
+		}
+		}
+		succubus_squeezer = {
+			casualty_trickleback = 0.05
+			experience_loss_factor = -0.05
+			equipment_capture_factor = 0.05
+			suppression_factor = 0.1
+		}
+		succubus_tentacle = {
+			entrenchment  = 2
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+			initiative = 0.12
+			fort = {
+				defence = 0.10
+				attack = 0.10
+			}
+		}
+		succubus_squeezer_ROA = {
+			casualty_trickleback = 0.05
+			experience_loss_factor = -0.05
+			equipment_capture_factor = 0.05
+			suppression_factor = 0.1
+		}
+		succubus_tentacle_ROA = {
+			entrenchment  = 2
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+			initiative = 0.12
+			fort = {
+				defence = 0.10
+				attack = 0.10
+			}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+	tech_suc_support_division_upgrade_two = {
+land_cruiser = {
+		max_strength = 10
+		casualty_trickleback = 0.25
+		experience_loss_factor = -0.25
+		equipment_capture_factor = 0.5
+		recovery = 0.5
+		}
+		succubus_squeezer = {
+			casualty_trickleback = 0.05
+			experience_loss_factor = -0.05
+			equipment_capture_factor = 0.05
+			suppression_factor = 0.1
+		}
+		succubus_tentacle = {
+			entrenchment  = 2
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+			initiative = 0.12
+			river = {
+				attack = 0.1	
+				defence = 0.10
+			}
+		}
+		succubus_squeezer_ROA = {
+			casualty_trickleback = 0.05
+			experience_loss_factor = -0.05
+			equipment_capture_factor = 0.05
+			suppression_factor = 0.1
+		}
+		succubus_tentacle_ROA = {
+			entrenchment  = 2
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+			initiative = 0.12
+			river = {
+				attack = 0.1	
+				defence = 0.10
+			}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+	tech_suc_support_division_upgrade_three = {
+enable_subunits = {
+			land_cruiser_group
+		}
+		succubus_squeezer = {
+			casualty_trickleback = 0.05
+			experience_loss_factor = -0.05
+			equipment_capture_factor = 0.05
+			suppression_factor = 0.1
+		}
+		succubus_tentacle = {
+			entrenchment  = 2
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+			initiative = 0.12
+			urban = {
+				attack = 0.1	
+				defence = 0.1
+			}
+		}
+		succubus_squeezer_ROA = {
+			casualty_trickleback = 0.05
+			experience_loss_factor = -0.05
+			equipment_capture_factor = 0.05
+			suppression_factor = 0.1
+		}
+		succubus_tentacle_ROA = {
+			entrenchment  = 2
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+			initiative = 0.12
+			urban = {
+				attack = 0.1	
+				defence = 0.1
+			}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+tech_suc_land_criser_upgrade_one = {
+		land_cruiser = {
+			forest = {
+			attack = 0.05 #More than reg eng (0)
+			defence = 0.1 #Less than reg engineers (0.25)
+		}
+
+		hills = {
+			attack = 0.05 # more than reg engineers (0)
+			defence = 0.1
+		}
+
+		jungle = {
+			attack = 0.05
+			defence = 0.1 #Less than reg engineers (0.25)
+		}
+
+		marsh = {
+			attack = 0.05 #More than reg eng (0)
+			defence = 0.1 #Less than reg engineers (0.25)
+			movement = 0.1 #Less than reg engineers (0.25)
+		}
+
+		fort = {
+			attack = 0.25 #More than reg engineers (0.1)
+			defence = 0.1 #Less than reg engineers (0.25)
+		}
+
+		river = {
+			attack = 0.05 #More than reg engineers (0)
+			defence = 0.1 #Less than reg engineers (0.25)
+			movement = 0.25
+		}
+
+		amphibious = {
+			attack = 0.15
+		}
+
+		urban = {
+			attack = 0.2 #More than regular enginners (0)
+			movement = 0.05 #More than reg engineers (0)
+		}
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+	tech_suc_land_criser_upgrade_two = {
+		land_cruiser = {
+		max_strength = 10
+		casualty_trickleback = 0.25
+		experience_loss_factor = -0.25
+		equipment_capture_factor = 0.5
+		recovery = 0.5
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+	tech_suc_land_criser_upgrade_three = {
+		enable_subunits = {
+			land_cruiser_group
+		}
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+	}
+
+
+
+
+
+
+
+
+
+	suc_debug_tech = {
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_equipment_modules = {
+		}
+	}
+}

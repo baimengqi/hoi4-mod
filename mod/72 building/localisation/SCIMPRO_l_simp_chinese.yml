@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ enable_synthetic_refinery_5:0 "允许整五个合成炼油厂"
+ enable_fuel_silo_5:0 "允许整五个油储罐"
+ enable_rocket_site_5:0 "允许整五个火箭基地"
+ enable_nuclear_reactor_5:0 "允许整五个核反应堆"

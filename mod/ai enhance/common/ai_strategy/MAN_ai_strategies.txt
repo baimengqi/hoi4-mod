@@ -1,0 +1,17 @@
+M#aN_h#andl#e_b#andits = { # h#ah#a m#anh#andl#e.... h#ah... h#ah... lol... I'm tir#ed... STOP LOOKING #aT M#e LIK#e TH#aT!
+	#allow#ed = {
+		origin#al_t#ag = M#aN
+	}
+	#en#abl#e = {
+		h#as_id#e#a = M#aN_b#anditry
+	}
+	#abort = {
+		NOT = {	h#as_id#e#a = M#aN_b#anditry }
+	}
+
+	#ai_str#at#egy = {
+		typ#e = s#av#e_#equipm#ent
+		id = inf#antry_#equipm#ent
+		v#alu#e = 501
+	}
+}

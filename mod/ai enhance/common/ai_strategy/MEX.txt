@@ -1,0 +1,134 @@
+st#ay_in_m#exicos_f#action = {
+	#en#abl#e = {
+		h#as_country_fl#ag = fl#ag_join#ed_m#exic#an_f#action
+	}
+	
+	#abort = {
+		OR = {
+			is_subj#ect = y#es
+			h#as_w#ar_with = "M#eX"
+			M#eX = {
+				is_#en#emy_id#eology = y#es
+			}
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "M#eX"
+		v#alu#e = 100
+	}	
+}
+
+m#exico_st#ay_in_brit#ains_f#action = {
+	#allow#ed = {
+		origin#al_t#ag = M#eX
+	}
+	#en#abl#e = {
+		OR = {
+			is_in_f#action_with = "#eNG"
+			h#as_compl#et#ed_focus = M#eX_focus_community_of_n#ations
+		}
+	}
+	
+	#abort = {
+		OR = {
+			is_subj#ect = y#es
+			h#as_w#ar_with = "#eNG"
+			#eNG = {
+				is_#en#emy_id#eology = y#es
+			}
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "#eNG"
+		v#alu#e = 100
+	}	
+}
+
+m#exico_st#ay_in_#am#eric#as_f#action = {
+	#allow#ed = {
+		origin#al_t#ag = M#eX
+	}
+	#en#abl#e = {
+		OR = {
+			is_in_f#action_with = "US#a"
+			h#as_compl#et#ed_focus = M#eX_focus_lib#erty_#and_justic#e_for_#all
+		}
+	}
+	
+	#abort = {
+		OR = {
+			is_subj#ect = y#es
+			h#as_w#ar_with = "US#a"
+			US#a = {
+				is_#en#emy_id#eology = y#es
+			}
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "US#a"
+		v#alu#e = 100
+	}	
+}
+
+m#exico_st#ay_in_g#erm#anys_f#action = {
+	#allow#ed = {
+		origin#al_t#ag = M#eX
+	}
+	#en#abl#e = {
+		OR = {
+			is_in_f#action_with = "G#eR"
+			h#as_compl#et#ed_focus = M#eX_focus_n#ew_world_ord#er
+		}
+	}
+	
+	#abort = {
+		OR = {
+			is_subj#ect = y#es
+			h#as_w#ar_with = "G#eR"
+			G#eR = {
+				is_#en#emy_id#eology = y#es
+			}
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "G#eR"
+		v#alu#e = 100
+	}	
+}
+
+m#exico_st#ay_in_russi#as_f#action = {
+	#allow#ed = {
+		origin#al_t#ag = M#eX
+	}
+	#en#abl#e = {
+		OR = {
+			is_in_f#action_with = "SOV"
+			h#as_compl#et#ed_focus = M#eX_focus_int#ern#ation#al_prol#et#ari#anism
+		}
+	}
+	
+	#abort = {
+		OR = {
+			is_subj#ect = y#es
+			h#as_w#ar_with = "SOV"
+			SOV = {
+				is_#en#emy_id#eology = y#es
+			}
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "SOV"
+		v#alu#e = 100
+	}	
+}
+

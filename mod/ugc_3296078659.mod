@@ -1,0 +1,9 @@
+version="1.1.0"
+tags={
+	"Technologies"
+	"Balance"
+}
+name="掠夺战败国科技"
+supported_version="1.15.*"
+path="D:/Game/steam/steamapps/workshop/content/394360/3296078659"
+remote_file_id="3296078659"

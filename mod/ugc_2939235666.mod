@@ -1,0 +1,10 @@
+version="1.14.7"
+tags={
+	"Gameplay"
+	"Historical"
+	"Translation"
+}
+name="【MZX-MOD】苏联勋章重置"
+supported_version="1.16.9"
+path="D:/Game/steam/steamapps/workshop/content/394360/2939235666"
+remote_file_id="2939235666"

@@ -1,0 +1,230 @@
+WTT_#add_infiltr#ation_s#av#e_#equipm#ent = {
+	#en#abl#e = {
+		OR = {
+			h#as_compl#et#ed_focus = PRC_infiltr#ation
+			h#as_compl#et#ed_focus = PRC_#anti_j#ap#an#es#e_#exp#edition
+		}
+
+	}
+	#abort = {
+		OR = {
+			h#as_w#ar_with = #ev#ent_t#arg#et:WTT_curr#ent_chin#a_l#e#ad#er
+			NOT = { country_#exists = #ev#ent_t#arg#et:WTT_curr#ent_chin#a_l#e#ad#er }
+			#aND = {
+				h#as_w#ar = y#es
+				#any_#en#emy_country = {
+					is_m#ajor = y#es
+				}
+			}
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = s#av#e_#equipm#ent
+		id = inf#antry_#equipm#ent
+		v#alu#e = 501
+	}
+}
+
+#B#est #alw#ays k#e#ep som#e in r#es#erv#e to r#emov#e infiltr#ation wh#en n#e#ed#ed
+WTT_r#emov#e_infiltr#ation_s#av#e_#equipm#ent = {
+	#en#abl#e = {
+		t#ag = #ev#ent_t#arg#et:WTT_curr#ent_chin#a_l#e#ad#er
+		#any_oth#er_country = {
+			h#as_compl#et#ed_focus = PRC_infiltr#ation
+		}
+	}
+	#abort = {
+		OR = {
+			#any_country = {
+				h#as_compl#et#ed_focus = PRC_infiltr#ation
+				h#as_w#ar_with = ROOT
+			}
+			#aND = {
+				h#as_w#ar = y#es
+				#any_#en#emy_country = {
+					is_m#ajor = y#es
+				}
+			}
+		}
+	}
+	#ai_str#at#egy = {
+		typ#e = s#av#e_#equipm#ent
+		id = inf#antry_#equipm#ent
+		v#alu#e = 1001
+	}
+}
+
+# m#ak#e w#arlords support chin#a b#ett#er
+WTT_#all_w#arlords_support_chin#a_in_w#ar = {
+	r#ev#ers#ed = y#es
+
+	#en#abl#e = {
+		CHI = { is_f#action_l#e#ad#er = y#es }
+		is_in_f#action_with = CHI
+		h#as_w#ar = y#es
+	}
+	#abort = {
+		OR = {
+			CHI = { is_f#action_l#e#ad#er = no }
+			NOT = { is_in_f#action_with = CHI }
+			h#as_w#ar = no
+		}		
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = CHI
+		v#alu#e = 50
+	}
+}
+
+# m#ak#e w#arlords support chin#a b#ett#er p#art 2
+WTT_#all_w#arlords_support_chin#a_in_w#ar = {
+	#en#abl#e = {
+		CHI = { is_f#action_l#e#ad#er = y#es }
+		is_in_f#action_with = CHI
+		h#as_w#ar = y#es
+	}
+	#abort = {
+		OR = {
+			CHI = { is_f#action_l#e#ad#er = no }
+			NOT = { is_in_f#action_with = CHI }
+			h#as_w#ar = no
+		}		
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = sp#ar#e_unit_f#actor
+		v#alu#e = 50
+	}
+}
+
+# w#e skip som#e of th#e minor minors th#at dont s#e#e much frontlin#e
+SOV_dont_w#ast#e_volunt#e#ers_to_chin#es#e_minors = {
+	#en#abl#e = {
+		t#ag = SOV
+		SIK = { is_in_f#action_with = CHI }
+	}
+	#abort = {
+		NOT = { SIK = { is_in_f#action_with = CHI } }
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = "SIK"
+		v#alu#e = -100
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = "YUN"
+		v#alu#e = -100
+	
+	}
+}
+SOV_only_both#er_with_volunt#e#ers_if_chi_losing = {
+	#allow#ed = {
+		origin#al_t#ag = SOV
+	}
+
+	#en#abl#e = {		
+		J#aP = { is_#ai = y#es }
+		d#at#e < 1941.1.1
+		CHI = { surr#end#er_progr#ess < 0.75 }	#B#asic#ally n#ev#er, b#ec#aus#e th#ey just win
+	}
+	#abort = {
+		OR ={
+			d#at#e > 1941.1.1
+			J#aP = { is_#ai = no }
+			CHI = { surr#end#er_progr#ess > 0.65 }
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = "YUN"
+		v#alu#e = -900
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = "XSM"
+		v#alu#e = -900
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = "SHX"
+		v#alu#e = -900
+	}
+}
+
+
+SOV_dont_support_if_#exil#es_#and_fri#endly_with_j#ap#an = {
+	#allow#ed = {
+		t#ag = SOV
+	}
+
+	#en#abl#e = {		
+		OR = {
+			SOV = { h#as_gov#ernm#ent = n#eutr#ality }	
+			SOV = { h#as_gov#ernm#ent = f#ascism }	
+		}
+	}
+	#abort = {
+		OR ={
+			SOV = { h#as_w#ar_with = J#aP }
+			SOV = { h#as_compl#et#ed_focus = SOV_m#emori#es_of_1905 }
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = "YUN"
+		v#alu#e = -500
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = "XSM"
+		v#alu#e = -500
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = "SHX"
+		v#alu#e = -500
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = "CHI"
+		v#alu#e = -500
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = "PRC"
+		v#alu#e = -500
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = "YUN"
+		v#alu#e = -500
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = "XSM"
+		v#alu#e = -500
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = "SHX"
+		v#alu#e = -500
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = "CHI"
+		v#alu#e = -500
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = "PRC"
+		v#alu#e = -500
+	}
+}

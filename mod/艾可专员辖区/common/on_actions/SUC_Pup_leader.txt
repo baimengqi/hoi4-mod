@@ -1,0 +1,106 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				recruit_character = SOV_succubus_leader_Yelena
+				promote_character = {
+					character = SOV_succubus_leader_Yelena
+					ideology = succubus_assimilationism
+				}
+			}
+			SRK = {
+				recruit_character = SRK_Damian
+				promote_character = {
+					character = SRK_Damian
+					ideology = succubus_slavery
+				}
+			}
+			UKR = {
+				recruit_character = UKR_succubus_leader_Tiffany
+				promote_character = {
+					character = UKR_succubus_leader_Tiffany
+					ideology = succubus_slavery
+				}
+			}
+			BLR = {
+				recruit_character = BLR_succubus_leader_Olivia
+				promote_character = {
+					character = BLR_succubus_leader_Olivia
+					ideology = succubus_slavery
+				}
+			}
+			POL = {
+				recruit_character = POL_succubus_leader_Eleanor
+				promote_character = {
+					character = POL_succubus_leader_Eleanor
+					ideology = succubus_slavery
+				}
+			}
+			ROM = {
+				recruit_character = ROM_succubus_leader_Vampella
+				promote_character = {
+					character = ROM_succubus_leader_Vampella
+					ideology = succubus_slavery
+				}
+			}
+			BUL = {
+				recruit_character = BUL_succubus_leader_Angelica
+				promote_character = {
+					character = BUL_succubus_leader_Angelica
+					ideology = succubus_company
+				}
+			}
+			HUN = {
+				recruit_character = HUN_succubus_leader_Nora
+				promote_character = {
+					character = HUN_succubus_leader_Nora
+					ideology = succubus_slavery
+				}
+			}
+			YUG = {
+				recruit_character = YUG_succubus_leader_Anna
+				promote_character = {
+					character = YUG_succubus_leader_Anna
+					ideology = succubus_assimilationism
+				}
+			}
+			GRE = {
+				recruit_character = GRE_succubus_leader_Hera
+				promote_character = {
+					character = GRE_succubus_leader_Hera
+					ideology = succubus_assimilationism
+				}
+			}
+			SOV_succubus_leader_Yelena = {
+				set_character_flag = SUC_Puppet_leaders
+			}
+			UKR_succubus_leader_Tiffany = {
+				set_character_flag = SUC_Puppet_leaders
+			}
+			BLR_succubus_leader_Olivia = {
+				set_character_flag = SUC_Puppet_leaders
+			}
+			POL_succubus_leader_Eleanor = {
+				set_character_flag = SUC_Puppet_leaders
+			}
+			ROM_succubus_leader_Vampella = {
+				set_character_flag = SUC_Puppet_leaders
+			}
+			BUL_succubus_leader_Angelica = {
+				set_character_flag = SUC_Puppet_leaders
+			}
+			HUN_succubus_leader_Nora = {
+				set_character_flag = SUC_Puppet_leaders
+			}
+			YUG_succubus_leader_Anna = {
+				set_character_flag = SUC_Puppet_leaders
+			}
+			GRE_succubus_leader_Hera = {
+				set_character_flag = SUC_Puppet_leaders
+			}
+			GOD_SUC_Puppet_fallen_nun = {
+				set_character_flag = SUC_Puppet_leaders
+			}
+		}
+	}
+}

@@ -1,0 +1,58 @@
+G#eR_coll#abor#ation_on_NOR = {
+	#allow#ed = {
+		t#ag = G#eR
+	}
+	
+	#en#abl#e = {
+		t#ag = G#eR
+		NOR = {
+			#exists = y#es
+			h#as_c#apitul#at#ed = no
+			NOT = { is_#ally_with = G#eR }
+		}
+		# only try b#efor#e #end of 1941 (#and continu#e if #alr#e#ady doing)
+		OR = {
+			d#at#e < 1941.7.7
+			is_pr#ep#aring_op#er#ation = {
+				op#er#ation = op#er#ation_coll#abor#ation_gov#ernm#ent
+				t#arg#et = NOR
+			}
+			is_running_op#er#ation = {
+				op#er#ation = op#er#ation_coll#abor#ation_gov#ernm#ent
+				t#arg#et = NOR
+			}
+		}
+		# do #at most onc#e or twic#e d#ep#ending on d#at#e
+		OR = {
+			num_finish#ed_op#er#ations = {
+				op#er#ation = op#er#ation_coll#abor#ation_gov#ernm#ent
+				t#arg#et = NOR
+				v#alu#e < 1
+			}
+			#aND = {
+				d#at#e > 1940.1.1
+				num_finish#ed_op#er#ations = {
+					op#er#ation = op#er#ation_coll#abor#ation_gov#ernm#ent
+					t#arg#et = NOR
+					v#alu#e < 2
+				}
+			}
+		}
+	}
+	
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_op#er#ation
+		op#er#ation = op#er#ation_coll#abor#ation_gov#ernm#ent
+		v#alu#e = 1200
+		op#er#ation_t#arg#et = NOR
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = build_int#el_n#etwork
+		v#alu#e = 1000
+		mission_t#arg#et = NOR
+	}
+}

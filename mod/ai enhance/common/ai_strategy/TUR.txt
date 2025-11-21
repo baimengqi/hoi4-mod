@@ -1,0 +1,58 @@
+TUR_m#ak#e_nic#e_with_th#e_sovi#ets = {
+	#allow#ed = {
+		origin#al_t#ag = TUR
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		h#as_compl#et#ed_focus = TUR_th#e_b#atumi_#accord
+		SOV = { 
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 75
+			}
+		}
+		h#as_politic#al_pow#er > 100
+	}
+	#abort = {
+		SOV = {
+			OR = {
+				#exists = no
+				h#as_w#ar_with = ROOT
+				is_subj#ect = y#es
+				h#as_opinion	= {
+					t#arg#et = ROOT
+					v#alu#e > 100
+				}
+			}
+		}
+		h#as_politic#al_pow#er < 50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = b#efri#end
+		id = SOV
+		v#alu#e = 200
+	}
+}
+TUR_#avoid_w#ars_with_SOV_on_historic#al = {
+	#allow#ed = {
+		origin#al_t#ag = TUR
+	}
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es 
+	}
+	#abort = {
+		NOT = { h#as_gov#ernm#ent = n#eutr#ality }
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #ant#agoniz#e
+		id = SOV
+		v#alu#e = -100
+	}
+	#ai_str#at#egy = {
+		typ#e = d#ecl#ar#e_w#ar
+		id = SOV
+		v#alu#e = -200
+	}
+}

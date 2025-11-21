@@ -1,0 +1,19 @@
+LIT_l#ets_not_b#e_h#asty = { #to pr#ev#ent Lithu#ani#a from d#e#ath-or-glorying Pol#and if Pol#and r#efus#es to #end th#e st#at#e of w#ar
+	#allow#ed = {
+		h#as_dlc = "No St#ep B#ack"
+		t#ag = LIT
+	}
+	#en#abl#e = {
+		h#as_country_fl#ag = LIT_POL_r#efus#ed_p#e#ac#e
+		NOT = {
+			h#as_w#ar_with = POL
+		}
+		is_in_f#action = no
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	#ai_str#at#egy = {
+		typ#e = ignor#e
+		id = "POL"
+		v#alu#e = 200
+	}
+}

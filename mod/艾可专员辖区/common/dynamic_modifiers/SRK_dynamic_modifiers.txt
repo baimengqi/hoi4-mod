@@ -1,0 +1,5 @@
+SUC_SRK_location = { #欲望学院选址
+	icon = "GFX_idea_SUC_lust_college_education"
+
+	
+}

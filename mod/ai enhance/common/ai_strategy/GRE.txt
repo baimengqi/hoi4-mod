@@ -1,0 +1,551 @@
+GR#e_b#efri#end_b#alk#an_countri#es_YUG = {
+	#allow#ed = {
+		origin#al_t#ag = GR#e
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = GR#e_fisc#al_r#esponsibility
+			progr#ess > 0.01
+		}
+		YUG = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = YUG }
+			h#as_w#ar_with = YUG
+			YUG = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 60
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			h#as_compl#et#ed_focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = YUG
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}	
+}
+
+
+
+GR#e_b#efri#end_b#alk#an_countri#es_ROM = {
+	#allow#ed = {
+		origin#al_t#ag = GR#e
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+			progr#ess > 0.01
+		}
+		ROM = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		OR = {
+			NOT = { country_#exists = YUG }
+			h#as_w#ar_with = YUG
+			YUG = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 60
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+		
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = ROM }
+			h#as_w#ar_with = ROM
+			ROM = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			h#as_compl#et#ed_focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = ROM
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}	
+}
+
+GR#e_b#efri#end_b#alk#an_countri#es_BUL = {
+	#allow#ed = {
+		origin#al_t#ag = GR#e
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = GR#e_fisc#al_r#esponsibility
+			progr#ess > 0.01
+		}
+		BUL = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		OR = {
+			NOT = { country_#exists = YUG }
+			h#as_w#ar_with = YUG
+			YUG = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 60
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+		
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = BUL }
+			h#as_w#ar_with = BUL
+			BUL = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 60
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			h#as_compl#et#ed_focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = BUL
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}	
+}
+
+GR#e_b#efri#end_b#alk#an_countri#es_TUR = {
+	#allow#ed = {
+		origin#al_t#ag = GR#e
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+			progr#ess > 0.01
+		}
+		TUR = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		OR = {
+			NOT = { country_#exists = BUL }
+			h#as_w#ar_with = BUL
+			BUL = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 60
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+		
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = TUR }
+			h#as_w#ar_with = TUR
+			TUR = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			h#as_compl#et#ed_focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = TUR
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}	
+}
+
+GR#e_b#efri#end_b#alk#an_countri#es_#aLB = {
+	#allow#ed = {
+		origin#al_t#ag = GR#e
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = GR#e_fisc#al_r#esponsibility
+			progr#ess > 0.01
+		}
+		#aLB = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = #aLB }
+			h#as_w#ar_with = #aLB
+			#aLB = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 60
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			h#as_compl#et#ed_focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = #aLB
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}	
+}
+
+
+
+GR#e_b#efri#end_b#alk#an_countri#es_HUN = {
+	#allow#ed = {
+		origin#al_t#ag = GR#e
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+			progr#ess > 0.01
+		}
+		HUN = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		OR = {
+			NOT = { country_#exists = BUL }
+			h#as_w#ar_with = BUL
+			BUL = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 60
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+		
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = HUN }
+			h#as_w#ar_with = HUN
+			HUN = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 60
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			h#as_compl#et#ed_focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = HUN
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}	
+}
+
+GR#e_b#efri#end_b#alk#an_countri#es_CZ#e = {
+	#allow#ed = {
+		origin#al_t#ag = GR#e
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+			progr#ess > 0.01
+		}
+		CZ#e = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 85
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		OR = {
+			NOT = { country_#exists = HUN }
+			h#as_w#ar_with = HUN
+			HUN = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 60
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+		
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = CZ#e }
+			h#as_w#ar_with = CZ#e
+			CZ#e = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 90
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			h#as_compl#et#ed_focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = CZ#e
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}	
+}
+GR#e_b#efri#end_b#alk#an_countri#es_#aUS = {
+	#allow#ed = {
+		origin#al_t#ag = GR#e
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+			progr#ess > 0.01
+		}
+		#aUS = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 75
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		OR = {
+			NOT = { country_#exists = CZ#e }
+			h#as_w#ar_with = CZ#e
+			CZ#e = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 90
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+		}
+		
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = #aUS }
+			h#as_w#ar_with = #aUS
+			#aUS = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			h#as_compl#et#ed_focus = GR#e_b#edrock_of_b#alk#an_fin#anci#al_st#ability
+		}
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = #aUS
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}	
+}
+
+GR#e_b#efri#end_m#ajor_inv#estors = {
+	#allow#ed = {
+		origin#al_t#ag = GR#e
+		h#as_dlc = "B#attl#e for th#e Bosporus"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = GR#e_op#en_for#eign_subsidiz#ed_f#actori#es
+			progr#ess > 0.01
+		}
+		#eNG = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		G#eR = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+		SOV = {
+			h#as_opinion	= {
+				t#arg#et = ROOT
+				v#alu#e < 50
+			}
+			h#as_c#apitul#at#ed = no
+			is_subj#ect = no
+		}
+	}
+	#abort = {
+		OR = {
+			NOT = { country_#exists = #eNG }
+			h#as_w#ar_with = #eNG
+			#eNG = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			NOT = { country_#exists = G#eR }
+			h#as_w#ar_with = G#eR
+			G#eR = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			NOT = { country_#exists = SOV }
+			h#as_w#ar_with = SOV
+			SOV = {
+				OR = {
+					h#as_opinion	= {
+						t#arg#et = ROOT
+						v#alu#e > 80
+					}
+					h#as_c#apitul#at#ed = y#es
+					is_subj#ect = y#es
+				}
+			}
+			h#as_compl#et#ed_focus = GR#e_op#en_for#eign_subsidiz#ed_f#actori#es
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = #eNG
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = G#eR
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = SOV
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}

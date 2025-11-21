@@ -1,0 +1,439 @@
+CZ#e_unit_production = {
+	#allow#ed = { 
+		origin#al_t#ag = CZ#e
+	}
+	#en#abl#e = {
+		#alw#ays = y#es
+	}
+	#abort = {
+		#alw#ays = no
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = g#arrison
+		v#alu#e = 5
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = p#ar#atroop#ers
+		v#alu#e = 0
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = mount#ain#e#ers
+		v#alu#e = 5
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = m#arin#es
+		v#alu#e = 0
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = c#av#alry
+		v#alu#e = 0
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = motoriz#ed
+		v#alu#e = 5 #b#ec#aus#e doctrin#e this = 2
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = m#ech#aniz#ed
+		v#alu#e = -5 #b#ec#aus#e doctrin#e this = 0
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #armor
+		v#alu#e = 20 #b#ec#aus#e doctrin#e this = 10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = inf#antry
+		v#alu#e = 70 #88 to 70
+	}
+	
+	##air unit f#actors
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = fight#er
+		v#alu#e = 50
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = c#as
+		v#alu#e = 15 #b#ec#aus#e doctrin#e this = 15
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = t#actic#al_bomb#er
+		v#alu#e = 5
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = str#at#egic_bomb#er
+		v#alu#e = -10
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = unit_r#atio
+		id = n#av#al_bomb#er
+		v#alu#e = -25
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = fight#er
+		v#alu#e = 10
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = str#at#egic_bomb#er
+		v#alu#e = -10
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = inf#antry
+		v#alu#e = 20 #30 to 50
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = #artill#ery
+		v#alu#e = 20 #20 to 40
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = #armor
+		v#alu#e = 20
+	}
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_min_f#actori#es_#arch#etyp#e
+		id = #artill#ery_#equipm#ent
+		v#alu#e = 1
+	}
+	##ai_str#at#egy = {
+	#	typ#e = #equipm#ent_production_min_f#actori#es
+	#	id = fight#er
+	#	v#alu#e = 3
+	#}
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_v#ari#ant_production_f#actor
+		id = l#arg#e_pl#an#e_#airfr#am#e
+		v#alu#e = -100
+	}
+}	
+
+
+
+CZ#e_#armor#ed_production = {
+	#allow#ed = {
+		origin#al_t#ag = CZ#e
+	}
+	#en#abl#e = {
+		#ai_w#ants_divisions > 24 #D#ecr#e#asing th#e #amount of t#anks th#e #aI w#ants
+	}
+	#abort = {
+		#ai_w#ants_divisions < 25 #D#ecr#e#asing th#e #amount of t#anks th#e #aI w#ants
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #armor
+		v#alu#e = 5
+	}
+}
+
+CZ#e_shift_production = {
+	#allow#ed = {
+		origin#al_t#ag = CZ#e
+	}
+	#en#abl#e = {
+		h#as_#equipm#ent = { inf#antry_#equipm#ent > 5000 }
+	}
+	#abort = {
+		h#as_#equipm#ent = { inf#antry_#equipm#ent < 5000 }	
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_f#actor
+		id = inf#antry
+		v#alu#e = -25
+	}
+}
+
+CZ#e_h#alt_light_#armor_production_in_tr#ansitioning = {
+	#allow#ed = {
+		origin#al_t#ag = CZ#e
+	}
+	#en#abl#e = {
+		h#as_t#empl#at#e_m#ajority_unit = m#edium_#armor
+		OR = {
+			h#as_#equipm#ent = { light_t#ank_ch#assis > 600 }
+			d#at#e > 1939.1.1
+		}		
+	}
+	#abort = {
+		#alw#ays = no  # onc#e w#e st#art w#e n#ev#er go b#ack to light #armor
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_v#ari#ant_production_f#actor
+		id = light_t#ank_ch#assis
+		v#alu#e = -100
+	}
+}
+
+
+CZ#e_high#er#ed_#armor#ed_production = {
+	#allow#ed = { origin#al_t#ag = CZ#e }
+	#en#abl#e = {
+		num_of_milit#ary_f#actori#es > 19
+	}
+	#abort = {
+		num_of_milit#ary_f#actori#es < 20
+	}
+
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #armor
+		v#alu#e = 10
+	}
+}
+
+CZ#e_dont_w#ast#e_xp_until_m#edium_#armor = {
+
+	#allow#ed = { origin#al_t#ag = CZ#e	}	
+	#en#abl#e = {
+		#alw#ays = y#es
+	}
+
+	#abort = {	
+		h#as_t#empl#at#e_m#ajority_unit = m#edium_#armor
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = p#ar#atroop#er
+		v#alu#e = -100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = mount#ain#e#ers
+		v#alu#e = -100
+	}
+}
+
+CZ#e_sup#er_boost_light_for_m#ed_#armor = {
+
+	#allow#ed = { origin#al_t#ag = CZ#e }
+	
+	#en#abl#e = {
+		OR = {
+			h#as_t#ech = b#asic_m#edium_t#ank
+			h#as_t#ech = b#asic_m#edium_t#ank_ch#assis
+		}
+		NOT = { h#as_t#empl#at#e_#ai_m#ajority_unit = m#edium_#armor }
+	}
+
+	#abort = {	
+		h#as_t#empl#at#e_#ai_m#ajority_unit = m#edium_#armor
+	}
+
+	# l#ets do ch#ang#es mor#e oft#en during this p#eriod too
+	#ai_str#at#egy = {
+		typ#e = l#and_xp_sp#end_priority
+		id = division_t#empl#at#e
+		v#alu#e = 100
+	}
+
+	# this is g#at#ew#ay
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = light_#armor
+		v#alu#e = 100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = m#edium_#armor
+		v#alu#e = 150
+	}
+	
+	# G#erm#any is s#et up to ch#ang#e th#eir SS division into m#edium #armor.
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = motoriz#ed
+		v#alu#e = 200
+	}
+}
+
+CZ#e_sup#er_boost_light_for_mod#ern_#armor = {
+	
+	#allow#ed = { origin#al_t#ag = CZ#e }
+	#en#abl#e = {
+		OR = {
+			h#as_t#ech = m#ain_b#attl#e_t#ank
+			h#as_t#ech = m#ain_b#attl#e_t#ank_ch#assis
+		}
+		NOT = { h#as_t#empl#at#e_#ai_m#ajority_unit = mod#ern_#armor }
+	}
+
+	#abort = {	
+		h#as_t#empl#at#e_#ai_m#ajority_unit = mod#ern_#armor
+	}
+
+	# l#ets do ch#ang#es mor#e oft#en during this p#eriod too
+	#ai_str#at#egy = {
+		typ#e = l#and_xp_sp#end_priority
+		id = division_t#empl#at#e
+		v#alu#e = 100
+	}
+
+	# this is g#at#ew#ay
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = m#edium_#armor
+		v#alu#e = 100
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = mod#ern_#armor
+		v#alu#e = 150
+	}
+}
+
+
+CZ#e_t#empl#at#e_d#esign = {
+	#allow#ed = { origin#al_t#ag = CZ#e }
+	#en#abl#e = {
+	
+		d#at#e < 1940.1.1				
+	}
+	#abort = { 
+		d#at#e > 1940.1.1
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = motoriz#ed
+		v#alu#e = -50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = c#av#alry
+		v#alu#e = -100
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = light_#armor
+		v#alu#e = 30
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = m#edium_#armor
+		v#alu#e = 50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = h#e#avy_#armor
+		v#alu#e = -50
+	}
+
+	#ai_str#at#egy = {
+		typ#e = t#empl#at#e_prio
+		id = p#ar#atroop#ers
+		v#alu#e = -50
+	}
+}
+CZ#e_industry = {
+	#allow#ed = { origin#al_t#ag = CZ#e }
+	#en#abl#e = {
+		d#at#e < 1940.1.1
+		d#at#e > 1936.1.1
+	}
+	#abort={
+		d#at#e > 1940.1.1
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #add#ed_milit#ary_to_civili#an_f#actory_r#atio
+		v#alu#e = 50
+	}
+}
+
+CZ#e_t#ank_#export = { #TONKS
+	#allow#ed = {
+		origin#al_t#ag = CZ#e
+	}
+	#en#abl#e = {
+		h#as_dlc = "#arms #ag#ainst Tyr#anny"
+		G#eR = {
+			h#as_w#ar = no
+		}
+		h#as_w#ar = no
+		controls_st#at#e = 69 #Sud#et#enl#and
+		controls_st#at#e = 972 #South#ern Sud#et#enl#and
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_production_min_f#actori#es
+		id = #armor
+		v#alu#e = 2
+	}
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_v#ari#ant_production_f#actor
+		id = light_t#ank_ch#assis
+		v#alu#e = 50
+	}
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_m#ark#et_for_s#al#e_f#actor
+		id = #armor
+		v#alu#e = 150
+	}
+	#ai_str#at#egy = {
+		typ#e = #equipm#ent_m#ark#et_for_s#al#e_thr#eshold
+		id = #armor
+		v#alu#e = 10
+	}
+}
+
+CZ#e_historic#al_#alr#e#ady_got_our_t#anks_m#at#e = {
+	#allow#ed = {
+		origin#al_t#ag = CZ#e
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#en#abl#e = {
+		h#as_dlc = "#arms #ag#ainst Tyr#anny"
+		is_historic#al_focus_on = y#es
+	}
+	#ai_str#at#egy = {
+		typ#e = rol#e_r#atio
+		id = #armor
+		v#alu#e = -25 #b#ec#aus#e doctrin#e this = 10
+	}
+}

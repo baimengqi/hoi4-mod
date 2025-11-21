@@ -1,0 +1,114 @@
+#eNG_boost_fr#ench_r#esist#anc#e = {
+	#allow#ed = {
+		origin#al_t#ag = #eNG
+	}
+	
+	#en#abl#e = {
+		d#at#e > 1941.1.1
+		h#as_w#ar_with = G#eR
+		num_of_op#er#ativ#es > 3
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_op#er#ation
+		op#er#ation = op#er#ation_boost_r#esist#anc#e
+		v#alu#e = 2500
+		op#er#ation_t#arg#et = G#eR
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ation_#equipm#ent_priority
+		v#alu#e = 100
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = build_int#el_n#etwork
+		v#alu#e = 1000
+		mission_t#arg#et = G#eR
+		num_op#er#ativ#es = 2
+		st#at#e = 16 # P#aris
+		st#at#e = 6
+		st#at#e = 14
+	}
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = build_int#el_n#etwork
+		v#alu#e = 1000
+		mission_t#arg#et = G#eR
+		st#at#e = 55 # H#ess#en
+	}
+}
+
+#eNG_boost_fr#ench_r#esist#anc#e_m#ak#e_cont#ant = {
+	#allow#ed = {
+		origin#al_t#ag = #eNG
+	}
+	
+	#en#abl#e = {
+		d#at#e > 1941.1.1
+		h#as_w#ar_with = G#eR
+		num_of_op#er#ativ#es > 3
+			
+		num_finish#ed_op#er#ations = {
+			op#er#ation = op#er#ation_m#ak#e_r#esist#anc#e_cont#acts
+			t#arg#et = G#eR
+			v#alu#e < 1
+		}
+		NOT = {
+			h#as_op#er#ation_tok#en = {
+				t#ag = G#eR
+				tok#en = tok#en_r#esist#anc#e_cont#acts
+			}
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_op#er#ation
+		op#er#ation = op#er#ation_m#ak#e_r#esist#anc#e_cont#acts
+		v#alu#e = 1200
+		op#er#ation_t#arg#et = G#eR
+	}
+}
+
+#eNG_h#e#avy_w#at#er_r#aids = {
+	#allow#ed = {
+		origin#al_t#ag = #eNG
+	}
+	
+	#en#abl#e = {
+		h#as_glob#al_fl#ag = G#eR_h#e#avy_w#at#er_production_und#erw#ay
+		h#as_w#ar_with = G#eR
+		num_of_op#er#ativ#es > 4
+		G#eR = {
+			controls_st#at#e = 110
+		}
+		110 = {
+			r#esist#anc#e > 52
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_op#er#ation
+		op#er#ation = h#e#avy_w#at#er_r#aid
+		v#alu#e = 2000
+		op#er#ation_t#arg#et = G#eR
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ativ#e_mission
+		mission = build_int#el_n#etwork
+		v#alu#e = 1200
+		mission_t#arg#et = G#eR
+		st#at#e = 110
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = op#er#ation_#equipm#ent_priority
+		v#alu#e = 100
+	}
+}
+

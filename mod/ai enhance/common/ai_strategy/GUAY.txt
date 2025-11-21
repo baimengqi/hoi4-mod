@@ -1,0 +1,86 @@
+GU#aY_dont_join_w#ar_with_br#a_if_w#ar_with_#arg = {
+	#allow#ed = {
+		OR = {
+			origin#al_t#ag = P#aR
+			origin#al_t#ag = URG
+		}
+		h#as_dlc = "Tri#al of #all#egi#anc#e"
+	}
+	
+	#en#abl#e = {
+		h#as_w#ar_with = #aRG
+		h#as_w#argo#al_#ag#ainst = BR#a
+		
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+	#ai_str#at#egy = {
+		typ#e = conqu#er
+		id = BR#a
+		v#alu#e = -3000
+	}	
+}
+
+GU#aY_dont_join_w#ar_with_#arg_if_w#ar_with_br#a = {
+	#allow#ed = {
+		OR = {
+			origin#al_t#ag = P#aR
+			origin#al_t#ag = URG
+		}
+		h#as_dlc = "Tri#al of #all#egi#anc#e"
+	}
+	#en#abl#e = {
+		h#as_w#ar_with = BR#a
+		h#as_w#argo#al_#ag#ainst = #aRG
+		
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+	#ai_str#at#egy = {
+		typ#e = conqu#er
+		id = #aRG
+		v#alu#e = -3000
+	}	
+}
+
+GU#aY_pl#e#as#e_b#e_my_fri#end_i_#am_so_lon#ely = {
+	#allow#ed = {
+		OR = {
+			origin#al_t#ag = P#aR
+			origin#al_t#ag = URG
+		}
+		h#as_dlc = "Tri#al of #all#egi#anc#e"
+	}
+	#en#abl#e = {
+		focus_progr#ess = {
+			focus = GU#aY_riv#er_tr#ad#e
+			progr#ess > 0 # us#e < or >
+		}
+		NOT = {
+			h#as_compl#et#ed_focus = GU#aY_riv#er_tr#ad#e
+		}
+		
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = BOL
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = #aRG
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+
+	#ai_str#at#egy = {
+		typ#e = diplo_#action_d#esir#e
+		id = BR#a
+		t#arg#et = improv#e_r#el#ation
+		v#alu#e = 200
+	}
+}

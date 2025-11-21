@@ -1,0 +1,32 @@
+characters = {
+	
+
+	SRK_Damian = {
+		name = SUC_Damian_name
+
+
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SUC/GFX_portrait_Damian.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Damian.dds"
+			}
+			army = {
+				large = "gfx/leaders/SUC/GFX_portrait_Damian.dds"
+				small = "gfx/leaders/SUC/idea_SUC_Damian.dds"
+			}
+		}
+		country_leader = {
+			desc = SUC_Damian_desc
+			ideology = succubus_slavery
+			traits = {
+				little_succubus
+				succubus_governor_general
+			}
+			expire="1965.1.1.1"
+			id = -1
+		}
+		
+	}
+
+	
+		}

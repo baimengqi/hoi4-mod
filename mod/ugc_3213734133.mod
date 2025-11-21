@@ -1,0 +1,10 @@
+version="1.14.*"
+tags={
+	"Technologies"
+	"Fixes"
+	"Military"
+}
+name="坦克改件"
+supported_version="1.14.*"
+path="D:/Game/steam/steamapps/workshop/content/394360/3213734133"
+remote_file_id="3213734133"

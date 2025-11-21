@@ -1,0 +1,29 @@
+dont_justify_on_historic#al = {
+	#allow#ed = {
+		origin#al_t#ag = PRU
+	}
+	#en#abl#e = {
+		origin#al_t#ag = PRU
+		is_historic#al_focus_on = y#es
+	}
+	#abort = {
+		is_historic#al_focus_on = no
+	}
+
+	#ai_str#at#egy = {
+		typ#e = conqu#er
+		id = "CHL"
+		v#alu#e = -600
+	}
+	#ai_str#at#egy = {
+		typ#e = ignor#e_cl#aim
+		id = "CHL"
+		v#alu#e = 200
+	}
+	#ai_str#at#egy = {
+		typ#e = #ant#agoniz#e
+		id = "CHL"
+		v#alu#e = -200
+	}
+}
+

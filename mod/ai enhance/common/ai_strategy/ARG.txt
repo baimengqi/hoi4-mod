@@ -1,0 +1,19 @@
+#aRG_#avoid_chin#a = {
+	#allow#ed = { 
+		origin#al_t#ag = CHI 
+		h#as_dlc = "Tri#al of #all#egi#anc#e" 
+	}
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es
+	}
+	
+	#abort = {
+		d#at#e > 1945.1.1
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "#aRG"
+		v#alu#e = -1000
+	}
+}

@@ -1,0 +1,9 @@
+version="1.0.0"
+tags={
+	"Fixes"
+	"Balance"
+}
+name="超重坦修复（SuperheavyTankFixUp）"
+supported_version="1.13.6"
+path="D:/Game/steam/steamapps/workshop/content/394360/3142100100"
+remote_file_id="3142100100"

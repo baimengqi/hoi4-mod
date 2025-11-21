@@ -1,0 +1,72 @@
+﻿l_simp_chinese:
+
+ light_tank_destroyer_brigade: "轻型自行反坦克炮"
+ light_tank_destroyer_brigade_desc: "自行反坦克炮是装载火炮比同级坦克口径大，且炮塔固定的坦克。轻型自行反坦克炮使用轻型坦克底盘进行改装，这意味着它移动性能优越，但在火力上远逊于更高级别的自行反坦克炮。"
+ medium_tank_destroyer_brigade: "中型自行反坦克炮"
+ medium_tank_destroyer_brigade_desc: "自行反坦克炮是装载火炮比同级坦克口径大，且炮塔固定的坦克。中型自行反坦克炮使用中型坦克底盘进行改装，这意味着它在移动性能和火力方面作了适当的平衡。"
+ heavy_tank_destroyer_brigade: "重型自行反坦克炮"
+ heavy_tank_destroyer_brigade_desc: "重型自行反坦克炮完全移除了炮塔以装载更大口径的固定火炮。"
+ super_heavy_tank_destroyer_brigade: "超重型自行反坦克炮"
+ super_heavy_tank_destroyer_brigade_desc: "超重型坦克底盘装载超大口径的固定火炮。"
+ modern_tank_destroyer_brigade: "现代自行反坦克炮"
+ modern_tank_destroyer_brigade_desc: "现代坦克底盘装载大口径的火炮，没有炮塔。"
+ light_sp_anti_air_brigade: "轻型自行防空炮"
+ medium_sp_anti_air_brigade: "中型自行防空炮"
+ heavy_sp_anti_air_brigade: "重型自行防空炮"
+ super_heavy_sp_anti_air_brigade: "超重型自行防空炮"
+ modern_sp_anti_air_brigade: "现代自行防空炮"
+ light_sp_artillery_brigade: "轻型自行火炮"
+ medium_sp_artillery_brigade: "中型自行火炮"
+ heavy_sp_artillery_brigade: "重型自行火炮"
+ super_heavy_sp_artillery_brigade: "超重型自行火炮"
+ modern_sp_artillery_brigade: "现代自行火炮"
+
+ light_armor: "轻型坦克"
+ light_armor_desc: "轻型坦克。"
+ medium_armor: "中型坦克"
+ medium_armor_desc: "中型坦克灵活适应各种任务。"
+ heavy_armor: "重型坦克"
+ heavy_armor_desc: "拥有强大火力和装甲防护的最强坦克，移动缓慢而缺乏战术灵活性。"
+ super_heavy_armor: "超重型坦克"
+ motorized: "摩托化步兵"
+ motorized_desc: "摩托化步兵载具，如卡车、摩托车等。"
+ mechanized: "机械化步兵"
+ mechanized_desc: "有轻型装甲的步兵载具。"
+ modern_armor: "现代坦克"
+ modern_armor_desc: "现代坦克已经发展到可以应对大多数战场情况。强大的火炮和倾斜的装甲已经消除了对特定用途坦克的需求。"
+
+
+ amphibious_armor: "两栖坦克营"
+ amphibious_mechanized: "两栖机步营"
+ amphibious_armor_desc: "一个两栖坦克营。"
+ amphibious_mechanized_desc: "一个配有两栖坦克的装甲化步兵单位。"
+ amphibious_light_armor: "轻型两栖坦克营"
+ amphibious_light_armor_desc: "具有两栖作战能力的轻型坦克营。"
+ amphibious_medium_armor: "中型两栖坦克营"
+ amphibious_medium_armor_desc: "具有两栖作战能力的中型坦克营。"
+ amphibious_heavy_armor: "重型两栖坦克营"
+ amphibious_heavy_armor_desc: "具有两栖作战能力的重型坦克营。"
+
+
+
+
+
+
+ super_heavy_armor_desc: ""
+ super_heavy_armor_brigade: "超重型坦克"
+ super_heavy_armor_brigade_desc: "装备最强大的火炮与最厚重的装甲的超重型坦克，其速度较为缓慢且不够可靠。"
+ super_heavy_sp_artillery: "超重型自行火炮"
+ super_heavy_sp_artillery_desc: ""
+ super_heavy_sp_artillery_brigade: "超重型自行火炮"
+ super_heavy_sp_artillery_brigade_desc: "超重型坦克底盘装载超大口径的固定火炮。"
+ super_heavy_tank_destroyer: "超重型自行反坦克炮"
+ super_heavy_tank_destroyer_desc: ""
+ super_heavy_tank_destroyer_brigade: "超重型自行反坦克炮"
+ super_heavy_tank_destroyer_brigade_desc: "超重型坦克底盘装载超大口径的固定火炮。"
+ super_heavy_sp_anti_air: "超重型自行防空炮"
+ super_heavy_sp_anti_air_desc: ""
+ super_heavy_sp_anti_air_brigade: "超重型自行防空炮"
+ super_heavy_sp_anti_air_desc: "超重型坦克底盘装载超大口径的防空火炮。"
+
+
+

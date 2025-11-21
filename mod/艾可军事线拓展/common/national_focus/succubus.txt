@@ -1,0 +1,9111 @@
+### search_filters = {FOCUS_FILTER_POLITICAL}
+### search_filters = {FOCUS_FILTER_RESEARCH}
+### search_filters = {FOCUS_FILTER_INDUSTRY}
+### search_filters = {FOCUS_FILTER_STABILITY}
+### search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+### search_filters = {FOCUS_FILTER_MANPOWER}
+### search_filters = {FOCUS_FILTER_ANNEXATION}
+focus_tree = {
+	id = succubus_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = SUC
+		}
+	}
+	shared_focus = SUC_empty_shared_focus
+	default = no
+
+	# inlay_window = {
+	# 	id = SUC_inner_circle_inlay_window
+	# 	position = { x = 4500 y = 2500 }
+	# }
+
+	focus = {
+		#重建工业
+		id = SUC_rebuild_industry
+		# prerequisite = {focus = SUC_succubus_assimilation_ceremony}
+		icon = GFX_goal_generic_production
+		available = {
+			OR = {
+				has_completed_focus = SUC_rebuild_empire
+				has_completed_focus = SUC_the_new_empire
+				has_completed_focus = SUC_focus1
+				has_country_flag = SUC_can_solve_industry_problems_flag
+			}
+		}
+		cost = 4
+		x = 9
+		y = 0
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			remove_ideas = chaotic_industry
+			custom_effect_tooltip = succubus_industry_manufacturer_tt
+		}
+	}
+	focus = {
+		#欲望工业仪式
+		id = SUC_fill_succubus_lust
+		prerequisite = {
+			focus = SUC_rebuild_industry
+		}
+		relative_position_id = SUC_rebuild_industry
+		icon = GFX_focus_SUC_fill_succubus_lust
+		cost = 3
+		x = -2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			add_research_slot = 1
+			add_to_variable = {
+				research_lust = 500
+			}
+			every_state = {
+				limit = {
+					is_owned_by = SUC
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		#欲望深入研究
+		id = SUC_lust_intensive_research
+		prerequisite = {
+			focus = SUC_fill_succubus_lust
+		}
+		relative_position_id = SUC_fill_succubus_lust
+		icon = GFX_focus_SUC_lust_intensive_research
+		cost = 3
+		x = -2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_ideas = lust_research
+				random_owned_controlled_state = {
+					limit = {
+						can_construct_building = nuclear_facility
+					}
+					construct_building_in_random_province = {
+						nuclear_facility = 1
+					}
+				}
+		}
+	}
+	focus = {
+		#建立欲望学院
+		id = SUC_build_lust_college
+		prerequisite = {
+			focus = SUC_lust_intensive_research
+		}
+		relative_position_id = SUC_lust_intensive_research
+		icon = GFX_focus_research
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_research_slot = 1
+			add_to_variable = {
+				research_lust = 500
+			}
+			country_event = {
+				id = event_succubus_lust_college.45998
+			}
+		}
+	}
+	focus = {
+		#恶魔研究
+		id = SUC_demo_research
+		prerequisite = {
+			focus = SUC_build_lust_college
+		}
+		relative_position_id = SUC_build_lust_college
+		icon = GFX_focus_wonderweapons
+		cost = 5
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+				random_owned_controlled_state = {
+					limit = {
+						can_construct_building = air_facility
+					}
+					construct_building_in_random_province = {
+						air_facility = 1
+					}
+				}
+			add_breakthrough_progress = {
+				specialization = specialization_nuclear
+				value = 4
+			}
+			custom_effect_tooltip = SUC_demo_research_tt
+			add_tech_bonus = {
+				name = nuclear_bonus
+				bonus = 1
+				ahead_reduction = 5
+				uses = 4
+				category = nuclear
+			}
+		}
+	}
+	focus = {
+		#恶魔武器
+		id = SUC_demo_weapon
+		prerequisite = {
+			focus = SUC_demo_research
+		}
+		relative_position_id = SUC_demo_research
+		icon = GFX_goal_generic_secret_weapon
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_ARMY_XP}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_nuclear
+				value = 2
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 2
+			}
+			add_ideas = demo_weapon
+		}
+	}
+	focus = {
+		#欲望电子
+		id = SUC_lust_electronic
+		prerequisite = {
+			focus = SUC_build_lust_college
+		}
+		relative_position_id = SUC_build_lust_college
+		icon = GFX_focus_SUC_lust_electronic
+		cost = 5
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 5
+			}
+			add_tech_bonus = {
+				name = secret_bonus
+				bonus = 3
+				ahead_reduction = 2
+				uses = 3
+				category = electronics
+			}
+		}
+	}
+	focus = {
+		#艾可通电
+		id = SUC_eiko_conversation
+		prerequisite = {
+			focus = SUC_lust_electronic
+		}
+		relative_position_id = SUC_lust_electronic
+		icon = GFX_focus_SUC_eiko_conversation
+		cost = 5
+		x = 0
+		y = 1
+		bypass = {
+			has_completed_focus = SUC_the_new_empire
+		}
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			add_country_leader_trait = public_of_succubus
+			country_event = {
+				id = news_succubus.10
+			}
+		}
+	}
+	focus = {
+		#欲望将你我相连
+		id = SUC_lust_connect_us
+		prerequisite = {
+			focus = SUC_eiko_conversation
+			focus = SUC_demo_weapon
+		}
+		relative_position_id = SUC_eiko_conversation
+		icon = GFX_focus_SUC_lust_connect_us_shine
+		cost = 5
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_research_slot = 1
+			add_to_variable = {
+				research_lust = 500
+			}
+			swap_ideas = {
+				remove_idea = lust_research
+				add_idea = lust_research_large
+			}
+		}
+	}
+	focus = {
+		#启动欲望工程
+		id = SUC_start_lust_project
+		prerequisite = {
+			focus = SUC_fill_succubus_lust
+		}
+		relative_position_id = SUC_fill_succubus_lust
+		icon = GFX_focus_SUC_start_lust_project
+		cost = 3
+		x = 2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			add_ideas = lust_project
+		}
+	}
+	focus = {
+		#工业研究投入
+		id = SUC_pay_attention_to_production_and_construct
+		prerequisite = {
+			focus = SUC_start_lust_project
+		}
+		relative_position_id = SUC_start_lust_project
+		icon = GFX_goal_generic_construct_civilian
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			add_tech_bonus = {
+				name = industrial_bonus
+				bonus = 4
+				#ahead_reduction = 2
+				uses = 5
+				category = industry
+			}
+		}
+	}
+	focus = {
+		#军事建设
+		id = SUC_military_construction
+		prerequisite = {
+			focus = SUC_pay_attention_to_production_and_construct
+		}
+		relative_position_id = SUC_pay_attention_to_production_and_construct
+		icon = GFX_goal_generic_construct_mil_factory
+		cost = 2
+		x = -1
+		y = 1
+		bypass = {
+			num_of_factories > 50
+		}
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 3
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		#配备泄欲装置
+		id = SUC_equipped_lust_device
+		prerequisite = {
+			focus = SUC_military_construction
+		}
+		relative_position_id = SUC_military_construction
+		icon = GFX_focus_SUC_equipped_lust_device
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			add_ideas = lust_device_0
+		}
+	}
+	focus = {
+		#工业建设
+		id = SUC_industrial_construction
+		prerequisite = {
+			focus = SUC_pay_attention_to_production_and_construct
+		}
+		relative_position_id = SUC_pay_attention_to_production_and_construct
+		icon = GFX_goal_generic_construct_civ_factory
+		cost = 2
+		x = 1
+		y = 1
+		bypass = {
+			num_of_factories > 50
+		}
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 3
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = industrial_complex
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		#欲望器械生产
+		id = SUC_lust_device_production
+		prerequisite = {
+			focus = SUC_industrial_construction
+		}
+		relative_position_id = SUC_industrial_construction
+		icon = GFX_focus_SUC_lust_device_production
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			add_ideas = lust_device_1
+		}
+	}
+	focus = {
+		#完成欲望计划
+		id = SUC_lust_project_complete
+		prerequisite = {
+			focus = SUC_lust_device_production
+		}
+		prerequisite = {
+			focus = SUC_equipped_lust_device
+		}
+		relative_position_id = SUC_lust_device_production
+		icon = GFX_focus_SUC_lust_project_complete
+		cost = 4
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		available = {
+			num_of_factories > 40
+		}
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = lust_project
+				add_idea = lust_project_large
+			}
+		}
+	}
+
+
+	focus = {
+		#建造欲望设计局
+		id = SUC_lust_design_bureau
+		icon = GFX_focus_SUC_lust_design_bureau
+		prerequisite = {
+			focus = SUC_start_lust_project
+		}
+		relative_position_id = SUC_start_lust_project
+		cost = 3
+		x = 3
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			custom_effect_tooltip = SUC_lust_design_bureau_tt
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}	
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = SUC_lust_armor_organization
+				mio:SUC_lust_armor_organization = {
+					add_mio_funds = 5000
+				}
+			}
+			ELSE = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = SUC_lust_tank_design_bureau
+			}
+
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}	
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = SUC_lust_naval_organization
+				mio:SUC_lust_naval_organization = {
+					add_mio_funds = 5000
+				}
+			}
+			ELSE = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = SUC_lust_naval_design_bureau
+			}
+			
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}	
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = SUC_lust_aircraft_organization
+				mio:SUC_lust_aircraft_organization = {
+					add_mio_funds = 5000
+				}
+			}
+			ELSE = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = SUC_lust_aircraft_design_bureau
+			}
+			
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}	
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = SUC_lust_infantry_organization
+				mio:SUC_lust_infantry_organization = {
+					add_mio_funds = 5000
+				}
+			}
+			ELSE = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = SUC_lust_infantry_design_bureau
+			}
+		}
+	}
+	focus = {
+		#窃取人类的设计经验
+		id = SUC_capture_famous_design_bureau
+		icon = GFX_goal_tripartite_pact
+		prerequisite = {
+			focus = SUC_lust_design_bureau
+		}
+		relative_position_id = SUC_lust_design_bureau
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			custom_effect_tooltip = SUC_capture_famous_design_bureau_tt
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}	
+				mio:SUC_lust_armor_organization = {
+					add_mio_funds = 5000
+				}
+				mio:SUC_lust_naval_organization = {
+					add_mio_funds = 5000
+				}
+				mio:SUC_lust_aircraft_organization = {
+					add_mio_funds = 5000
+				}
+				mio:SUC_lust_infantry_organization = {
+					add_mio_funds = 5000
+				}
+			}
+		}
+	}
+	focus = {
+		#欲望军备升级
+		id = SUC_lust_design_upgrade
+		icon = GFX_focus_SUC_lust_conventional_weapon
+		prerequisite = {
+			focus = SUC_capture_famous_design_bureau
+		}
+		relative_position_id = SUC_capture_famous_design_bureau
+		cost = 3
+		x = 0
+		y = 2
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			custom_effect_tooltip = SUC_lust_design_upgrade_tt
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}	
+				mio:SUC_lust_armor_organization = {
+					add_mio_funds = 5000
+				}
+				mio:SUC_lust_naval_organization = {
+					add_mio_funds = 5000
+				}
+				mio:SUC_lust_aircraft_organization = {
+					add_mio_funds = 5000
+				}
+				mio:SUC_lust_infantry_organization = {
+					add_mio_funds = 5000
+				}
+			}
+		}
+	}
+
+
+	#focus = {
+		#俘获人类的设计局
+		#id = SUC_capture_famous_design_bureau
+		#icon = GFX_goal_tripartite_pact
+		#prerequisite = {
+			#focus = SUC_start_lust_project
+		#}
+		#relative_position_id = SUC_start_lust_project
+		#cost = 3
+		#x = 3
+		#y = 1
+		#available_if_capitulated = yes
+		#search_filters = {FOCUS_FILTER_INDUSTRY}
+		#completion_reward = {
+			#custom_effect_tooltip = SUC_capture_famous_design_bureau_tt
+		#}
+	#}
+	#focus = {
+		#建造欲望设计局
+		#id = SUC_lust_design_bureau
+		#icon = GFX_focus_SUC_lust_design_bureau
+		#prerequisite = {
+			#focus = SUC_capture_famous_design_bureau
+		#}
+		#relative_position_id = SUC_capture_famous_design_bureau
+		#cost = 3
+		#x = 0
+		#y = 3
+		#available_if_capitulated = yes
+		#search_filters = {FOCUS_FILTER_INDUSTRY}
+		#completion_reward = {
+			#custom_effect_tooltip = SUC_lust_design_bureau_tt
+		#}
+	#}
+
+	focus = {
+		#提炼本土资源
+		id = SUC_refine_local_resource
+		prerequisite = {
+			focus = SUC_rebuild_industry
+		}
+		relative_position_id = SUC_rebuild_industry
+		icon = GFX_goal_generic_construction2
+		cost = 3
+		x = 2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = aluminium
+					amount = 20
+				}
+			}
+			random_owned_controlled_state = {
+				add_resource = {
+					type = rubber
+					amount = 25
+				}
+			}
+			random_owned_controlled_state = {
+				add_resource = {
+					type = tungsten
+					amount = 30
+				}
+			}
+			random_owned_controlled_state = {
+				add_resource = {
+					type = steel
+					amount = 50
+				}
+			}
+			random_owned_controlled_state = {
+				add_resource = {
+					type = chromium
+					amount = 30
+				}
+			}
+		}
+	}
+	focus = {
+		#欲望提炼石油
+		id = SUC_lust_refine_oil
+		prerequisite = {
+			focus = SUC_refine_local_resource
+		}
+		relative_position_id = SUC_refine_local_resource
+		icon = GFX_goal_generic_oil_refinery
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = oil
+					amount = 100
+				}
+			}
+		}
+	}
+	focus = {
+		#艾可称帝
+		id = SUC_build_succubus_empire
+		icon = GFX_focus_SUC_build_succubus_empire
+		available = {
+			has_country_flag = succubus_has_problem_flag
+		}
+		cost = 2
+		x = 43
+		y = 0
+	    offset = {
+			x = -15
+			y = 0
+			trigger = {
+				OR = {
+					has_completed_focus = SUC_ellie_seize_power
+					has_completed_focus = SUC_invasion_of_neighbours
+					has_completed_focus = SUC_rebuild_empire
+				}
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			add_country_leader_trait = queen_of_succubus
+			# custom_effect_tooltip = SUC_build_succubus_empire_tip
+			every_owned_state = {
+				limit = {
+					is_capital = yes
+				}
+				# set_variable = { succubus_capital = THIS }
+				set_state_name = "欲望之地"
+				set_state_category = suc_lust_land
+				# reset_province_name = "欲望深渊"
+			}
+			country_event = {
+				id = news_succubus.0
+			}
+			every_owned_state = {
+				limit = {
+					is_demilitarized_zone = yes
+				}
+				set_demilitarized_zone = no
+			}
+			hidden_effect = {
+				news_event = { id = news_succubus_original.1 days = 2 random_days = 1 }
+			}
+			# hidden_effect = {
+			# 	random_owned_controlled_state = {
+			# 		PREV = {
+			#			set_capital = PREV
+			#		}
+			#	}
+			#}
+		}
+	}
+	focus = {
+		#训练魅魔
+		id = SUC_find_succubus
+		icon = GFX_focus_SUC_find_succubus
+		prerequisite = {
+			focus = SUC_build_succubus_empire
+		}
+		relative_position_id = SUC_build_succubus_empire
+		cost = 3
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			add_political_power = 120
+			country_event = {
+				id = news_succubus.1
+			}
+		}
+	}
+	focus = {
+		#重组政府
+		id = SUC_rebuild_government
+		prerequisite = {
+			focus = SUC_find_succubus
+		}
+		relative_position_id = SUC_find_succubus
+		icon = GFX_goal_generic_intelligence_exchange
+		cost = 2
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			remove_ideas = chaotic_government
+		}
+	}
+	focus = {
+		#魅魔同化仪式
+		id = SUC_succubus_assimilation_ceremony
+		prerequisite = {
+			focus = SUC_rebuild_government
+		}
+		relative_position_id = SUC_rebuild_government
+		icon = GFX_focus_SUC_succubus_assimilation_ceremony
+		cost = 5
+		x = 0
+		y = 1
+		bypass = {
+			has_country_flag = SUC_eiko_is_protect_by_ellie_flag
+		}
+		select_effect = {
+			country_event = {
+				id = event_succubus.14
+			}
+			set_country_flag = {
+				#表示同化抉择是否晚了
+				flag = SUC_succubus_assimilation_ceremony_flag
+				days = 10
+				value = 1
+			}
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			remove_ideas = chaotic_people
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = SUC_eiko_is_protect_by_ellie_flag
+					}
+					country_event = {
+						#id = event_succubus.18
+					}
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = SUC_succubus_assimilation_ceremony_time_out_flag
+					}
+					complete_national_focus = SUC_invasion_of_neighbours
+				}
+				ELSE = {
+					country_event = {
+						id = news_succubus.2
+					}
+				}
+			}
+			add_to_variable = {
+				lust_reserves = 1000
+			}
+			custom_effect_tooltip = SUC_add_lust_reserves_1000_tip
+		}
+	}
+	focus = {
+		#帝国重建
+		id = SUC_rebuild_empire
+		prerequisite = {
+			focus = SUC_succubus_assimilation_ceremony
+		}
+		mutually_exclusive = {
+			focus = SUC_ellie_seize_power
+			focus = SUC_invasion_of_neighbours
+		}
+		relative_position_id = SUC_succubus_assimilation_ceremony
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SUC_invasion_of_neighbours }
+				NOT = { has_completed_focus = SUC_ellie_seize_power }
+			}
+		}
+		
+		icon = GFX_focus_SUC_rebuild_empire
+		cost = 10
+
+		x = -8
+		y = 1
+        offset = {
+			x = 8
+			y = 0
+			trigger = {
+				has_completed_focus = SUC_rebuild_empire
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = SUC_eiko_is_protect_by_ellie_flag
+			}
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			mark_focus_tree_layout_dirty = yes
+			every_state = {
+				limit = {
+					is_owned_by = SUC
+				}
+				add_core_of = SUC
+			}
+			add_ideas = succubus_empire
+			country_event = {
+				id = news_succubus.3
+			}
+			add_to_variable = {
+				lust_reserves = 2000
+			}
+			custom_effect_tooltip = SUC_add_lust_reserves_2000_tip
+			hidden_effect = {
+				news_event = { id = news_succubus_original.2 days = 2 random_days = 1 }
+
+			set_party_name = {
+				ideology = succubus_system
+				name = SUC_succubus_system_eiko_party
+				long_name = SUC_succubus_system_eiko_party_long
+			}
+
+			}
+		}
+	}
+	#新艾可线
+	focus = {
+		#历法、节日和语言文字
+		id = SUC_eiko_festival
+		prerequisite = {
+			focus = SUC_rebuild_empire
+		}
+		relative_position_id = SUC_rebuild_empire
+		icon = GFX_focus_SUC_eiko_festival
+		available = {
+		}
+		cost = 2
+		x = -3
+		y = 1
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20001
+			}
+			custom_effect_tooltip = SUC_eiko_festival_tt
+		}
+	}
+	focus = {
+		#推行欢愉淫神信仰
+		id = SUC_eiko_faith
+		prerequisite = {
+			focus = SUC_rebuild_empire
+		}
+		relative_position_id = SUC_rebuild_empire
+		icon = GFX_focus_SUC_eiko_faith
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_STABILITY}
+		completion_reward = {
+			add_ideas = unificate_lust_church
+			country_event = {
+				id = event_succubus.20000
+			}
+			custom_effect_tooltip = SUC_eiko_faith_tt
+			add_country_leader_trait = succubus_eiko_god_follower
+		}
+	}
+	focus = {
+		#建设政府机构
+		id = SUC_eiko_new_government
+		prerequisite = {
+			focus = SUC_rebuild_empire
+		}
+		relative_position_id = SUC_rebuild_empire
+		icon = GFX_focus_SUC_eiko_new_government
+		available = {
+		}
+		cost = 2
+		x = 3
+		y = 1
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			add_ideas = lust_government_no_corrupt
+			country_event = {
+				id = event_succubus.20002
+			}
+		}
+	}
+	focus = {
+		#欲望国家宪法
+		id = SUC_eiko_constitution
+		prerequisite = {
+			focus = SUC_eiko_festival
+		}
+		prerequisite = {
+			focus = SUC_eiko_faith
+		}
+		prerequisite = {
+			focus = SUC_eiko_new_government
+		}
+		relative_position_id = SUC_eiko_faith
+		icon = GFX_focus_SUC_eiko_constitution
+		available = {
+			# add_ideas = succubus_constitution_0
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			add_ideas = succubus_constitution_0
+			country_event = {
+				id = event_succubus.20003
+			}
+		}
+	}
+	focus = {
+		#对外关系讨论
+		id = SUC_eiko_foreign
+		prerequisite = {
+			focus = SUC_eiko_constitution
+		}
+		relative_position_id = SUC_eiko_constitution
+		icon = GFX_focus_SUC_eiko_foreign
+		available = {
+		}
+		cost = 2
+		x = -6
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20012
+			}
+			set_rule = {
+				can_send_volunteers = yes
+			}
+		}
+	}
+	focus = {
+		#筹备内务工作
+		id = SUC_eiko_IAB
+		prerequisite = {
+			focus = SUC_eiko_foreign
+		}
+		relative_position_id = SUC_eiko_foreign
+		icon = GFX_focus_SUC_eiko_IAB
+		available = {
+		}
+		cost = 5
+		x = 2
+		y = 1
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20015
+			}
+			create_intelligence_agency = yes
+			add_ideas = succubus_maid_spy_0
+				add_corps_commander_role = {
+					character = SUC_Mariana
+
+					skill = 1
+					attack_skill = 2
+					defense_skill = 4
+					planning_skill = 5
+					logistics_skill = 4
+					traits = { succubus_corp_maid_traits succubus_commander organizer trait_engineer adaptable }
+					desc = SUC_Mariana_desc
+				}
+				add_corps_commander_role = {
+					character = SUC_Irinvielle
+					skill = 2
+					# id = 233601
+					attack_skill = 2
+					defense_skill = 4
+					planning_skill = 2
+					logistics_skill = 3
+					traits = {
+						succubus_commander engineer_officer fortress_buster trait_engineer expert_improviser ambusher
+					}
+					desc = SUC_Irinvielle_desc
+				}
+			custom_effect_tooltip = SUC_eiko_IAB_tt
+			hidden_effect = {
+				division_template = {
+					name = "内务女仆团"
+					division_names_group = SUC_MAID_01
+					regiments = {
+						infantry = {
+							x = 0
+							y = 0
+						}
+						infantry = {
+							x = 0
+							y = 1
+						}
+						infantry = {
+							x = 0
+							y = 2
+						}
+						infantry = {
+							x = 1
+							y = 0
+						}
+						infantry = {
+							x = 1
+							y = 1
+						}
+						infantry = {
+							x = 1
+							y = 2
+						}
+					}
+					support = {
+						succubus_squeezer = {
+							x = 0
+							y = 0
+						}
+					}
+					priority = 0
+				}
+			}
+		}
+	}
+	focus = {
+		#魅魔意识形态传播
+		id = SUC_eiko_ideologies_share
+		prerequisite = {
+			focus = SUC_eiko_IAB
+		}
+		relative_position_id = SUC_eiko_IAB
+		icon = GFX_focus_SUC_eiko_ideologies_share
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_maid_spy_0
+				add_idea = succubus_maid_spy_1
+			}
+			custom_effect_tooltip = SUC_other_ideologies_change_tt
+			custom_effect_tooltip = SUC_infiltrate_neighbouring_country_0_tip
+		}
+	}
+	focus = {
+		#魅魔化身渗透
+		id = SUC_eiko_avatar
+		prerequisite = {
+			focus = SUC_eiko_ideologies_share
+		}
+		relative_position_id = SUC_eiko_ideologies_share
+		icon = GFX_focus_SUC_eiko_avatar
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_maid_spy_1
+				add_idea = succubus_maid_spy_2
+			}
+			custom_effect_tooltip = SUC_infiltrate_neighbouring_country_1_tip
+		}
+	}
+	focus = {
+		#筹备欲望外交
+		id = SUC_eiko_diplomacy
+		prerequisite = {
+			focus = SUC_eiko_foreign
+		}
+		mutually_exclusive = {
+			focus = SUC_eiko_cruciata_prepare
+		}
+		relative_position_id = SUC_eiko_foreign
+		icon = GFX_focus_SUC_eiko_diplomacy
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20013
+			}
+			set_rule = {
+				can_create_factions = yes
+			}
+			add_ideas = succubus_lust_diplomatic_corps
+			#every_neighbor_country
+			every_neighbor_country = {
+				add_opinion_modifier = {
+					target = SUC
+					modifier = SUC_relation_create_embassy
+				}
+				SUC = {
+					add_opinion_modifier = {
+						target = PREV
+						modifier = SUC_relation_create_embassy
+					}
+				}
+			}
+			add_field_marshal_role = {
+					skill = 1
+					attack_skill = 1
+					defense_skill = 1
+					planning_skill = 2
+					logistics_skill = 3
+					traits = { media_personality inspirational_leader organisational_leader urban_assault_specialist organizer }
+					desc = SUC_Grey_in_eiko_road_desc
+				}
+			custom_effect_tooltip = SUC_eiko_diplomacy_tt
+		}
+	}
+	focus = {
+		#魅魔外交优势
+		id = SUC_eiko_advantage
+		prerequisite = {
+			focus = SUC_eiko_diplomacy
+		}
+		relative_position_id = SUC_eiko_diplomacy
+		icon = GFX_focus_SUC_eiko_advantage
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20014
+			}
+			every_other_country = {
+				add_opinion_modifier = {
+					target = SUC
+					modifier = SUC_relation_part_of_league
+				}
+				SUC = {
+					add_opinion_modifier = {
+						target = PREV
+						modifier = SUC_relation_part_of_league
+					}
+				}
+			}
+			add_country_leader_trait = succubus_eiko_diplomat
+		}
+	}
+	focus = {
+		#收买同盟
+		id = SUC_eiko_alliance
+		prerequisite = {
+			focus = SUC_eiko_advantage
+		}
+		relative_position_id = SUC_eiko_advantage
+		icon = GFX_focus_SUC_eiko_alliance
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			create_faction = SUC_international_lust_union
+			custom_effect_tooltip = SUC_eiko_alliance_custom_texttip
+		}
+	}
+	focus = {
+		#筹备欲望圣战
+		id = SUC_eiko_cruciata_prepare
+		prerequisite = {
+			focus = SUC_eiko_foreign
+		}
+		mutually_exclusive = {
+			focus = SUC_eiko_diplomacy
+		}
+		relative_position_id = SUC_eiko_foreign
+		icon = GFX_focus_SUC_call_of_lust
+		available = {
+		}
+		cost = 5
+		x = -2
+		y = 1
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			add_ideas = lust_war_0
+			set_rule = {
+				can_create_factions = yes
+			}
+			custom_effect_tooltip = SUC_suicide_aircraft
+			hidden_effect = {
+				set_technology = {
+					suicide_charge = 1
+					popup = no
+				}
+			}
+		}
+	}
+	focus = {
+		#向着周边扩张
+		id = SUC_eiko_war_local
+		prerequisite = {
+			focus = SUC_eiko_cruciata_prepare
+		}
+		relative_position_id = SUC_eiko_cruciata_prepare
+		icon = GFX_goal_generic_demand_territory
+		cost = 7
+		x = 0
+		y = 1
+		available = {
+				has_army_manpower = { size > 199999 }
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = lust_war_0
+				add_idea = lust_war_1
+			}
+			custom_effect_tooltip = SUC_invade_neighbouring_country_large_tip
+			hidden_effect = {
+				every_neighbor_country = {
+					limit = {
+						NOT = {
+							tag = GOD
+							tag = SCP
+						}
+					}
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#向着全球扩张
+		id = SUC_eiko_war_global
+		prerequisite = {
+			focus = SUC_eiko_war_local
+		}
+		relative_position_id = SUC_eiko_war_local
+		icon = GFX_goal_generic_attack_allies
+		cost = 10
+		x = 0
+		y = 1
+		available = {
+				has_army_manpower = { size > 399999 }
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = lust_war_1
+				add_idea = lust_war_2
+			}
+			custom_effect_tooltip = SUC_invade_major_country_tip
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						is_major = yes
+						NOT = {
+							tag = GOD
+							tag = SCP
+						}
+					}
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#发动欲望圣战
+		id = SUC_eiko_cruciata
+		prerequisite = {
+			focus = SUC_eiko_war_global
+		}
+		available = {
+			NOT = { has_idea = succubus_cruciata_frenzy }
+		}
+		relative_position_id = SUC_eiko_war_global
+		icon = GFX_focus_SUC_war_of_lust
+		cost = 10
+		x = 0
+		y = 2
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			custom_effect_tooltip = SUC_lust_war_tip
+			country_event = {
+				id = event_succubus.20016
+			}
+			add_timed_idea = {
+				idea = succubus_cruciata_frenzy
+				days = 365
+			}
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						NOT = {
+							tag = GOD
+							tag = SCP
+						}
+					}
+					PREV = {
+						declare_war_on = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#魅魔之于世界
+		id = SUC_eiko_to_the_world
+		prerequisite = {
+			focus = SUC_eiko_alliance
+			focus = SUC_eiko_war_global
+		}
+		prerequisite = {
+			focus = SUC_eiko_avatar
+		}
+		relative_position_id = SUC_eiko_alliance
+		icon = GFX_focus_SUC_eiko_to_the_world
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			set_rule = {
+				can_create_collaboration_government = yes
+			}
+			add_ideas = succubus_to_the_world
+		}
+	}
+	focus = {
+		#幸福发展计划
+		id = SUC_eiko_development_plan
+		prerequisite = {
+			focus = SUC_eiko_constitution
+		}
+		relative_position_id = SUC_eiko_constitution
+		icon = GFX_focus_SUC_eiko_development_plan
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20004
+			}
+			add_timed_idea = {
+				idea = happiness_plan
+				days = 365
+			}
+		}
+	}
+	focus = {
+		#展开“枕边谈话”
+		id = SUC_eiko_conversation_on_bed
+		prerequisite = {
+			focus = SUC_eiko_development_plan
+		}
+		relative_position_id = SUC_eiko_development_plan
+		icon = GFX_focus_SUC_eiko_conversation_on_bed
+		available = {
+		}
+		cost = 5
+		x = -1
+		y = 1
+		search_filters = {FOCUS_FILTER_STABILITY}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20005
+			}
+			custom_effect_tooltip = Human_rebels_eased_tt
+			add_ideas = succubus_eiko_grace_0
+		}
+	}
+	focus = {
+		#普遍化魅魔教育
+		id = SUC_eiko_education
+		prerequisite = {
+			focus = SUC_eiko_conversation_on_bed
+		}
+		relative_position_id = SUC_eiko_conversation_on_bed
+		icon = GFX_focus_SUC_eiko_education
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_research_slot = 1
+			country_event = {
+				id = event_succubus.20006
+			}
+			swap_ideas = {
+				remove_idea = succubus_eiko_grace_0
+				add_idea = succubus_eiko_grace_1
+			}
+		}
+	}
+	focus = {
+		#特别就业岗位补助
+		id = SUC_eiko_employment
+		prerequisite = {
+			focus = SUC_eiko_education
+		}
+		relative_position_id = SUC_eiko_education
+		icon = GFX_focus_SUC_eiko_employment
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20007
+			}
+			swap_ideas = {
+				remove_idea = succubus_eiko_grace_1
+				add_idea = succubus_eiko_grace_2
+			}
+		}
+	}
+	focus = {
+		#风俗店支柱产业
+		id = SUC_eiko_custom
+		prerequisite = {
+			focus = SUC_eiko_development_plan
+		}
+		relative_position_id = SUC_eiko_development_plan
+		icon = GFX_focus_SUC_eiko_custom
+		available = {
+		}
+		cost = 5
+		x = 1
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20008
+			}
+			custom_effect_tooltip = SUC_eiko_custom_tt
+			every_neighbor_country = {
+				SUC = {
+					add_opinion_modifier = {
+						target = PREV
+						modifier = SUC_relation_eiko_custom_shop
+					}
+				}
+				add_opinion_modifier = {
+					target = SUC
+					modifier = SUC_relation_eiko_custom_shop
+				}
+			}
+			add_ideas = succubus_eiko_special_industries_0
+		}
+	}
+	focus = {
+		#满足人们需求的产业
+		id = SUC_eiko_industry
+		prerequisite = {
+			focus = SUC_eiko_custom
+		}
+		relative_position_id = SUC_eiko_custom
+		icon = GFX_focus_SUC_eiko_industry
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20009
+			}
+			every_other_country = {
+				SUC = {
+					add_opinion_modifier = {
+						target = PREV
+						modifier = SUC_relation_delicious_milk
+					}
+				}
+				add_opinion_modifier = {
+					target = SUC
+					modifier = SUC_relation_delicious_milk
+				}
+			}
+			swap_ideas = {
+				remove_idea = succubus_eiko_special_industries_0
+				add_idea = succubus_eiko_special_industries_1
+			}
+		}
+	}
+	focus = {
+		#国际乱交场
+		id = SUC_eiko_promiscuity
+		prerequisite = {
+			focus = SUC_eiko_industry
+		}
+		relative_position_id = SUC_eiko_industry
+		icon = GFX_focus_SUC_eiko_promiscuity
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20010
+			}
+			every_other_country = {
+				SUC = {
+					add_opinion_modifier = {
+						target = PREV
+						modifier = SUC_relation_global_promiscuity
+					}
+				}
+				add_opinion_modifier = {
+					target = SUC
+					modifier = SUC_relation_global_promiscuity
+				}
+			}
+			swap_ideas = {
+				remove_idea = succubus_eiko_special_industries_1
+				add_idea = succubus_eiko_special_industries_2
+			}
+		}
+	}
+	focus = {
+		#魅魔之于人类
+		id = SUC_eiko_to_human
+		prerequisite = {
+			focus = SUC_eiko_employment
+		}
+		prerequisite = {
+			focus = SUC_eiko_promiscuity
+		}
+		relative_position_id = SUC_eiko_promiscuity
+		icon = GFX_focus_SUC_eiko_to_human
+		available = {
+		}
+		cost = 5
+		x = -1
+		y = 1
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_research_slot = 1
+			country_event = {
+				id = event_succubus.20011
+			}
+			#remove_dynamic_modifier = {
+			#	modifier = lust_update_modifier
+			#}
+			#add_dynamic_modifier = {
+			#	modifier = lust_update_modifier_eiko
+			#}
+			#custom_effect_tooltip = SUC_lust_update_modifier_ellie_tooltip
+			swap_ideas = {
+				remove_idea = succubus_eiko_grace_2
+				add_idea = succubus_to_the_human
+			}
+			add_country_leader_trait = succubus_eiko_fraternity
+		}
+	}
+	focus = {
+		#处理国内问题
+		id = SUC_eiko_domestic
+		prerequisite = {
+			focus = SUC_eiko_constitution
+		}
+		relative_position_id = SUC_eiko_constitution
+		icon = GFX_focus_SUC_eiko_domestic
+		available = {
+		}
+		cost = 2
+		x = 6
+		y = 1
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20017
+			}
+		}
+	}
+	focus = {
+		#赋予异族公民权
+		id = SUC_eiko_citizenship
+		prerequisite = {
+			focus = SUC_eiko_domestic
+		}
+		relative_position_id = SUC_eiko_domestic
+		icon = GFX_focus_SUC_eiko_citizenship
+		available = {
+			OR = {
+				AND = {
+			SUC_Seigo = {
+				is_unit_leader = yes
+			}
+			SUC_De_celia = {
+				is_unit_leader = yes
+			}
+				}
+			}
+		}
+		cost = 1
+		x = -1
+		y = 1
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			add_ideas = interracial_equality_0
+		}
+	}
+	focus = {
+		#异族传统整合
+		id = SUC_eiko_interracial
+		prerequisite = {
+			focus = SUC_eiko_citizenship
+		}
+		relative_position_id = SUC_eiko_citizenship
+		icon = GFX_focus_SUC_eiko_interracial
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20018
+			}
+			swap_ideas = {
+				remove_idea = interracial_equality_0
+				add_idea = interracial_equality_1
+			}
+		}
+	}
+	focus = {
+		#组建合作兵团
+		id = SUC_eiko_cooperative
+		prerequisite = {
+			focus = SUC_eiko_interracial
+		}
+		relative_position_id = SUC_eiko_interracial
+		icon = GFX_focus_SUC_eiko_cooperative
+		available = {
+		}
+		cost = 3
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20019
+			}
+			custom_effect_tooltip = SUC_eiko_cooperative_tt
+			swap_ideas = {
+				remove_idea = interracial_equality_1
+				add_idea = interracial_equality_2
+			}
+				add_corps_commander_role = {
+					character = SUC_Olavaris
+					skill = 3
+					# id = 233601
+					attack_skill = 6
+					defense_skill = 2
+					planning_skill = 4
+					logistics_skill = 3
+					traits = {
+						jaeger irregulars_officer trait_cautious skirmisher guerilla_fighter ambusher commando ranger
+					}
+					desc = SUC_Olavaris_desc
+				}
+			SUC_Seigo = {
+				add_attack = 1
+				add_defense = 1
+				add_planning = 1
+				add_logistics = 1
+			}
+			SUC_De_celia = {
+				add_attack = 1
+				add_defense = 1
+				add_planning = 1
+				add_logistics = 1
+			}
+			set_technology = {
+				foreign_division_tech = 1
+			}
+			hidden_effect = {
+				division_template = {
+					name = "血裔特战部队"
+					division_names_group = SUC_BLOOD_PAR_01
+					regiments = {
+						succubus_blood_clan_trooper = {
+							x = 0
+							y = 0
+						}
+						succubus_blood_clan_trooper = {
+							x = 0
+							y = 1
+						}
+						succubus_blood_clan_trooper = {
+							x = 0
+							y = 2
+						}
+						succubus_blood_clan_trooper = {
+							x = 1
+							y = 0
+						}
+						succubus_blood_clan_trooper = {
+							x = 1
+							y = 1
+						}
+						succubus_blood_clan_trooper = {
+							x = 1
+							y = 2
+						}
+					}
+					support = {
+						succubus_squeezer = {
+							x = 0
+							y = 0
+						}
+					}
+				}
+				division_template = {
+					name = "兽耳特战部队"
+					division_names_group = SUC_BEAST_MNT_01
+					regiments = {
+						succubus_beastmen_trooper = {
+							x = 0
+							y = 0
+						}
+						succubus_beastmen_trooper = {
+							x = 0
+							y = 1
+						}
+						succubus_beastmen_trooper = {
+							x = 0
+							y = 2
+						}
+						succubus_beastmen_trooper = {
+							x = 1
+							y = 0
+						}
+						succubus_beastmen_trooper = {
+							x = 1
+							y = 1
+						}
+						succubus_beastmen_trooper = {
+							x = 1
+							y = 2
+						}
+						succubus_beastmen_trooper = {
+							x = 1
+							y = 3
+						}
+						artillery_brigade = {
+							x = 2
+							y = 0
+						}
+						artillery_brigade = {
+							x = 2
+							y = 1
+						}
+					}
+					support = {
+						succubus_squeezer = {
+							x = 0
+							y = 0
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#试探爱莉派
+		id = SUC_eiko_temptation
+		prerequisite = {
+			focus = SUC_eiko_domestic
+		}
+		relative_position_id = SUC_eiko_domestic
+		icon = GFX_focus_SUC_eiko_temptation
+		available = {
+			SUC_Damian = {
+				is_unit_leader = yes
+			}
+		}
+		cost = 2
+		x = 1
+		y = 1
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20020
+			}
+			SUC_Damian = {
+				add_attack = 1
+				add_defense = 1
+				add_planning = 1
+				add_logistics = 1
+			}
+		}
+	}
+	focus = {
+		#拥抱友谊
+		id = SUC_eiko_friendship
+		prerequisite = {
+			focus = SUC_eiko_temptation
+		}
+		relative_position_id = SUC_eiko_temptation
+		icon = GFX_focus_SUC_eiko_friendship
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20021
+			}
+			SUC_Ellie = {
+				promote_leader = yes
+				add_attack = 1
+				add_defense = 1
+				add_planning = 1
+				add_logistics = 1
+			}
+		}
+	}
+	focus = {
+		#爱莉的选择
+		id = SUC_eiko_ellie_choose
+		prerequisite = {
+			focus = SUC_eiko_friendship
+		}
+		relative_position_id = SUC_eiko_friendship
+		icon = GFX_focus_SUC_eiko_ellie_choose
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			custom_effect_tooltip = SUC_eiko_ellie_choose_Sci_tt
+			country_event = {
+				id = event_succubus.20022
+			}
+		}
+	}
+	focus = {
+		#魅魔之于彼此
+		id = SUC_eiko_to_us
+		prerequisite = {
+			focus = SUC_eiko_cooperative
+			focus = SUC_eiko_ellie_choose
+		}
+		relative_position_id = SUC_eiko_ellie_choose
+		icon = GFX_focus_SUC_eiko_to_us
+		available = {
+		}
+		cost = 5
+		x = -1
+		y = 1
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20023
+			}
+			swap_ideas = {
+				remove_idea = succubus_constitution_0
+				add_idea = succubus_constitution_1
+			}
+		}
+	}
+	focus = {
+		#魅魔未来的选择
+		id = SUC_eiko_future_choose
+		prerequisite = {
+			focus = SUC_eiko_to_the_world
+		}
+		prerequisite = {
+			focus = SUC_eiko_to_human
+		}
+		prerequisite = {
+			focus = SUC_eiko_to_us
+		}
+		relative_position_id = SUC_eiko_to_human
+		icon = GFX_focus_SUC_eiko_future_choose
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20024
+			}
+		}
+	}
+	focus = {
+		#前功尽弃
+		id = SUC_eiko_fail
+		prerequisite = {
+			focus = SUC_eiko_future_choose
+		}
+		mutually_exclusive = {
+			focus = SUC_eiko_uppermost
+			focus = SUC_eiko_unite
+		}
+		relative_position_id = SUC_eiko_future_choose
+		icon = GFX_focus_SUC_eiko_fail
+		available = {
+			always = no
+		}
+		cost = 5
+		x = -4
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			custom_effect_tooltip = SUC_eiko_polity_choose_tt
+		}
+	}
+	focus = {
+		#欲望就该无政府
+		id = SUC_eiko_anarchism
+		prerequisite = {
+			focus = SUC_eiko_fail
+		}
+		relative_position_id = SUC_eiko_fail
+		icon = GFX_focus_SUC_eiko_anarchism
+		available = {
+			always = no
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20031
+			}
+		}
+	}
+	focus = {
+		#勿忘友谊
+		id = SUC_eiko_unite
+		prerequisite = {
+			focus = SUC_eiko_future_choose
+		}
+		mutually_exclusive = {
+			focus = SUC_eiko_fail
+			focus = SUC_eiko_uppermost
+		}
+		relative_position_id = SUC_eiko_future_choose
+		icon = GFX_focus_SUC_eiko_unite
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			custom_effect_tooltip = SUC_eiko_polity_choose_tt
+		}
+	}
+	focus = {
+		#至高的魅魔共和国
+		id = SUC_eiko_democracy
+		prerequisite = {
+			focus = SUC_eiko_unite
+		}
+		relative_position_id = SUC_eiko_unite
+		icon = GFX_focus_SUC_eiko_democracy
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			set_cosmetic_tag = SUC_democracy
+			country_event = {
+				id = event_succubus.20026
+			}
+			set_country_flag = {
+				#表示共和国选票是否晚了
+				flag = SUC_succubus_electoral_deadlock_flag
+				days = 10
+				value = 1
+			}
+			swap_ideas = {
+				remove_idea = succubus_constitution_1
+				add_idea = succubus_constitution_d
+			}
+		}
+	}
+	focus = {
+		#艾可至上
+		id = SUC_eiko_uppermost
+		prerequisite = {
+			focus = SUC_eiko_future_choose
+		}
+		mutually_exclusive = {
+			focus = SUC_eiko_fail
+			focus = SUC_eiko_unite
+		}
+		relative_position_id = SUC_eiko_future_choose
+		icon = GFX_focus_SUC_eiko_uppermost
+		available = {
+		}
+		cost = 5
+		x = 4
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			custom_effect_tooltip = SUC_eiko_polity_choose_tt
+		}
+	}
+	focus = {
+		#以艾可之名
+		id = SUC_eiko_imperialism
+		prerequisite = {
+			focus = SUC_eiko_uppermost
+		}
+		relative_position_id = SUC_eiko_uppermost
+		icon = GFX_focus_SUC_eiko_imperialism
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.20025
+			}
+			swap_ideas = {
+				remove_idea = succubus_constitution_1
+				add_idea = succubus_constitution_i
+			}
+			swap_ideas = {
+				remove_idea = succubus_empire
+				add_idea = lust_empire
+			}
+			#every_state = {
+			#	add_core_of = SUC
+			#}
+			#custom_effect_tooltip = SUC_use_lust_reserves_10000_tip
+			#subtract_from_variable = { lust_reserves = 10000 }
+		}
+	}
+	#旧艾可线
+	focus = {
+		#重视生产（旧）
+		id = SUC_pay_attention_to_production
+		prerequisite = {
+			focus = SUC_start_lust_project
+		}
+		relative_position_id = SUC_start_lust_project
+		icon = GFX_goal_generic_construct_mil_factory
+		allow_branch = {
+			always = no
+		}
+		cost = 5
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			add_tech_bonus = {
+				name = industrial_bonus
+				bonus = 1
+				uses = 4
+				category = industry
+			}
+		}
+	}
+	focus = {
+		#重视建设（旧）
+		id = SUC_pay_attention_to_construct
+		prerequisite = {
+			focus = SUC_start_lust_project
+		}
+		relative_position_id = SUC_start_lust_project
+		icon = GFX_goal_generic_construct_civ_factory
+		allow_branch = {
+			always = no
+		}
+		cost = 5
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			add_tech_bonus = {
+				name = industrial_bonus
+				bonus = 1
+				uses = 4
+				category = industry
+			}
+		}
+	}
+	focus = {
+		#有限扩张
+		id = SUC_finite_expansion
+		prerequisite = {
+			focus = SUC_rebuild_empire
+		}
+		relative_position_id = SUC_rebuild_empire
+		icon = GFX_goal_generic_territory_or_war
+		# icon = GER_norway_friend
+		allow_branch = {
+			always = no
+		}
+		available = {
+			has_completed_focus = SUC_build_succubus_army
+		}
+		cost = 5
+		x = -2
+		y = 1
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			set_rule = {
+				can_create_factions = yes
+			}
+			add_ideas = lust_war_small
+		}
+	}
+	focus = {
+		#攻击邻国
+		id = SUC_invade_neighbouring_country_small
+		prerequisite = {
+			focus = SUC_finite_expansion
+		}
+		relative_position_id = SUC_finite_expansion
+		icon = GFX_goal_demand_sudetenland
+		cost = 5
+		x = -1
+		y = 1
+		allow_branch = {
+			always = no
+		}
+		available = {
+			has_army_manpower = {
+				size > 99999
+			}
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			custom_effect_tooltip = SUC_invade_neighbouring_country_small_tip
+			hidden_effect = {
+				every_neighbor_country = {
+					limit = {
+						is_major = no
+					}
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#入侵邻国
+		id = SUC_invade_neighbouring_country_large
+		prerequisite = {
+			focus = SUC_invade_neighbouring_country_small
+		}
+		relative_position_id = SUC_invade_neighbouring_country_small
+		icon = GFX_goal_generic_demand_territory
+		cost = 7
+		x = 0
+		y = 1
+		allow_branch = {
+			always = no
+		}
+		available = {
+			has_army_manpower = {
+				size > 199999
+			}
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			custom_effect_tooltip = SUC_invade_neighbouring_country_large_tip
+			hidden_effect = {
+				every_neighbor_country = {
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#入侵主要国家
+		id = SUC_invade_major_country
+		prerequisite = {
+			focus = SUC_invade_neighbouring_country_large
+		}
+		relative_position_id = SUC_invade_neighbouring_country_large
+		icon = GFX_goal_generic_attack_allies
+		cost = 10
+		x = 0
+		y = 1
+		allow_branch = {
+			always = no
+		}
+		available = {
+			has_army_manpower = {
+				size > 399999
+			}
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			custom_effect_tooltip = SUC_invade_major_country_tip
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						is_major = yes
+					}
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#渗透邻国
+		id = SUC_infiltrate_neighbouring_country
+		prerequisite = {
+			focus = SUC_finite_expansion
+		}
+		relative_position_id = SUC_finite_expansion
+		icon = GFX_goal_generic_improve_relations
+		allow_branch = {
+			always = no
+		}
+		cost = 10
+		x = 1
+		y = 1
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			custom_effect_tooltip = SUC_infiltrate_neighbouring_country_0_tip
+		}
+	}
+	focus = {
+		#加强渗透
+		id = SUC_strengthen_infiltration
+		prerequisite = {
+			focus = SUC_infiltrate_neighbouring_country
+		}
+		relative_position_id = SUC_infiltrate_neighbouring_country
+		icon = GFX_goal_generic_major_alliance
+		allow_branch = {
+			always = no
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			custom_effect_tooltip = SUC_infiltrate_neighbouring_country_1_tip
+		}
+	}
+	focus = {
+		#无限制战争
+		id = SUC_unrestricted_war
+		prerequisite = {
+			focus = SUC_rebuild_empire
+		}
+		relative_position_id = SUC_rebuild_empire
+		icon = GFX_goal_generic_major_war
+		allow_branch = {
+			always = no
+		}
+		available = {
+			has_completed_focus = SUC_invincible_succubus_army
+		}
+		cost = 10
+		x = 1
+		y = 1
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			add_ideas = lust_war_0
+		}
+	}
+	focus = {
+		#欲望之触
+		id = SUC_call_of_lust
+		prerequisite = {
+			focus = SUC_unrestricted_war
+		}
+		relative_position_id = SUC_unrestricted_war
+		icon = GFX_focus_SUC_call_of_lust
+		allow_branch = {
+			always = no
+		}
+		cost = 5
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = lust_war_0
+				add_idea = lust_war_1
+			}
+		}
+	}
+	focus = {
+		#全球战争
+		id = SUC_global_war
+		prerequisite = {
+			focus = SUC_call_of_lust
+		}
+		relative_position_id = SUC_call_of_lust
+		icon = GFX_goal_generic_military_sphere
+		allow_branch = {
+			always = no
+		}
+		cost = 5
+		x = 1
+		y = 1
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = lust_war_1
+				add_idea = lust_war_2
+			}
+		}
+	}
+	focus = {
+		#欲望帝国
+		id = SUC_lust_empire
+		prerequisite = {
+			focus = SUC_invade_major_country
+		}
+		prerequisite = {
+			focus = SUC_strengthen_infiltration
+		}
+		prerequisite = {
+			focus = SUC_global_war
+		}
+		relative_position_id = SUC_global_war
+		icon = GFX_focus_SUC_lust_empire
+		allow_branch = {
+			always = no
+		}
+		available = {
+			has_army_manpower = {
+				size > 999999
+			}
+			num_of_factories > 150
+			custom_trigger_tooltip = {
+				check_variable = {
+					lust_reserves > 9999
+				}
+				tooltip = SUC_need_lust_reserves_10000_tip
+			}
+		}
+		cost = 15
+		x = -2
+		y = 2
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			remove_ideas = succubus_empire
+			add_ideas = lust_empire
+			every_state = {
+				add_core_of = SUC
+			}
+			custom_effect_tooltip = SUC_use_lust_reserves_10000_tip
+			subtract_from_variable = {
+				lust_reserves = 10000
+			}
+		}
+	}
+	focus = {
+		#欲望圣战
+		id = SUC_war_of_lust
+		prerequisite = {
+			focus = SUC_lust_empire
+		}
+		relative_position_id = SUC_lust_empire
+		icon = GFX_focus_SUC_war_of_lust
+		allow_branch = {
+			always = no
+		}
+		cost = 10
+		x = 0
+		y = 1
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			custom_effect_tooltip = SUC_lust_war_tip
+			custom_effect_tooltip = SUC_suicide_aircraft
+			hidden_effect = {
+				set_technology = {
+					suicide_charge = 1
+					popup = no
+				}
+				every_other_country = {
+					PREV = {
+						declare_war_on = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+	#这里是陆军线
+	focus = {
+		#重组军队
+		id = SUC_rebuild_army
+		icon = GFX_goal_generic_axis_build_infantry
+		available = {
+			OR = {
+				has_completed_focus = SUC_rebuild_empire
+				has_completed_focus = SUC_the_new_empire
+				has_completed_focus = SUC_focus1
+				has_country_flag = SUC_can_solve_army_problems_flag
+			}
+		}
+		cost = 3
+		x = 73
+		y = 0
+		offset = {
+			x = -25
+			y = 0
+			trigger = {
+				OR = {
+					has_completed_focus = SUC_ellie_seize_power
+					has_completed_focus = SUC_invasion_of_neighbours
+					has_completed_focus = SUC_rebuild_empire
+				}
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = {
+			remove_ideas = chaotic_army
+		}
+	}
+	focus = {
+		#组建魅魔军队
+		id = SUC_build_succubus_army
+		prerequisite = {
+			focus = SUC_rebuild_army
+		}
+		relative_position_id = SUC_rebuild_army
+		icon = GFX_focus_SUC_build_succubus_army
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_ARMY_XP}
+		completion_reward = {
+				random_owned_controlled_state = {
+					limit = {
+						can_construct_building = land_facility
+					}
+					construct_building_in_random_province = {
+						land_facility = 1
+					}
+				}
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 5
+			}
+			army_experience = 50
+			add_ideas = succubus_army
+			country_event = {
+				id = news_succubus.5
+			}
+			if = { 
+				limit = {
+				  has_completed_focus = SUC_the_new_empire
+				}
+			custom_effect_tooltip = SUC_build_succubus_army_tt
+			}
+		}
+	}
+	focus = {
+		#招募魅魔指挥官
+		id = SUC_recruit_succubus_commander
+		prerequisite = {
+			focus = SUC_build_succubus_army
+		}
+		relative_position_id = SUC_build_succubus_army
+		icon = GFX_focus_SUC_recruit_succubus_commander
+		cost = 4
+		x = -2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			IF = {
+				limit = {
+					NOT = {
+						has_completed_focus = SUC_protect_eiko
+					}
+				}
+				add_field_marshal_role = {
+					character = SUC_Eiko
+					skill = 3
+					# id = 233600
+					attack_skill = 3
+					defense_skill = 6
+					planning_skill = 2
+					logistics_skill = 3
+					traits = {
+						succubus_commander unyielding_defender organizer inspirational_leader
+					}
+					desc = SUC_Eiko_desc
+				}
+				add_corps_commander_role = {
+					character = SUC_Ellie
+					skill = 2
+					# id = 233601
+					attack_skill = 5
+					defense_skill = 2
+					planning_skill = 3
+					logistics_skill = 2
+					traits = {
+						succubus_commander aggressive_assaulter organizer organisational_leader
+					}
+					desc = SUC_Ellie_desc
+				}
+			}
+			ELSE = {
+				add_field_marshal_role = {
+					character = SUC_Ellie
+					skill = 3
+					# id = 233601
+					attack_skill = 6
+					defense_skill = 3
+					planning_skill = 3
+					logistics_skill = 2
+					traits = {
+						succubus_commander aggressive_assaulter organizer organisational_leader
+					}
+					desc = SUC_Ellie_desc
+				}
+				add_corps_commander_role = {
+					character = SUC_Eiko
+					skill = 2
+					# id = 233600
+					attack_skill = 2
+					defense_skill = 5
+					planning_skill = 2
+					logistics_skill = 3
+					traits = {
+						succubus_commander unyielding_defender organizer inspirational_leader
+					}
+					desc = SUC_Eiko_desc
+				}
+			}
+
+			custom_effect_tooltip = SUC_find_commander_tip
+		}
+	}
+	focus = {
+		#学习本地军事学说
+		id = SUC_learn_local_doctrine
+		prerequisite = {
+			focus = SUC_recruit_succubus_commander
+		}
+		relative_position_id = SUC_recruit_succubus_commander
+		icon = GFX_goal_generic_army_doctrines
+		cost = 4
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_ARMY_XP}
+		completion_reward = {
+			custom_effect_tooltip = SUC_learn_local_doctrine_tt
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.75
+				uses = 4
+				category = land_doctrine
+			}
+				add_corps_commander_role = {
+					character = SUC_planners_high_command_advisor
+					skill = 3
+					# id = 233600
+					attack_skill = 3
+					defense_skill = 2
+					planning_skill = 8
+					logistics_skill = 2
+					traits = {
+						succubus_commander career_officer skilled_staffer
+					}
+					desc = SUC_planners_desc
+				}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				add_potential_special_forces_tree = yes
+			}
+		}
+	}
+	focus = {
+		#适应本地装备
+		id = SUC_adapt_local_equipment
+		prerequisite = {
+			focus = SUC_build_succubus_army
+		}
+		relative_position_id = SUC_build_succubus_army
+		icon = GFX_goal_generic_small_arms
+		cost = 4
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_artillery_bonus
+				bonus = 8
+				uses = 5
+				category = infantry_weapons
+				category = artillery
+				category = motorized_equipment
+				category = armor
+			}
+			add_tech_bonus = {
+				name = infantry_artillery_bonus
+				bonus = 2
+				uses = 4
+				category = support_tech
+			}
+		}
+	}
+	focus = {
+		#学习常规武器
+		id = SUC_learn_conventional_weapon
+		prerequisite = {
+			focus = SUC_adapt_local_equipment
+		}
+		relative_position_id = SUC_adapt_local_equipment
+		icon = GFX_goal_generic_army_artillery2
+		cost = 3
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_artillery_bonus
+				bonus = 2
+				uses = 4
+				category = infantry_weapons
+				category = artillery
+					
+				}
+		}
+	}
+	focus = {
+		#欲望常规武器
+		id = SUC_lust_conventional_weapon
+		prerequisite = {
+			focus = SUC_learn_conventional_weapon
+		}
+		relative_position_id = SUC_learn_conventional_weapon
+		icon = GFX_focus_SUC_lust_conventional_weapon
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 1
+			}
+			add_ideas = lust_conventional_weapon
+			set_technology = {
+				lust_division_tech = 1
+			}
+			country_event = {
+				id = news_succubus.6
+			}
+			add_corps_commander_role = {
+				character = SUC_Mia
+				skill = 1
+				# id = 233602
+				attack_skill = 3
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+				traits = {
+					succubus_commander infantry_officer infantry_leader trait_engineer
+				}
+				desc = SUC_Mia_desc
+			}
+		}
+	}
+	focus = {
+		#学习机动装备
+		id = SUC_learn_mobile_equipment
+		prerequisite = {
+			focus = SUC_adapt_local_equipment
+		}
+		relative_position_id = SUC_adapt_local_equipment
+		icon = GFX_goal_generic_army_tanks
+		cost = 3
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 2
+				uses = 4
+				category = motorized_equipment
+				category = armor
+			}
+		}
+	}
+	focus = {
+		#欲望机动装备
+		id = SUC_lust_mobile_equipment
+		prerequisite = {
+			focus = SUC_learn_mobile_equipment
+		}
+		relative_position_id = SUC_learn_mobile_equipment
+		icon = GFX_focus_SUC_lust_mobile_equipment
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 1
+			}
+			add_ideas = lust_mobile_equipment
+			set_technology = {
+				lust_armor_tech = 1
+			}
+			country_event = {
+				id = news_succubus.7
+			}
+			add_corps_commander_role = {
+				character = SUC_Alice
+				skill = 1
+				# id = 233603
+				attack_skill = 3
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+				traits = {
+					succubus_commander armor_officer panzer_leader
+				}
+				desc = SUC_Alice_desc
+			}
+			add_corps_commander_role = {
+				character = SUC_Lilia
+				skill = 1
+				# id = 233604
+				attack_skill = 1
+				defense_skill = 3
+				planning_skill = 1
+				logistics_skill = 1
+				traits = {
+					succubus_commander armor_officer panzer_leader
+				}
+				desc = SUC_Lilia_desc
+			}
+		}
+	}
+	focus = {
+		#魅魔军队势不可挡
+		id = SUC_invincible_succubus_army
+		prerequisite = {
+			focus = SUC_lust_conventional_weapon
+		}
+		prerequisite = {
+			focus = SUC_lust_mobile_equipment
+		}
+		prerequisite = {
+			focus = SUC_learn_local_doctrine
+		}
+		relative_position_id = SUC_lust_conventional_weapon
+		icon = GFX_focus_SUC_invincible_succubus_army
+		available = {
+				has_army_manpower = { size > 499999 }
+		}
+		cost = 5
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			remove_ideas = succubus_army
+			add_ideas = lust_army
+			country_event = {
+				id = news_succubus.8
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				add_potential_special_forces_tree = yes
+			}
+		}
+	}
+	#这里是爱莉线
+	focus = {
+		#爱莉夺权！
+		id = SUC_ellie_seize_power
+		icon = GFX_focus_SUC_ellie_seize_power
+		prerequisite = {
+			focus = SUC_succubus_assimilation_ceremony
+		}
+		mutually_exclusive = {
+			focus = SUC_rebuild_empire
+			focus = SUC_invasion_of_neighbours
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SUC_invasion_of_neighbours }
+				NOT = { has_completed_focus = SUC_rebuild_empire }		
+		}
+		}
+		relative_position_id = SUC_succubus_assimilation_ceremony
+		cost = 1
+
+		x = 16
+		y = 1
+        offset = {
+			x = -16
+			y = 0
+			trigger = {
+				has_completed_focus = SUC_ellie_seize_power
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+
+		available = {
+			has_country_flag = SUC_eiko_is_protect_by_ellie_flag
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		select_effect = {
+			country_event = {
+				id = event_succubus.18
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = SUC_paranoia_system_intro_tt
+			mark_focus_tree_layout_dirty = yes
+			#remove_country_leader_role = {
+			#	character = SUC_Eiko
+			#	ideology = succubus_system_subtype
+			#}
+			set_rule = {
+				can_puppet = yes
+			}
+			every_owned_state = {
+				limit = {
+					is_capital = yes
+				}
+				add_core_of = SUC
+				# reset_province_name = "欲望深渊"
+			}
+			add_country_leader_role = {
+				character = SUC_Ellie
+				promote_leader = yes
+				country_leader = {
+					desc = SUC_Ellie_desc
+					# portrait_path = "gfx/leaders/Portrait_Suc_Ellie.dds"
+					ideology = succubus_slavery
+					traits = {
+						little_succubus
+					}
+				}
+			}
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						is_capital = no
+					}
+					set_state_flag = SUC_core_state_of_ellie_flag
+				}
+				set_variable = {
+					SUC_paranoia_add = 7
+				}
+				set_variable = {
+					SUC_paranoia = 0
+				}
+				SUC_Ellie = { 
+					set_character_flag = SUC_she_is_ellie_flag
+				}
+				SUC_Eiko = { 
+					set_character_flag = SUC_she_is_eiko_flag
+				}
+				SUC_Damian = { 
+					set_character_flag = SUC_she_is_damian_flag
+				}
+			}
+		}
+	}
+	focus = {
+		#保护艾可
+		id = SUC_protect_eiko
+		icon = GFX_focus_SUC_protect_eiko
+		prerequisite = {
+			focus = SUC_ellie_seize_power
+		}
+		mutually_exclusive = {
+			focus = SUC_focus1
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SUC_focus1 }
+				NOT = { has_completed_focus = SUC_rebuild_empire }
+				NOT = { has_completed_focus = SUC_invasion_of_neighbours }
+		}
+		}
+		relative_position_id = SUC_ellie_seize_power
+		cost = 1
+		x = -8
+		y = 1
+        offset = {
+			x = 8
+			y = 0
+			trigger = {
+				has_completed_focus = SUC_ellie_seize_power
+				has_completed_focus = SUC_protect_eiko
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			mark_focus_tree_layout_dirty = yes
+			remove_dynamic_modifier = {
+				modifier = lust_update_modifier
+			}
+			add_dynamic_modifier = {
+				modifier = lust_update_modifier_ellie
+			}
+			custom_effect_tooltip = SUC_lust_update_modifier_ellie_tooltip
+			add_ideas = imprison_eiko
+			country_event = {
+				id = event_succubus.21002
+			}
+		}
+	}
+	focus = {
+		#新秩序
+		id = SUC_the_new_order
+		icon = GFX_focus_SUC_the_new_order
+		prerequisite = {
+			focus = SUC_protect_eiko
+		}
+		relative_position_id = SUC_protect_eiko
+		cost = 3
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			#add_ideas = {
+			#	military_system
+			#}
+			add_country_leader_trait = succubus_militarist
+			add_ideas = {
+				autocracy_ellie
+			}
+			country_event = {
+				id = event_succubus.21003
+			}
+		}
+	}
+	focus = {
+		#驯养人类
+		id = SUC_domesticate_human
+		icon = GFX_focus_SUC_domesticate_human
+		prerequisite = {
+			focus = SUC_the_new_order
+		}
+		relative_position_id = SUC_the_new_order
+		cost = 2
+		x = -2
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.21004
+			}
+			add_ideas = livestock_human
+		}
+	}
+	focus = {
+		#划分阶级
+		id = SUC_class_division
+		icon = GFX_focus_SUC_class_division
+		prerequisite = {
+			focus = SUC_the_new_order
+		}
+		relative_position_id = SUC_the_new_order
+		cost = 2
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.21005
+			}
+			add_ideas = ranking_system_0
+		}
+	}
+	focus = {
+		#大清洗
+		id = SUC_the_great_purge
+		icon = GFX_focus_SUC_the_great_purge
+		prerequisite = {
+			focus = SUC_the_new_order
+		}
+		relative_position_id = SUC_the_new_order
+		cost = 3
+		x = 2
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.21006
+			}
+			add_timed_idea = {
+				idea = succubus_great_cleaning
+				days = 120
+			}
+		}
+	}
+	focus = {
+		#新帝国
+		id = SUC_the_new_empire
+		icon = GFX_focus_SUC_the_new_empire
+		prerequisite = {
+			focus = SUC_domesticate_human
+		}
+		prerequisite = {
+			focus = SUC_class_division
+		}
+		prerequisite = {
+			focus = SUC_the_great_purge
+		}
+		relative_position_id = SUC_class_division
+		cost = 7
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			set_cosmetic_tag = SUC_Ellie
+			remove_ideas = imprison_eiko
+			add_ideas = succubus_empire
+			add_ideas = military_succubus_diplomacy
+			add_country_leader_trait = S_empress_of_succubus
+			set_rule = {
+				can_send_volunteers = yes
+			}
+			every_owned_state = {
+				limit = {
+					has_state_flag = SUC_core_state_of_ellie_flag
+				}
+				add_core_of = SUC
+			}
+			hidden_effect = {
+				news_event = { id = news_succubus_original.3 days = 2 random_days = 1 }
+				add_ideas = succubus_economy_ellie
+				add_ideas = succubus_close_ellie
+				add_ideas = succubus_manpower_ellie
+				set_party_name = {
+					ideology = succubus_system
+					name = SUC_succubus_system_ellie_party
+					long_name = SUC_succubus_system_ellie_party_long
+				}
+			}
+		}
+	}
+	focus = {
+		#征服计划
+		id = SUC_conquest_plan
+		icon = GFX_focus_SUC_conquest_plan
+		prerequisite = {
+			focus = SUC_the_new_empire
+		}
+		relative_position_id = SUC_the_new_empire
+		cost = 2
+		x = -4
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			add_ideas = lust_war_0
+		}
+	}
+	#focus = {
+		#渗透家畜国家
+		#id = SUC_livestock_neighbouring_infiltration
+		#prerequisite = {
+			#focus = SUC_conquest_plan
+		#}
+		#relative_position_id = SUC_conquest_plan
+		#icon = GFX_goal_generic_improve_relations
+		#cost = 5
+		#x = -1
+		#y = 1
+		#available = {
+		#}
+		#search_filters = {FOCUS_FILTER_PROPAGANDA}
+		#completion_reward = {
+			#custom_effect_tooltip = SUC_infiltrate_neighbouring_country_0_tip
+		#}
+	#}
+	#focus = {
+		#控制家畜领袖
+		#id = SUC_control_livestock_leader
+		#prerequisite = {
+			#focus = SUC_livestock_neighbouring_infiltration
+		#}
+		#relative_position_id = SUC_livestock_neighbouring_infiltration
+		#icon = GFX_goal_generic_major_alliance
+		#cost = 3
+		#x = 0
+		#y = 1
+		#available = {
+		#}
+		#search_filters = {FOCUS_FILTER_PROPAGANDA}
+		#completion_reward = {
+			#custom_effect_tooltip = SUC_infiltrate_neighbouring_country_1_tip
+		#}
+	#}
+	focus = {
+		#征服家畜！
+		id = SUC_conquer_livestock
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = {
+			focus = SUC_conquest_plan
+		}
+		relative_position_id = SUC_conquest_plan
+		cost = 5
+		x = -1
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = lust_war_0
+				add_idea = lust_war_2
+			}
+		}
+	}
+	focus = {
+		#吞并家畜邻国
+		id = SUC_annex_livestock_neighbouring_country
+		icon = GFX_goal_demand_sudetenland
+		prerequisite = {
+			focus = SUC_conquer_livestock
+		}
+		relative_position_id = SUC_conquer_livestock
+		cost = 5
+		x = 0
+		y = 1
+		available = {
+			has_army_manpower = {
+				size > 99999
+			}
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			custom_effect_tooltip = SUC_invade_neighbouring_country_large_tip
+			hidden_effect = {
+				every_neighbor_country = {
+					limit = {
+						NOT = {
+							tag = GOD
+							tag = SCP
+						}
+					}
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#占领大陆
+		id = SUC_occupy_the_mainland
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = {
+			focus = SUC_annex_livestock_neighbouring_country
+		}
+		relative_position_id = SUC_annex_livestock_neighbouring_country
+		cost = 5
+		x = 0
+		y = 1
+		available = {
+			has_army_manpower = {
+				size > 199999
+			}
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			custom_effect_tooltip = SUC_invade_neighbouring_country_huge_tip
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						OR = {
+							AND = {
+								SUC = {
+									capital_scope = {
+										is_on_continent = europe
+									}
+								}
+								THIS = {
+									capital_scope = {
+										is_on_continent = europe
+									}
+								}
+							}
+							AND = {
+								SUC = {
+									capital_scope = {
+										is_on_continent = north_america
+									}
+								}
+								THIS = {
+									capital_scope = {
+										is_on_continent = north_america
+									}
+								}
+							}
+							AND = {
+								SUC = {
+									capital_scope = {
+										is_on_continent = south_america
+									}
+								}
+								THIS = {
+									capital_scope = {
+										is_on_continent = south_america
+									}
+								}
+							}
+							AND = {
+								SUC = {
+									capital_scope = {
+										is_on_continent = africa
+									}
+								}
+								THIS = {
+									capital_scope = {
+										is_on_continent = africa
+									}
+								}
+							}
+							AND = {
+								SUC = {
+									capital_scope = {
+										is_on_continent = asia
+									}
+								}
+								THIS = {
+									capital_scope = {
+										is_on_continent = asia
+									}
+								}
+							}
+							AND = {
+								SUC = {
+									capital_scope = {
+										is_on_continent = middle_east
+									}
+								}
+								THIS = {
+									capital_scope = {
+										is_on_continent = middle_east
+									}
+								}
+							}
+						}
+						NOT = {
+							tag = GOD
+							tag = SCP
+						}
+					}
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#欲望情报局
+		id = SUC_lust_antelligence_agency
+		icon = GFX_focus_SUC_lust_antelligence_agency
+		prerequisite = {
+			focus = SUC_conquest_plan
+		}
+		relative_position_id = SUC_conquest_plan
+		cost = 5
+		x = 1
+		y = 1
+		available = {
+			OR = {
+			has_country_flag = SUC_eiko_resisted_flag
+				AND = {
+				SUC_Damian = { is_unit_leader = yes }
+				has_country_flag = SUC_eiko_gived_in_flag
+				}
+			}
+		}
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			custom_effect_tooltip = SUC_infiltrate_neighbouring_country_0_tip
+			create_intelligence_agency = yes
+			if = { #艾可有权
+				limit = {
+				  not = { has_country_flag = SUC_eiko_gived_in_flag }
+				}
+				add_ideas = power_of_eiko_0
+				add_corps_commander_role = {
+					character = SUC_Mariana
+
+					skill = 1
+					attack_skill = 2
+					defense_skill = 4
+					planning_skill = 5
+					logistics_skill = 4
+					traits = { succubus_corp_maid_traits succubus_commander organizer trait_engineer adaptable wounded }
+					desc = SUC_Mariana_desc
+				}
+			}
+			else_if = { #艾可无权
+				limit = {
+				  has_country_flag = SUC_eiko_gived_in_flag 
+				}
+				add_ideas = power_of_damian_0
+				country_event = {
+					id = event_succubus.21019
+				}
+				custom_effect_tooltip = SUC_lust_antelligence_agency_ellie_tt
+			}
+		}
+	}
+
+	focus = {
+		#全面审查
+		id = SUC_complete_review
+		icon = GFX_focus_SUC_complete_review
+		prerequisite = {
+			focus = SUC_lust_antelligence_agency
+		}
+		relative_position_id = SUC_lust_antelligence_agency
+		cost = 5
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			custom_effect_tooltip = SUC_other_ideologies_change_tt
+			if = { #艾可有权
+				limit = {
+				  not = { has_country_flag = SUC_eiko_gived_in_flag }
+				}
+				swap_ideas = {
+					remove_idea = power_of_eiko_0
+					add_idea = power_of_eiko_1
+				}
+			}
+			else_if = { #艾可无权
+				limit = {
+				  has_country_flag = SUC_eiko_gived_in_flag 
+				}
+				swap_ideas = {
+					remove_idea = power_of_damian_0
+					add_idea = power_of_damian_1
+				}
+			}
+
+		}
+	}
+	focus = {
+		#变身魔法
+		id = SUC_transformation_magic
+		icon = GFX_focus_SUC_transformation_magic
+		prerequisite = {
+			focus = SUC_complete_review
+		}
+		relative_position_id = SUC_complete_review
+		cost = 5
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			custom_effect_tooltip = SUC_infiltrate_neighbouring_country_1_tip
+			if = { #艾可有权
+				limit = {
+				  not = { has_country_flag = SUC_eiko_gived_in_flag }
+				}
+				swap_ideas = {
+					remove_idea = power_of_eiko_1
+					add_idea = power_of_eiko_2
+				}
+			}
+			else_if = { #艾可无权
+				limit = {
+				  has_country_flag = SUC_eiko_gived_in_flag 
+				}
+				swap_ideas = {
+					remove_idea = power_of_damian_1
+					add_idea = power_of_damian_2
+				}
+			}
+		}
+	}
+	focus = {
+		#家畜圣战
+		id = SUC_jihad_to_livestock
+		icon = GFX_focus_SUC_war_of_lust
+		prerequisite = {
+			focus = SUC_occupy_the_mainland
+		}
+		available = {
+			NOT = { has_idea = succubus_cruciata_frenzy }
+		}
+		relative_position_id = SUC_occupy_the_mainland
+		cost = 5
+		x = 0
+		y = 3
+		available = {
+			has_army_manpower = {
+				size > 499999
+			}
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		completion_reward = {
+			custom_effect_tooltip = SUC_invade_neighbouring_country_all_tip
+			custom_effect_tooltip = SUC_suicide_aircraft
+			add_timed_idea = {
+				idea = succubus_cruciata_frenzy
+				days = 365
+			}
+			hidden_effect = {
+				set_technology = {
+					suicide_charge = 1
+					popup = no
+				}
+				every_other_country = {
+					limit = {
+						NOT = {
+							tag = GOD
+							tag = SCP
+						}
+					}
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#战争即和平！
+		id = SUC_war_is_peace
+		icon = GFX_focus_SUC_war_is_peace
+		prerequisite = {
+			focus = SUC_occupy_the_mainland
+			focus = SUC_transformation_magic
+		}
+		relative_position_id = SUC_transformation_magic
+		cost = 5
+		x = 0
+		y = 3
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			add_country_leader_trait = succubus_conqueror
+			set_rule = {
+				can_create_factions = yes
+			}
+		}
+	}
+	focus = {
+		#择优同化
+		id = SUC_optimize_blood
+		icon = GFX_focus_SUC_optimize_blood
+		prerequisite = {
+			focus = SUC_the_new_empire
+		}
+		relative_position_id = SUC_the_new_empire
+		cost = 2
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.21012
+			}
+			custom_effect_tooltip = SUC_optimize_blood_tt
+		}
+	}
+	focus = {
+		#编纂魅魔语
+		id = SUC_compile_succubus_language
+		icon = GFX_focus_SUC_compile_succubus_language
+		prerequisite = {
+			focus = SUC_optimize_blood
+		}
+		relative_position_id = SUC_optimize_blood
+		cost = 5
+		x = -1
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.21013
+			}
+		add_ideas = language_to_succubus
+		}
+	}
+	focus = {
+		#禁止非魅魔语言
+		id = SUC_forbid_non_succubus_language
+		icon = GFX_focus_SUC_forbid_non_succubus_language
+		prerequisite = {
+			focus = SUC_change_human_mind
+		}
+		prerequisite = {
+			focus = SUC_compile_succubus_language
+		}
+		relative_position_id = SUC_compile_succubus_language
+		cost = 3
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.21014
+			}
+		swap_ideas = {
+			remove_idea = language_to_succubus
+			add_idea = language_to_succubus_ellie
+		}
+		}
+	}
+	focus = {
+		#建立魅魔教育系统
+		id = SUC_build_succubus_education_system
+		icon = GFX_focus_SUC_build_succubus_education_system
+		prerequisite = {
+			focus = SUC_forbid_non_succubus_language
+		}
+		relative_position_id = SUC_forbid_non_succubus_language
+		cost = 7
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_research_slot = 2
+			add_to_variable = {
+				research_lust = 1000
+			}
+			add_ideas = education_succubusfy_ellie
+			custom_effect_tooltip = SUC_build_succubus_education_system_tt
+		}
+	}
+	focus = {
+		#修改人类意识
+		id = SUC_change_human_mind
+		icon = GFX_focus_SUC_change_human_mind
+		prerequisite = {
+			focus = SUC_optimize_blood
+		}
+		relative_position_id = SUC_optimize_blood
+		cost = 3
+		x = 1
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.21015
+			}
+				add_ideas = succubus_and_human_ellie_0
+		}
+	}
+	focus = {
+		#培养种族意识
+		id = SUC_cultivate_racial_awareness
+		icon = GFX_focus_SUC_cultivate_racial_awareness
+		prerequisite = {
+			focus = SUC_change_human_mind
+		}
+		relative_position_id = SUC_change_human_mind
+		cost = 3
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.21016
+			}
+			swap_ideas = {
+				remove_idea = succubus_and_human_ellie_0
+				add_idea = succubus_and_human_ellie_1
+			}
+			add_corps_commander_role = {
+					character = SUC_Yserieth
+					skill = 2
+					# id = 233600
+					attack_skill = 3
+					defense_skill = 3
+					planning_skill = 4
+					logistics_skill = 2
+					traits = {
+						succubus_commander organizer old_guard trait_reckless war_hero
+					}
+					desc = SUC_Yserieth_desc
+			}
+		}
+	}
+	focus = {
+		#女帝的后宫
+		id = SUC_empress_harem
+		icon = GFX_focus_SUC_empress_harem
+		prerequisite = {
+			focus = SUC_cultivate_racial_awareness
+		}
+		relative_position_id = SUC_cultivate_racial_awareness
+		cost = 4
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.21017
+			}
+			swap_ideas = {
+				remove_idea = succubus_and_human_ellie_1
+				add_idea = succubus_and_human_ellie_2
+			}
+		}
+	}
+	focus = {
+		#一切为了艾可
+		id = SUC_everyone_for_eiko
+		icon = GFX_focus_SUC_everyone_for_eiko
+		prerequisite = {
+			focus = SUC_build_succubus_education_system
+		}
+		prerequisite = {
+			focus = SUC_empress_harem
+		}
+		relative_position_id = SUC_optimize_blood
+		cost = 7
+		x = 0
+		y = 4
+		available = {
+			has_country_flag = SUC_maid_is_purged_flag
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			country_event = {
+				id = event_succubus.21018
+			}
+		}
+	}
+	focus = {
+		#无知即力量！
+		id = SUC_ignorance_is_strength
+		icon = GFX_focus_SUC_ignorance_is_strength
+		prerequisite = {
+			focus = SUC_everyone_for_eiko
+		}
+		relative_position_id = SUC_everyone_for_eiko
+		cost = 7
+		x = 0
+		y = 2
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			custom_effect_tooltip = SUC_ignorance_is_strength_Sci_tt
+			add_country_leader_trait = succubus_trainer
+		}
+	}
+	focus = {
+		#种族问题
+		id = SUC_racial_problem
+		icon = GFX_focus_SUC_racial_problem
+		prerequisite = {
+			focus = SUC_the_new_empire
+		}
+		relative_position_id = SUC_the_new_empire
+		cost = 2
+		x = 5
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			custom_effect_tooltip = SUC_racial_problem_tt
+			custom_effect_tooltip = suc_slave_battalions_spawn_tt
+			# country_event = {id =  event_succubus.1020}
+				add_corps_commander_role = {
+					character = SUC_Disria
+					skill = 2
+					# id = 233600
+					attack_skill = 4
+					defense_skill = 2
+					planning_skill = 1
+					logistics_skill = 4
+					traits = {
+						succubus_commander harsh_leader trickster trait_engineer militias_officer ascari_officer
+					}
+					desc = SUC_Disria_desc
+				}
+				add_corps_commander_role = {
+					character = SUC_Arabela
+					skill = 3
+					# id = 233600
+					attack_skill = 1
+					defense_skill = 4
+					planning_skill = 4
+					logistics_skill = 5
+					traits = {
+						organizer trait_engineer urban_assault_specialist militias_officer irregulars_officer engineer_officer
+					}
+					desc = SUC_Arabela_desc
+				}
+			hidden_effect = {
+				SUC_Arabela = { 
+					set_unit_leader_flag = SUC_ellie_sheisslaveexample_flag
+				}
+				division_template = {
+					name = "奴隶军团"
+					division_names_group = SUC_SLAVE_01
+					is_locked = yes
+					force_allow_recruiting = no
+					override_model = infantry_entity
+					regiments = {
+						penal_battalion = {
+							x = 0
+							y = 0
+						}
+						penal_battalion = {
+							x = 0
+							y = 1
+						}
+						penal_battalion = {
+							x = 0
+							y = 2
+						}
+						militia = {
+							x = 1
+							y = 0
+						}
+						militia = {
+							x = 1
+							y = 1
+						}
+						irregular_infantry = {
+							x = 2
+							y = 0
+						}
+						irregular_infantry = {
+							x = 2
+							y = 1
+						}
+					}
+					support = {
+						succubus_squeezer = {
+							x = 0
+							y = 0
+						}
+						engineer = {
+							x = 0
+							y = 1
+						}
+					}
+					priority = 0
+				}
+				suc_spawn_slave_divisions_effect = yes
+			}
+		}
+	}
+	focus = {
+		#欲望气体民用法令
+		id = SUC_livestock_monetization
+		icon = GFX_focus_SUC_livestock_monetization
+		prerequisite = {
+			focus = SUC_racial_problem
+		}
+		relative_position_id = SUC_racial_problem
+		cost = 2
+		x = -2
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = livestock_human
+				add_idea = livestock_lust_human_0
+			}
+		}
+	}
+	focus = {
+		#禁止穿衣法令
+		id = SUC_no_dress_law
+		icon = GFX_focus_SUC_no_dress_law
+		prerequisite = {
+			focus = SUC_livestock_monetization
+		}
+		relative_position_id = SUC_livestock_monetization
+		cost = 2
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			set_country_leader_portrait = {
+				ideology = succubus_system
+				portrait = GFX_portrait_Ellie_nudity
+			}
+			# country_event = {id =  event_succubus.1021}
+			swap_ideas = {
+				remove_idea = livestock_lust_human_0
+				add_idea = livestock_lust_human_1
+			}
+		}
+	}
+	focus = {
+		#禁止家畜行走法令
+		id = SUC_no_livestock_walk_law
+		icon = GFX_focus_SUC_no_livestock_walk_law
+		prerequisite = {
+			focus = SUC_no_dress_law
+		}
+		relative_position_id = SUC_no_dress_law
+		cost = 2
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			# country_event = {id =  event_succubus.1022}
+			swap_ideas = {
+				remove_idea = livestock_lust_human_1
+				add_idea = livestock_lust_human_2
+			}
+		}
+	}
+	focus = {
+		#M 服从训练
+		id = SUC_M_train
+		icon = GFX_focus_SUC_M_train
+		prerequisite = {
+			focus = SUC_racial_problem
+		}
+		relative_position_id = SUC_racial_problem
+		cost = 1
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			# country_event = {id =  event_succubus.1023}
+			add_ideas = succubus_M
+		}
+	}
+	focus = {
+		#S 绝对权力
+		id = SUC_S_power
+		icon = GFX_focus_SUC_S_power
+		prerequisite = {
+			focus = SUC_M_train
+		}
+		relative_position_id = SUC_M_train
+		cost = 1
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			# country_event = {id =  event_succubus.1024}
+			add_ideas = succubus_S
+		}
+	}
+	focus = {
+		#S 与 M
+		id = SUC_S_and_M
+		icon = GFX_focus_SUC_S_and_M
+		prerequisite = {
+			focus = SUC_S_power
+		}
+		relative_position_id = SUC_S_power
+		cost = 2
+		x = 0
+		y = 1
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			# country_event = {id =  event_succubus.1025}
+			remove_ideas = succubus_M
+			swap_ideas = {
+				remove_idea = succubus_S
+				add_idea = succubus_SM
+			}
+		}
+	}
+	focus = {
+		#其他种族地位
+		id = SUC_other_race_status
+		icon = GFX_focus_SUC_other_race_status
+		prerequisite = {
+			focus = SUC_racial_problem
+		}
+		relative_position_id = SUC_racial_problem
+		cost = 5
+		x = 2
+		y = 1
+		available = {
+			OR = {
+				AND = {
+				SUC_Ningfu = { is_unit_leader = yes }
+				has_country_flag = SUC_eiko_resisted_flag
+			}
+				AND = {
+				SUC_Damian = { is_unit_leader = yes }
+				has_country_flag = SUC_eiko_gived_in_flag
+				}
+			}
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			if = { #艾可有权
+				limit = {
+				  not = { has_country_flag = SUC_eiko_gived_in_flag }
+				}
+			swap_ideas = {
+				remove_idea = ranking_system_0
+				add_idea = ranking_system_1
+			}
+			SUC_Ningfu = {
+				add_attack = 1
+				add_defense = 1
+				add_planning = 1
+				add_logistics = 1
+			}
+			}
+			else_if = { #艾可无权
+				limit = {
+				  has_country_flag = SUC_eiko_gived_in_flag 
+				}
+				swap_ideas = {
+					remove_idea = ranking_system_0
+					add_idea = ranking_system_1b
+				}
+				SUC_Damian = {
+					add_attack = 1
+					add_defense = 1
+					add_planning = 1
+					add_logistics = 1
+				}
+			}
+
+			# country_event = {id =  event_succubus.1026}
+		}
+	}
+	focus = {
+		#触手的地位
+		id = SUC_status_of_tentacle
+		icon = GFX_focus_SUC_status_of_tentacle
+		prerequisite = {
+			focus = SUC_other_race_status
+		}
+		relative_position_id = SUC_other_race_status
+		cost = 1
+		x = 0
+		y = 1
+		available = {
+			OR = {
+				AND = {
+					has_completed_focus = SUC_train_tentacles
+					has_country_flag = SUC_eiko_resisted_flag
+				}
+				AND = {
+					has_completed_focus = SUC_train_tentacles
+					has_country_flag = SUC_eiko_gived_in_flag
+				}
+			}
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			if = { #艾可有权
+				limit = {
+				  not = { has_country_flag = SUC_eiko_gived_in_flag }
+				}
+			swap_ideas = {
+				remove_idea = ranking_system_1
+				add_idea = ranking_system_2
+			}
+			SUC_Zarinlisa = {
+				add_attack = 1
+				add_defense = 1
+				add_coordination = 1
+				add_maneuver = 1
+			}
+			}
+			else_if = { #艾可无权
+				limit = {
+				  has_country_flag = SUC_eiko_gived_in_flag 
+				}
+				swap_ideas = {
+					remove_idea = ranking_system_1b
+					add_idea = ranking_system_2b
+				}
+				SUC_Zarinlisa = {
+					add_attack = 1
+					add_defense = 1
+					add_coordination = 1
+					add_maneuver = 1
+				}
+			}
+			# country_event = {id =  event_succubus.1027}
+			custom_effect_tooltip = SUC_status_of_tentacle_tt
+		}
+	}
+	focus = {
+		#血族的地位
+		id = SUC_status_of_blood
+		icon = GFX_focus_SUC_status_of_blood
+		prerequisite = {
+			focus = SUC_status_of_tentacle
+		}
+		relative_position_id = SUC_status_of_tentacle
+		cost = 1
+		x = 0
+		y = 1
+		available = {
+			OR = {
+				AND = {
+				SUC_De_celia = { is_unit_leader = yes }
+				has_country_flag = SUC_eiko_resisted_flag
+			}
+				AND = {
+				SUC_De_celia = { is_unit_leader = yes }
+				has_country_flag = SUC_eiko_gived_in_flag
+				}
+			}
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			if = { #艾可有权
+				limit = {
+				  not = { has_country_flag = SUC_eiko_gived_in_flag }
+				}
+			swap_ideas = {
+				remove_idea = ranking_system_2
+				add_idea = ranking_system_3
+			}
+			SUC_De_celia = {
+				add_attack = 1
+				add_defense = 1
+				add_planning = 1
+				add_logistics = 1
+			}
+			}
+			else_if = { #艾可无权
+				limit = {
+				  has_country_flag = SUC_eiko_gived_in_flag 
+				}
+			swap_ideas = {
+				remove_idea = ranking_system_2b
+				add_idea = ranking_system_3b
+				}
+			SUC_De_celia = {
+				add_attack = 1
+				add_defense = 1
+				add_planning = 1
+				add_logistics = 1
+			}
+			}
+			# country_event = {id =  event_succubus.1028}
+			set_technology = {
+				foreign_division_tech = 1
+			}
+			hidden_effect = {
+				division_template = {
+					name = "血裔特战部队"
+					division_names_group = SUC_BLOOD_PAR_01
+					regiments = {
+						succubus_blood_clan_trooper = {
+							x = 0
+							y = 0
+						}
+						succubus_blood_clan_trooper = {
+							x = 0
+							y = 1
+						}
+						succubus_blood_clan_trooper = {
+							x = 0
+							y = 2
+						}
+						succubus_blood_clan_trooper = {
+							x = 1
+							y = 0
+						}
+						succubus_blood_clan_trooper = {
+							x = 1
+							y = 1
+						}
+						succubus_blood_clan_trooper = {
+							x = 1
+							y = 2
+						}
+					}
+					support = {
+						succubus_squeezer = {
+							x = 0
+							y = 0
+						}
+					}
+				}
+				division_template = {
+					name = "兽耳特战部队"
+					division_names_group = SUC_BEAST_MNT_01
+					regiments = {
+						succubus_beastmen_trooper = {
+							x = 0
+							y = 0
+						}
+						succubus_beastmen_trooper = {
+							x = 0
+							y = 1
+						}
+						succubus_beastmen_trooper = {
+							x = 0
+							y = 2
+						}
+						succubus_beastmen_trooper = {
+							x = 1
+							y = 0
+						}
+						succubus_beastmen_trooper = {
+							x = 1
+							y = 1
+						}
+						succubus_beastmen_trooper = {
+							x = 1
+							y = 2
+						}
+						succubus_beastmen_trooper = {
+							x = 1
+							y = 3
+						}
+						artillery_brigade = {
+							x = 2
+							y = 0
+						}
+						artillery_brigade = {
+							x = 2
+							y = 1
+						}
+					}
+					support = {
+						succubus_squeezer = {
+							x = 0
+							y = 0
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#自由即奴役
+		id = SUC_freedom_is_slavery
+		icon = GFX_focus_SUC_freedom_is_slavery
+		prerequisite = {
+			focus = SUC_no_livestock_walk_law
+			focus = SUC_status_of_blood
+		}
+		prerequisite = {
+			focus = SUC_S_and_M
+		}
+		relative_position_id = SUC_S_and_M
+		cost = 2
+		x = 0
+		y = 3
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+		completion_reward = {
+			add_country_leader_trait = succubus_lover
+			# country_event = {id =  event_succubus.1029}
+		}
+	}
+	focus = {
+		#女帝在看着你
+		id = SUC_emperess_is_watching_you
+		icon = GFX_focus_SUC_emperess_is_watching_you
+		prerequisite = {
+			focus = SUC_war_is_peace
+		}
+		prerequisite = {
+			focus = SUC_ignorance_is_strength
+		}
+		prerequisite = {
+			focus = SUC_freedom_is_slavery
+		}
+		relative_position_id = SUC_the_new_empire
+		cost = 5
+		x = 0
+		y = 9
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			remove_country_leader_trait = succubus_trainer
+			add_country_leader_trait = succubus_astringer
+		}
+	}
+	focus = {
+		#魅魔治世
+		id = SUC_succubus_times_of_peace_and_prosperity
+		icon = GFX_focus_SUC_succubus_times_of_peace_and_prosperity
+		prerequisite = {
+			focus = SUC_emperess_is_watching_you
+		}
+		relative_position_id = SUC_emperess_is_watching_you
+		cost = 5
+		x = 0
+		y = 2
+		available = {
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			add_country_leader_trait = the_only_empress_of_succubus
+		}
+	}
+	#这里是战败线
+	focus = {
+		#邻国入侵
+		id = SUC_invasion_of_neighbours
+		icon = GFX_focus_SUC_invasion_of_neighbours
+		prerequisite = {
+			focus = SUC_succubus_assimilation_ceremony
+		}
+		mutually_exclusive = {
+			focus = SUC_rebuild_empire
+			focus = SUC_ellie_seize_power
+		}
+		relative_position_id = SUC_succubus_assimilation_ceremony
+
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SUC_rebuild_empire }
+				NOT = { has_completed_focus = SUC_ellie_seize_power }
+			}
+		}
+	
+		cost = 1
+
+		x = -24
+		y = 1
+		offset = {
+			x = 24
+			y = 0
+			trigger = {
+				has_completed_focus = SUC_invasion_of_neighbours
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+
+		available = {
+			always = no
+		}
+		completion_reward = {
+			set_rule = {
+				can_access_market = no
+			}
+			mark_focus_tree_layout_dirty = yes
+			IF = {
+				limit = {
+					any_neighbor_country = {
+						exists = yes
+					}
+				}
+				every_neighbor_country = {
+					declare_war_on = {
+						type = annex_everything
+						target = SUC
+					}
+				}
+			}
+			ELSE = {
+				country_event = {
+					id = event_succubus.2000
+				}
+			}
+		}
+	}
+	focus = {
+		#魅魔所向披靡！
+		id = SUC_carry_the_world_before_one
+		# icon = GFX_focus_SUC_call_sea_lust
+		prerequisite = {
+			focus = SUC_invasion_of_neighbours
+		}
+		mutually_exclusive = {
+			focus = SUC_turn_the_tide_on_the_fallen
+		}
+		relative_position_id = SUC_invasion_of_neighbours
+		available = {
+			has_war = no
+			NOT = {
+				has_country_flag = SUC_we_have_lost_the_war_flag
+			}
+		}
+		cost = 100
+		x = 1
+		y = 1
+		completion_reward = {
+			every_country = {
+				SUC = {
+					annex_country = {
+						target = PREV
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#挽狂澜于既倒
+		id = SUC_turn_the_tide_on_the_fallen
+		icon = GFX_focus_SUC_turn_the_tide_on_the_fallen
+		prerequisite = {
+			focus = SUC_invasion_of_neighbours
+		}
+		mutually_exclusive = {
+			focus = SUC_carry_the_world_before_one
+		}
+		relative_position_id = SUC_invasion_of_neighbours
+		available = {
+			has_war = no
+			has_country_flag = SUC_we_have_lost_the_war_flag
+		}
+		cost = 2
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			hidden_effect = {
+				# load_focus_tree = succubus_focus
+				mark_focus_tree_layout_dirty = yes
+			}
+			complete_national_focus = SUC_recruit_succubus_commander
+			set_power_balance = {
+				id = SUC_power_balance
+				set_value = -1
+				left_side = SUC_negative_income_side
+				right_side = SUC_positive_income_side
+			}
+			activate_mission_tooltip = SUC_the_war_is_coming
+		}
+	}
+
+	focus = {
+		#扶大厦之将倾
+		id = SUC_make_every_effort_to_save_a_desperate_situation
+		icon = GFX_focus_SUC_make_every_effort_to_save_a_desperate_situation
+		prerequisite = {
+			focus = SUC_turn_the_tide_on_the_fallen
+		}
+		relative_position_id = SUC_turn_the_tide_on_the_fallen
+		available = {
+			power_balance_value = {
+				id = SUC_power_balance
+				value > -0.75
+			}
+		}
+		#allow_branch = {
+		#	has_completed_focus = SUC_turn_the_tide_on_the_fallen
+		#}
+		cost = 4
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			add_trait = {
+				character = SUC_Eiko
+				ideology = succubus_assimilationism
+				trait = the_hero_of_lust_defeat_agreement
+			}
+			add_days_mission_timeout = {
+				mission = SUC_the_war_is_coming
+    			days = 60
+			}
+		}
+	}
+
+	focus = {
+		#阳光下的土地
+		id = SUC_our_place_in_the_sun
+		icon = GFX_focus_SUC_our_place_in_the_sun
+		prerequisite = {
+			focus = SUC_make_every_effort_to_save_a_desperate_situation
+		}
+		mutually_exclusive = {
+			focus = SUC_ally_the_shade
+		}
+		relative_position_id = SUC_make_every_effort_to_save_a_desperate_situation
+		available = {
+			power_balance_value = {
+				id = SUC_power_balance
+				value > -0.5
+			}
+		}
+		cost = 5
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			every_country = {
+				limit = {
+					is_major = yes
+				}
+				add_opinion_modifier = {
+					target = SUC
+					modifier = SUC_sign_succubus_captial_treaty
+				}
+				diplomatic_relation = {
+					country = SUC
+					relation = guarantee
+					active = yes
+				}
+			}
+			add_ideas = succubus_compensate
+			# add_ideas = succubus_captial_treaty_0
+			# custom_effect_tooltip = succubus_captial_treaty_tooltip
+		}
+	}
+
+	focus = {
+		#阴影下的盟约
+		id = SUC_ally_the_shade
+		icon = GFX_focus_SUC_ally_the_shade
+		prerequisite = {
+			focus = SUC_make_every_effort_to_save_a_desperate_situation
+		}
+		mutually_exclusive = {
+			focus = SUC_our_place_in_the_sun
+		}
+		relative_position_id = SUC_make_every_effort_to_save_a_desperate_situation
+		available = {
+			always = no
+		}
+		cost = 3
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		#积极赔偿
+		id = SUC_active_compensation
+		icon = GFX_focus_SUC_active_compensation
+		prerequisite = {
+			focus = SUC_our_place_in_the_sun
+		}
+		relative_position_id = SUC_our_place_in_the_sun
+		available = {
+		}
+		cost = 1
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = succubus_war_reparations_out
+			every_country = {
+				limit = {
+					is_major = yes
+				}
+				add_ideas = succubus_war_reparations_in
+			}
+			add_power_balance_value = {
+				id = SUC_power_balance
+				value = 0.1
+			}
+		}
+	}
+
+	focus = {
+		#魅魔友好宣传
+		id = SUC_friendly_publicity
+		icon = GFX_focus_SUC_friendly_publicity
+		prerequisite = {
+			focus = SUC_active_compensation
+		}
+		relative_position_id = SUC_active_compensation
+		available = {
+		}
+		cost = 3
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			add_power_balance_value = {
+				id = SUC_power_balance
+				value = 0.05
+			}
+			add_ideas = succubus_secret_army_0
+		}
+	}
+
+	focus = {
+		#重启同化仪式
+		id = SUC_restart_succubus_assimilation
+		icon = GFX_focus_SUC_restart_succubus_assimilation
+		prerequisite = {
+			focus = SUC_friendly_publicity
+		}
+		relative_position_id = SUC_friendly_publicity
+		available = {
+			any_owned_state = {
+				NOT = {
+					is_core_of = SUC
+				}
+			}
+		}
+		bypass = {
+			all_owned_state = {
+				is_core_of = SUC
+			}
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					NOT = {
+						is_core_of = SUC
+					}
+				}
+				add_core_of = SUC
+			}
+			add_power_balance_value = {
+				id = SUC_power_balance
+				value = -0.1
+			}
+		}
+	}
+
+	focus = {
+		#宣布非军事化
+		id = SUC_declare_demilitarization
+		icon = GFX_focus_SUC_declare_demilitarization
+		prerequisite = {
+			focus = SUC_active_compensation
+		}
+		relative_position_id = SUC_active_compensation
+		available = {
+		}
+		cost = 2
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			# swap_ideas = {
+			# 	remove_idea = succubus_captial_treaty_0
+			# 	add_idea = succubus_captial_treaty_1
+			# }
+			# custom_effect_tooltip = SUC_army_restrictions_mobilization_law
+			every_owned_state = {
+				limit = {
+					arms_factory > 0
+				}
+				remove_building = {
+					type = arms_factory
+					level = 1
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			add_power_balance_value = {
+				id = SUC_power_balance
+				value = 0.05
+			}
+			# set_country_flag = SUC_can_solve_army_problems_flag
+			# custom_effect_tooltip = SUC_declare_demilitarization_tooltip
+		}
+	}
+
+	focus = {
+		#大力发展第三产业
+		id = SUC_develop_the_tertiary_industry
+		icon = GFX_focus_SUC_develop_the_tertiary_industry
+		prerequisite = {
+			focus = SUC_declare_demilitarization
+		}
+		relative_position_id = SUC_declare_demilitarization
+		available = {
+		}
+		cost = 4
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_war_reparations_out
+				add_idea = succubus_war_reparations_outer
+			}
+			add_power_balance_value = {
+				id = SUC_power_balance
+				value = 0.05
+			}
+			# swap_ideas = {
+			# 	remove_idea = succubus_captial_treaty_1
+			# 	add_idea = succubus_captial_treaty_2
+			# }
+			# set_country_flag = SUC_can_solve_industry_problems_flag
+			# custom_effect_tooltip = SUC_develop_the_tertiary_industry_tooltip
+		}
+	}
+	focus = {
+		#成立魅魔精液委员会
+		id = SUC_establish_succubus_sex_committee
+		icon = GFX_focus_SUC_establish_succubus_sex_committee
+		prerequisite = {
+			focus = SUC_develop_the_tertiary_industry
+		}
+		prerequisite = {
+			focus = SUC_restart_succubus_assimilation
+		}
+		relative_position_id = SUC_develop_the_tertiary_industry
+		available = {
+		}
+		cost = 5
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			set_cosmetic_tag = SUC_committee
+			add_country_leader_role = {
+				character = SUC_succubus_sex_committee
+				promote_leader = yes
+				country_leader = {
+					ideology = succubus_company
+					# expire = "1965.1.1"
+					traits = {
+						succubus_national_company
+						# succubus_collectivized_society
+						sex_poor_solve_mechanism
+					}
+				}
+			}
+			set_rule = {
+				can_puppet = yes
+			}
+			hidden_effect = {
+				set_party_name = {
+					ideology = succubus_system
+					name = SUC_succubus_system_company_party
+					long_name = SUC_succubus_system_company_party_long
+				}
+				
+				# set_power_balance = {
+				# 	id = SUC_power_balance
+				# 	set_value = -0.75
+				# 	left_side = SUC_negative_income_side
+				# 	right_side = SUC_positive_income_side
+				# }
+			}
+		}
+	}
+	
+	focus = {
+		#您的安全由魅魔守护
+		id = SUC_safty_guarded_by_succubus
+		icon = GFX_focus_SUC_safty_guarded_by_succubus
+		prerequisite = {
+			focus = SUC_establish_succubus_sex_committee
+		}
+		relative_position_id = SUC_establish_succubus_sex_committee
+		available = {
+		}
+		cost = 5
+		x = -6
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			SUC_get_succubus_company_equipment = yes
+			custom_effect_tooltip = SUC_ask_ai_buy_equipment_more_tooltip
+		}
+	}
+
+	focus = {
+		#成立魅魔安保部
+		id = SUC_establishment_of_succubus_security_department
+		icon = GFX_focus_SUC_establishment_of_succubus_security_department
+		prerequisite = {
+			focus = SUC_safty_guarded_by_succubus
+		}
+		relative_position_id = SUC_safty_guarded_by_succubus
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			add_corps_commander_role = {
+				character = SUC_Security_General_1
+				skill = 2
+				# id = 233601
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 4
+				logistics_skill = 3
+				traits = {
+					succubus_security_commander trait_reckless organizer commando naval_invader
+				}
+				desc = SUC_Security_General_1_meridrya_desc
+			}
+			
+			add_corps_commander_role = {
+				character = SUC_Security_General_2
+				skill = 2
+				# id = 233601
+				attack_skill = 4
+				defense_skill = 4
+				planning_skill = 2
+				logistics_skill = 3
+				traits = {
+					succubus_security_commander infantry_leader panzer_leader combined_arms_expert
+				}
+				desc = SUC_Security_General_2_iphisith_desc
+			}
+			
+			add_corps_commander_role = {
+				character = SUC_Security_General_3
+				skill = 2
+				# id = 233601
+				attack_skill = 2
+				defense_skill = 4
+				planning_skill = 3
+				logistics_skill = 4
+				traits = {
+					succubus_security_commander infantry_leader trait_engineer ambusher
+				}
+				desc = SUC_Security_General_3_lilinsea_desc
+			}
+			
+			add_corps_commander_role = {
+				character = SUC_Security_General_4
+				skill = 2
+				# id = 233601
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 5
+				logistics_skill = 2
+				traits = {
+					succubus_security_commander trickster commando skirmisher
+				}
+				desc = SUC_Security_General_4_uhrorin_desc
+			}
+			set_technology = {
+				succubus_infantry_0_tech = 1
+			}
+			unlock_decision_tooltip = SUC_form_the_security_army
+			hidden_effect = {
+				division_template = {
+					name = "魅魔安保部队"
+					division_names_group = SUC_GAR_01
+					regiments = {
+						succubus_infantry = {
+							x = 0
+							y = 0
+						}
+						succubus_infantry = {
+							x = 0
+							y = 1
+						}
+						succubus_infantry = {
+							x = 0
+							y = 2
+						}
+						succubus_infantry = {
+							x = 1
+							y = 0
+						}
+						succubus_infantry = {
+							x = 1
+							y = 1
+						}
+						succubus_infantry = {
+							x = 1
+							y = 2
+						}
+					}
+					support = {
+						succubus_squeezer = {
+							x = 0
+							y = 0
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		# 魅魔安保法案
+		id = SUC_succubus_security_act
+		icon = GFX_focus_SUC_succubus_security_act
+		prerequisite = {
+			focus = SUC_establishment_of_succubus_security_department
+		}
+		relative_position_id = SUC_establishment_of_succubus_security_department
+		available = {
+		}
+		cost = 5
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			set_technology = {
+				succubus_infantry_1_tech = 1
+			}
+		}
+	}
+	focus = {
+		# 成立魅魔自慰队
+		id = SUC_establishment_of_succubus_masturbation
+		icon = GFX_focus_SUC_establishment_of_succubus_masturbation
+		prerequisite = {
+			focus = SUC_succubus_security_act
+		}
+		relative_position_id = SUC_succubus_security_act
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = establishment_of_succubus_masturbation_0
+		}
+	}
+	focus = {
+		#为了顾客的安全！
+		id = SUC_for_the_safty_of_customers
+		icon = GFX_focus_SUC_for_the_safty_of_customers
+		prerequisite = {
+			focus = SUC_establishment_of_succubus_masturbation
+		}
+		relative_position_id = SUC_establishment_of_succubus_masturbation
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = establishment_of_succubus_masturbation_0
+				add_idea = establishment_of_succubus_masturbation_1
+			}
+		}
+	}
+	focus = {
+		#重 整 军 备
+		id = SUC_rearmament_and_rearmament
+		icon = GFX_focus_SUC_rearmament_and_rearmament
+		prerequisite = {
+			focus = SUC_for_the_safty_of_customers
+		}
+		relative_position_id = SUC_for_the_safty_of_customers
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = establishment_of_succubus_masturbation_1
+				add_idea = establishment_of_succubus_masturbation_2
+			}
+		}
+	}
+	focus = {
+		#放眼国际安保
+		id = SUC_start_international_security
+		icon = GFX_focus_SUC_start_international_security
+		prerequisite = {
+			focus = SUC_establishment_of_succubus_security_department
+		}
+		relative_position_id = SUC_establishment_of_succubus_security_department
+		available = {
+		}
+		cost = 5
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = succubus_international_security_0
+		}
+	}
+	focus = {
+		#魅魔外派服务
+		id = SUC_succubus_assignment_service
+		icon = GFX_focus_SUC_succubus_assignment_service
+		prerequisite = {
+			focus = SUC_start_international_security
+		}
+		relative_position_id = SUC_start_international_security
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_international_security_0
+				add_idea = succubus_international_security_1
+			}
+		}
+	}
+	focus = {
+		#VIP 私人魅魔服务
+		id = SUC_VIP_private_bodyguard
+		icon = GFX_focus_SUC_VIP_private_bodyguard
+		prerequisite = {
+			focus = SUC_succubus_assignment_service
+		}
+		relative_position_id = SUC_succubus_assignment_service
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_international_security_1
+				add_idea = succubus_international_security_2
+			}
+
+			every_other_country = {
+				add_country_leader_trait = love_with_succubus
+			}
+		}
+	}
+	focus = {
+		#魅魔特别性动队
+		id = SUC_succubus_special_sex_team
+		icon = GFX_focus_SUC_succubus_special_sex_team
+		prerequisite = {
+			focus = SUC_VIP_private_bodyguard
+		}
+		mutually_exclusive = {
+			focus = SUC_special_military_services
+		}
+		relative_position_id = SUC_VIP_private_bodyguard
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_international_security_2
+				add_idea = succubus_international_security_3
+			}
+		}
+	}
+	focus = {
+		#开门！涩涩服务！
+		id = SUC_succubus_open_the_door
+		icon = GFX_focus_SUC_succubus_open_the_door
+		prerequisite = {
+			focus = SUC_rearmament_and_rearmament
+		}
+		prerequisite = {
+			focus = SUC_special_military_services
+			focus = SUC_succubus_special_sex_team
+		}
+		relative_position_id = SUC_rearmament_and_rearmament
+		available = {
+		}
+		cost = 5
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = SUC_succubus_open_the_door_tooltip
+			# IF = {
+			# 	limit = {
+			# 		has_idea = succubus_captial_treaty_2
+			# 	}
+
+			# 	swap_ideas = {
+			# 		remove_idea = succubus_captial_treaty_2
+			# 		add_idea = succubus_captial_treaty_3
+			# 	}
+			# }
+			# ELSE = {
+			# 	add_political_power = 150
+			# }
+		}
+	}
+	focus = {
+		#时间就是金钱
+		id = SUC_time_is_money
+		icon = GFX_focus_SUC_time_is_money
+		prerequisite = {
+			focus = SUC_succubus_open_the_door
+		}
+		relative_position_id = SUC_succubus_open_the_door
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = SUC_time_is_money_tooltip
+			add_ideas = succubus_time_is_money
+		}
+	}
+	focus = {
+		#您的想法由魅魔实现
+		id = SUC_thoughts_realized_by_succubus
+		icon = GFX_focus_SUC_thoughts_realized_by_succubus
+
+		prerequisite = {
+			focus = SUC_establish_succubus_sex_committee
+		}
+		relative_position_id = SUC_establish_succubus_sex_committee
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			SUC_get_succubus_company_equipment = yes
+			mio:SUC_lust_company_organization = {
+				complete_mio_trait = SUC_company_mio_trait_learn_common_position
+			}
+			custom_effect_tooltip = SUC_ask_ai_buy_equipment_more_tooltip
+		}
+	}
+	focus = {
+		#多人运动？欢迎！
+		id = SUC_group_sex_welcome
+		icon = GFX_focus_SUC_group_sex_welcome
+		prerequisite = {
+			focus = SUC_thoughts_realized_by_succubus
+		}
+		relative_position_id = SUC_thoughts_realized_by_succubus
+		available = {
+		}
+		cost = 3
+		x = -2
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_impart_sex_play
+			}
+		}
+	}
+	focus = {
+		#公共巡演，魅魔狂欢！
+		id = SUC_public_tour
+		icon = GFX_focus_SUC_public_tour
+		prerequisite = {
+			focus = SUC_group_sex_welcome
+		}
+		relative_position_id = SUC_group_sex_welcome
+		available = {
+		}
+		cost = 3
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = SUC_serve_the_people
+			set_country_flag = SUC_serve_the_people_flag
+		}
+	}
+	focus = {
+		#政要会议，免费服务~
+		id = SUC_meeting_of_political_leaders
+		icon = GFX_focus_SUC_meeting_of_political_leaders
+		prerequisite = {
+			focus = SUC_public_tour
+		}
+		relative_position_id = SUC_public_tour
+		available = {
+		}
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = SUC_serve_the_leader
+			set_country_flag = SUC_serve_the_leader_flag
+		}
+	}
+	focus = {
+		#军队？不涩涩难道要打架嘛~
+		id = SUC_army_need_lust
+		icon = GFX_focus_SUC_army_need_lust
+		prerequisite = {
+			focus = SUC_meeting_of_political_leaders
+		}
+		relative_position_id = SUC_meeting_of_political_leaders
+		available = {
+		}
+		cost = 4
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = SUC_serve_the_army
+			set_country_flag = SUC_serve_the_army_flag
+		}
+	}
+	focus = {
+		#魅魔的特~殊~军事服务哦~
+		id = SUC_special_military_services
+		icon = GFX_focus_SUC_special_military_services
+		prerequisite = {
+			focus = SUC_army_need_lust
+		}
+		mutually_exclusive = {
+			focus = SUC_succubus_special_sex_team
+		}
+		relative_position_id = SUC_army_need_lust
+		available = {
+			has_completed_focus = SUC_establishment_of_succubus_security_department
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_tooltip = SUC_serve_the_country
+			set_country_flag = SUC_serve_the_country_flag
+		}
+	}
+	focus = {
+		#特殊要求？欢迎！
+		id = SUC_special_service_welcome
+		icon = GFX_focus_SUC_special_service_welcome
+		prerequisite = {
+			focus = SUC_thoughts_realized_by_succubus
+		}
+		relative_position_id = SUC_thoughts_realized_by_succubus
+		available = {
+		}
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_every_part_sex_play
+			}
+		}
+	}
+	focus = {
+		#是的！来开 party 吧！
+		id = SUC_the_lust_party
+		icon = GFX_focus_SUC_the_lust_party
+		prerequisite = {
+			focus = SUC_group_sex_welcome
+		}
+		prerequisite = {
+			focus = SUC_special_service_welcome
+		}
+		relative_position_id = SUC_special_service_welcome
+		available = {
+		}
+		cost = 2
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_size = 1
+			}
+		}
+	}
+	focus = {
+		#跳蛋，按摩棒，小皮鞭...喜欢么~
+		id = SUC_lovely_small_toys
+		icon = GFX_focus_SUC_lovely_small_toys
+		prerequisite = {
+			focus = SUC_the_lust_party
+		}
+		relative_position_id = SUC_the_lust_party
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_sex_toys_play
+			}
+		}
+	}
+	focus = {
+		#想被捆绑？想被鞭笞？真奇怪呢
+		id = SUC_want_to_be_M
+		icon = GFX_focus_SUC_want_to_be_M
+		prerequisite = {
+			focus = SUC_lovely_small_toys
+		}
+		relative_position_id = SUC_lovely_small_toys
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_SM_play
+			}
+		}
+	}
+	focus = {
+		#主人...请尽情玩弄魅魔狗狗吧
+		id = SUC_want_to_be_S
+		icon = GFX_focus_SUC_want_to_be_S
+		prerequisite = {
+			focus = SUC_want_to_be_M
+		}
+		relative_position_id = SUC_want_to_be_M
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_abject_play
+			}
+		}
+	}
+	focus = {
+		#不！我们没有铜矿！
+		id = SUC_no_we_dont_have_kids
+		icon = GFX_focus_SUC_no_we_dont_have_kids
+		prerequisite = {
+			focus = SUC_special_service_welcome
+		}
+		prerequisite = {
+			focus = SUC_homosexuality_bus_welcome
+		}
+		relative_position_id = SUC_special_service_welcome
+		available = {
+		}
+		cost = 2
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_breast_large
+			}
+		}
+	}
+	focus = {
+		#萝莉，年已二九
+		id = SUC_lolita_has_over_eighteen
+		icon = GFX_focus_SUC_lolita_has_over_eighteen
+		prerequisite = {
+			focus = SUC_no_we_dont_have_kids
+		}
+		relative_position_id = SUC_no_we_dont_have_kids
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 500
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_breast_little
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_breast_both
+			}
+		}
+	}
+	focus = {
+		#这里是窑子，不是教堂！
+		id = SUC_this_is_not_church
+		icon = GFX_focus_SUC_this_is_not_church
+		prerequisite = {
+			focus = SUC_lolita_has_over_eighteen
+		}
+		relative_position_id = SUC_lolita_has_over_eighteen
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_ass
+			}
+		}
+	}
+	focus = {
+		#伪娘魅魔？当然！
+		id = SUC_cross_dresser_of_course
+		icon = GFX_focus_SUC_cross_dresser_of_course
+		prerequisite = {
+			focus = SUC_this_is_not_church
+		}
+		relative_position_id = SUC_this_is_not_church
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_mouse
+			}
+		}
+	}
+	focus = {
+		#想开同车？欢迎！
+		id = SUC_homosexuality_bus_welcome
+		icon = GFX_focus_SUC_homosexuality_bus_welcome
+		prerequisite = {
+			focus = SUC_thoughts_realized_by_succubus
+		}
+		relative_position_id = SUC_thoughts_realized_by_succubus
+		available = {
+		}
+		cost = 2
+		x = 2
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				add_mio_size = 1
+			}
+		}
+	}
+	focus = {
+		#百合无限好~
+		id = SUC_lily_is_great
+		icon = GFX_focus_SUC_lily_is_great
+		prerequisite = {
+			focus = SUC_homosexuality_bus_welcome
+		}
+		relative_position_id = SUC_homosexuality_bus_welcome
+		available = {
+		}
+		cost = 2
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_six_nine_position
+			}
+		}
+	}
+	focus = {
+		#扶她？真是奇怪的要求~
+		id = SUC_futa_thats_strange
+		icon = GFX_focus_SUC_futa_thats_strange
+		prerequisite = {
+			focus = SUC_lily_is_great
+		}
+		relative_position_id = SUC_lily_is_great
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_back_girl_ontop_position
+			}
+		}
+	}
+	focus = {
+		#即使是罪犯~也能成为优秀的 RBQ 呢~
+		id = SUC_everyone_can_be_RBQ
+		icon = GFX_focus_SUC_everyone_can_be_RBQ
+		prerequisite = {
+			focus = SUC_futa_thats_strange
+		}
+		relative_position_id = SUC_futa_thats_strange
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_girl_ontop_position
+			}
+		}
+	}
+	focus = {
+		#加速！加速！加速！
+		id = SUC_speed_up_speed_up
+		icon = GFX_focus_SUC_speed_up_speed_up
+		prerequisite = {
+			focus = SUC_everyone_can_be_RBQ
+		}
+		relative_position_id = SUC_everyone_can_be_RBQ
+		available = {
+		}
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			mio:SUC_lust_company_organization = {
+				add_mio_funds = 1000
+				unlock_mio_trait_tooltip = SUC_company_mio_trait_learn_back_position
+			}
+		}
+	}
+	focus = {
+		# 顾客就是上帝
+		id = SUC_customers_are_God
+		icon = GFX_focus_SUC_customers_are_God
+		prerequisite = {
+			focus = SUC_want_to_be_S
+			focus = SUC_cross_dresser_of_course
+			focus = SUC_speed_up_speed_up
+		}
+		prerequisite = {
+			focus = SUC_succubus_special_sex_team
+			focus = SUC_special_military_services
+		}
+		relative_position_id = SUC_special_service_welcome
+		available = {
+			# custom_trigger_tooltip = {
+			# 	SUC_has_enough_brothel = yes
+			# 	tooltip = SUC_has_enough_brothel_tooltip
+			# }
+			mio:SUC_lust_company_organization = {
+				has_mio_size > 11
+			}
+		}
+		cost = 5
+		x = 0
+		y = 6
+		available_if_capitulated = yes
+		completion_reward = {
+			# swap_ruler_traits = {
+			# 	remove = succubus_national_company
+			# 	add = succubus_collectivized_society
+			# }
+			custom_effect_tooltip = SUC_ask_ai_buy_equipment_most_tooltip
+			IF = {
+				limit = {
+					NOT = {
+						has_completed_focus = SUC_succubus_special_sex_team
+					}
+				}
+				complete_national_focus = SUC_succubus_special_sex_team
+			}
+			IF = {
+				limit = {
+					NOT = {
+						has_completed_focus = SUC_special_military_services
+					}
+				}
+				complete_national_focus = SUC_special_military_services
+			}
+		}
+	}
+	focus = {
+		#您的欲望由魅魔来处理
+		id = SUC_lust_handled_by_succubus
+		icon = GFX_focus_SUC_lust_handled_by_succubus
+		prerequisite = {
+			focus = SUC_establish_succubus_sex_committee
+		}
+		relative_position_id = SUC_establish_succubus_sex_committee
+		available = {
+		}
+		cost = 3
+		x = 6
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			SUC_get_succubus_company_equipment = yes
+			custom_effect_tooltip = SUC_ask_ai_buy_equipment_more_tooltip
+		}
+	}
+	focus = {
+		#魅魔欲望条约
+		id = SUC_succubus_lust_treaty
+		icon = GFX_focus_SUC_succubus_lust_treaty
+		prerequisite = {
+			focus = SUC_lust_handled_by_succubus
+		}
+		relative_position_id = SUC_lust_handled_by_succubus
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 90
+			set_rule = {
+				can_access_market = yes
+			}
+			# custom_effect_tooltip = SUC_succubus_lust_treaty_tooltip
+
+			# random_country = {
+			# 	limit = {
+			# 		is_major = no
+			# 	}
+
+			# 	SUC_expand_succubus_company = yes
+			# }
+		}
+	}
+	focus = {
+		#确立精液委员会地位
+		id = SUC_establish_the_status_of_the_committee
+		icon = GFX_focus_SUC_establish_the_status_of_the_committee
+		prerequisite = {
+			focus = SUC_succubus_lust_treaty
+		}
+		relative_position_id = SUC_succubus_lust_treaty
+		available = {
+		}
+		cost = 5
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ruler_traits = {
+				remove = sex_poor_solve_mechanism
+				add = sex_solve_mechanism
+			}
+		}
+	}
+	focus = {
+		#融一国为一体
+		id = SUC_a_country_a_company
+		icon = GFX_focus_SUC_a_country_a_company
+		prerequisite = {
+			focus = SUC_establish_the_status_of_the_committee
+		}
+		relative_position_id = SUC_establish_the_status_of_the_committee
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			# add_ideas = succubus_international_company_0
+			swap_ruler_traits = {
+				remove = succubus_national_company
+				add = succubus_collectivized_society
+			}
+		}
+	}
+	focus = {
+		#国际性交易公司
+		id = SUC_truly_international_company
+		icon = GFX_focus_SUC_truly_international_company
+		prerequisite = {
+			focus = SUC_a_country_a_company
+		}
+		relative_position_id = SUC_a_country_a_company
+		available = {
+		}
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			# swap_ideas = {
+			# 	remove_idea = succubus_international_company_0
+			# 	add_idea = succubus_international_company_1
+			# }
+			# custom_effect_tooltip = succubus_international_company_tooltip
+			swap_ideas = {
+				remove_idea = succubus_compensate
+				add_idea = succubus_open
+			}
+		}
+	}
+	focus = {
+		#放眼国际市场
+		id = SUC_international_sex_market
+		icon = GFX_focus_SUC_international_sex_market
+		prerequisite = {
+			focus = SUC_succubus_lust_treaty
+		}
+		relative_position_id = SUC_succubus_lust_treaty
+		available = {
+		}
+		cost = 3
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = succubus_international_sex_market_0
+			every_other_country = {
+				add_opinion_modifier = {
+					target = SUC
+					modifier = SUC_relation_succubus_company
+				}
+			}
+		}
+	}
+	focus = {
+		#散布色情小广告
+		id = SUC_spread_pornographic_advertisements
+		icon = GFX_focus_SUC_spread_pornographic_advertisements
+		prerequisite = {
+			focus = SUC_international_sex_market
+		}
+		relative_position_id = SUC_international_sex_market
+		available = {
+		}
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			# unlock_decision_tooltip = SUC_start_advertise
+			swap_ideas = {
+				remove_idea = succubus_international_sex_market_0
+				add_idea = succubus_international_sex_market_1
+			}
+			every_other_country = {
+				add_opinion_modifier = {
+					target = SUC
+					modifier = SUC_relation_succubus_advertisement
+				}
+			}
+		}
+	}
+	focus = {
+		#我认为艾可是世界的尤物，每个人都应该透一发
+		id = SUC_everything_belongs_to_eiko
+		icon = GFX_focus_SUC_everything_belongs_to_eiko
+		prerequisite = {
+			focus = SUC_spread_pornographic_advertisements
+		}
+		relative_position_id = SUC_spread_pornographic_advertisements
+		available = {
+			any_country = {
+				has_opinion = {
+					target = SUC
+					value > 24
+				}
+			}
+		}
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_international_sex_market_1
+				add_idea = succubus_international_sex_market_2
+			}
+			every_other_country = {
+				add_opinion_modifier = {
+					target = SUC
+					modifier = SUC_relation_love_with_eiko
+				}
+			}
+
+			# custom_effect_tooltip = SUC_everything_belongs_to_eiko_tooltip
+
+			# every_other_country = {
+			# 	limit = {
+			# 		has_opinion = {
+			# 			target = SUC
+			# 			value > 24
+			# 		}
+			# 	}
+
+			# 	add_country_leader_trait = love_with_eiko
+			# }
+		}
+	}
+	focus = {
+		#开放欲望口岸
+		id = SUC_open_lust_port
+		icon = GFX_focus_SUC_open_lust_port
+		prerequisite = {
+			focus = SUC_truly_international_company
+		}
+		prerequisite = {
+			focus = SUC_everything_belongs_to_eiko
+		}
+		relative_position_id = SUC_everything_belongs_to_eiko
+		available = {
+			# custom_trigger_tooltip = {
+			# 	any_country = {
+			# 		has_country_leader_with_trait = love_with_eiko
+			# 	}
+			# 	tooltip = has_love_with_eiko_trait_tooltip
+			# }
+		}
+		cost = 5
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = succubus_lust_port_0
+		}
+	}
+	focus = {
+		#欲望免签协定
+		id = SUC_lust_visa_free_agreement
+		icon = GFX_focus_SUC_lust_visa_free_agreement
+		prerequisite = {
+			focus = SUC_open_lust_port
+		}
+		relative_position_id = SUC_open_lust_port
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_lust_port_0
+				add_idea = succubus_lust_port_1
+			}
+		}
+	}
+	focus = {
+		#欲望就是生命
+		id = SUC_lust_is_lives
+		icon = GFX_focus_SUC_lust_is_lives
+		prerequisite = {
+			focus = SUC_lust_visa_free_agreement
+		}
+		relative_position_id = SUC_lust_visa_free_agreement
+		available = {
+			any_other_country = {
+				has_opinion = {
+					target = SUC
+					value > 49
+				}
+			}
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			effect_tooltip = {
+				every_other_country = {
+					add_ideas = succubus_company_0
+				}
+			}
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						has_opinion = {
+							target = SUC
+							value > 49
+						}
+					}
+					IF = {
+						limit = {
+							is_major = yes
+						}
+						add_ideas = succubus_company_0
+					}
+					ELSE = {
+						add_ideas = succubus_company_1
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#维持现状
+		id = SUC_main_the_status_quo
+		icon = GFX_focus_SUC_main_the_status_quo
+		prerequisite = {
+			focus = SUC_time_is_money
+		}
+		prerequisite = {
+			focus = SUC_customers_are_God
+		}
+		prerequisite = {
+			focus = SUC_lust_is_lives
+		}
+		mutually_exclusive = {
+			focus = SUC_rebuild_succubus_empire
+		}
+		relative_position_id = SUC_customers_are_God
+		available = {
+			power_balance_value = {
+				id = SUC_power_balance
+				value > 0.999
+			}
+		}
+		cost = 5
+		x = -2
+		y = 2
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = succubus_company_eiko_0
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						is_puppet_of = SUC
+					}
+					add_ideas = succubus_company_eiko_0
+				}
+			}
+
+			set_country_flag = SUC_control_the_country_flag
+			unlock_decision_tooltip = SUC_control_the_country
+		}
+	}
+	focus = {
+		#开辟全球欲望市场
+		id = SUC_the_global_market
+		icon = GFX_focus_SUC_the_global_market
+		prerequisite = {
+			focus = SUC_main_the_status_quo
+		}
+		relative_position_id = SUC_main_the_status_quo
+		available = {
+			all_other_country = {
+				OR = {
+					is_major = no
+					is_puppet_of = SUC
+				}
+				# limit = {
+				# 	is_major = yes
+				# }
+			}
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_company_eiko_0
+				add_idea = succubus_company_eiko_1
+			}
+
+			every_other_country = {
+				SUC = {
+					set_autonomy = {
+						target = PREV
+						autonomy_state = autonomy_succubus_company_country
+					}
+				}
+			}
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						is_puppet_of = SUC
+					}
+					swap_ideas = {
+						remove_idea = succubus_company_eiko_0
+						add_idea = succubus_company_eiko_1
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		#重建魅魔帝国
+		id = SUC_rebuild_succubus_empire
+		icon = GFX_focus_SUC_rebuild_succubus_empire
+		prerequisite = {
+			focus = SUC_time_is_money
+		}
+		prerequisite = {
+			focus = SUC_customers_are_God
+		}
+		prerequisite = {
+			focus = SUC_lust_is_lives
+		}
+		mutually_exclusive = {
+			focus = SUC_main_the_status_quo
+		}
+		relative_position_id = SUC_customers_are_God
+		available = {
+			has_army_manpower = {
+				size > 999999
+			}
+		}
+		cost = 5
+		x = 2
+		y = 2
+		available_if_capitulated = yes
+		completion_reward = {
+			set_cosmetic_tag = SUC
+			add_stability = 1
+			add_war_support = 1
+			set_rule = {
+				can_puppet = no
+			}
+		}
+	}
+	focus = {
+		#权力重回艾可
+		id = SUC_power_belongs_to_eiko
+		icon = GFX_focus_SUC_power_belongs_to_eiko
+		prerequisite = {
+			focus = SUC_rebuild_succubus_empire
+		}
+		relative_position_id = SUC_rebuild_succubus_empire
+		available = {
+
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			hidden_effect = {
+				remove_country_leader_role = {
+					character = SUC_Eiko
+					ideology = succubus_assimilationism
+				}
+			}
+
+			add_country_leader_role = {
+				character = SUC_Eiko
+				promote_leader = yes
+				country_leader = {
+					desc = SUC_Eiko_desc
+					ideology = succubus_assimilationism
+					traits = {
+						little_succubus
+						the_hero_of_lust_defeat_agreement
+						the_hero_of_lust_winer_agreement
+						succubus_national_company
+						sex_perfect_solve_mechanism
+					}
+				}
+			}
+			hidden_effect = {
+				set_party_name = {
+					ideology = succubus_system
+					name = SUC_succubus_system_eiko_party
+					long_name = SUC_succubus_system_eiko_party_long
+				}
+			}
+		}
+	}
+	focus = {
+		#同化全世界
+		id = SUC_assimilate_the_world
+		icon = GFX_focus_SUC_assimilate_the_world
+		prerequisite = {
+			focus = SUC_power_belongs_to_eiko
+		}
+		relative_position_id = SUC_power_belongs_to_eiko
+		available = {
+
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		completion_reward = {
+			every_state = {
+				limit = {
+					NOT = {
+						is_core_of = SUC
+					}
+				}
+				add_core_of = SUC
+			}
+			
+			every_other_country = {
+				limit = {
+					NOT = {
+						is_puppet_of = SUC
+					}
+				}
+				PREV = {
+					create_wargoal = {
+						target = PREV
+						type = annex_everything
+					}
+				}
+			}
+		}
+	}
+	#这里是海军线
+	focus = {
+		#唤醒深海欲望
+		id = SUC_call_sea_lust
+		icon = GFX_focus_SUC_call_sea_lust
+		available = {
+			has_completed_focus = SUC_rebuild_army
+			any_owned_state = {
+				is_controlled_by = SUC
+				is_coastal = yes
+			}
+		}
+		cost = 3
+		x = 83
+		y = 0
+		offset = {
+			x = -25
+			y = 0
+			trigger = {
+				OR = {
+					has_completed_focus = SUC_ellie_seize_power
+					has_completed_focus = SUC_invasion_of_neighbours
+					has_completed_focus = SUC_rebuild_empire
+				}
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			navy_experience = 50
+			add_ideas = succubus_navy_0
+			#country_event = {
+			#	id = event_succubus.456
+			#}
+
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = SUC_lust_naval_organization_tt
+				every_military_industrial_organization = {
+					limit = {
+							is_military_industrial_organization = SUC_lust_naval_organization
+					}
+					complete_mio_trait = SUC_Lust_mio_trait_succubus_navy_basic_design
+				}
+			}
+			
+		}
+	}
+	focus = {
+		#培养触手
+		id = SUC_train_tentacles
+		icon = GFX_focus_SUC_train_tentacles
+		prerequisite = {
+			focus = SUC_call_sea_lust
+		}
+		relative_position_id = SUC_call_sea_lust
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			#country_event = {
+			#    id = event_succubus.457
+			#}
+			add_ideas = ocean_tentacle_0
+			add_naval_commander_role = {
+			character = SUC_Zarinlisa
+			skill = 5
+			attack_skill = 6
+			defense_skill = 6
+			maneuvering_skill = 4
+			coordination_skill = 5
+			traits={ tentacle_navy_leader tentaclefy_suc_navy_leader blockade_runner mine_layer seawolf }
+			desc = SUC_Zarinlisa_Navy_desc
+			}
+		}
+	}
+	focus = {
+		#改造海军魅魔
+		id = SUC_naval_succubus
+		icon = GFX_focus_SUC_naval_succubus
+		prerequisite = {
+			focus = SUC_call_sea_lust
+		}
+		relative_position_id = SUC_call_sea_lust
+		cost = 2
+		x = 2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_navy_0
+				add_idea = succubus_navy_1
+			}
+		}
+	}
+	focus = {
+		#来自深海的知识
+		id = SUC_knowledge_from_ocean
+		icon = GFX_focus_SUC_knowledge_from_ocean
+		prerequisite = {
+			focus = SUC_call_sea_lust
+		}
+		relative_position_id = SUC_call_sea_lust
+		cost = 2
+		x = -2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+				random_owned_controlled_state = {
+					limit = {
+						can_construct_building = naval_facility
+					}
+					construct_building_in_random_province = {
+						naval_facility = 1
+					}
+				}
+			add_breakthrough_progress = {
+				specialization = specialization_naval
+				value = 5
+			}
+			add_doctrine_cost_reduction = {
+				name = naval_doc_bonus
+				cost_reduction = 0.5
+				uses = 5
+				category = naval_doctrine
+			}
+		}
+	}
+	focus = {
+		#触手造船厂
+		id = SUC_tentacles_shipyard
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = {
+			focus = SUC_knowledge_from_ocean
+		}
+		prerequisite = {
+			focus = SUC_train_tentacles
+		}
+		prerequisite = {
+			focus = SUC_naval_succubus
+		}
+		relative_position_id = SUC_train_tentacles
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = dockyard
+					level = 5
+					instant_build = yes
+				}
+			}
+			swap_ideas = {
+				remove_idea = ocean_tentacle_0
+				add_idea = ocean_tentacle_1
+			}
+		}
+	}
+	focus = {
+		#优化设计
+		id = SUC_ship_optimal_design
+		icon = GFX_focus_SUC_ship_optimal_design
+		prerequisite = {
+			focus = SUC_tentacles_shipyard
+		}
+		relative_position_id = SUC_tentacles_shipyard
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_naval
+				value = 1
+			}
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 1
+				ahead_reduction = 1
+				uses = 4
+				category = naval_equipment
+			}
+			swap_ideas = {
+				remove_idea = ocean_tentacle_1
+				add_idea = ocean_tentacle_2
+			}
+			set_technology = {
+				ship_succubus_optimal_design_tech = 1
+			}
+		}
+	}
+	focus = {
+		#淫欲的狼群
+		id = SUC_tentacles_submarine
+		icon = GFX_goal_SUC_tentacles_submarine
+		prerequisite = {
+			focus = SUC_ship_optimal_design
+		}
+		relative_position_id = SUC_ship_optimal_design
+		cost = 2
+		x = -2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 2
+				uses = 4
+				category = ss_tech
+			}
+			add_ideas = tentacle_submarine
+			add_doctrine_cost_reduction = {
+				name = ti_bonus
+				name = GER_trade_interdiction
+				cost_reduction = 0.5
+				uses = 5
+				category = trade_interdiction_tree
+			}
+			#set_technology = {
+				#ship_lust_submarine_tech = 1
+			#}
+		}
+	}
+	focus = {
+		#绝美的舰队
+		id = SUC_tentacles_aircraft_carrier
+		icon = GFX_goal_SUC_tentacles_aircraft_carrier
+		prerequisite = {
+			focus = SUC_ship_optimal_design
+		}
+		relative_position_id = SUC_ship_optimal_design
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 2
+				uses = 4
+				category = cv_tech
+			}
+			add_ideas = tentacle_carrier
+			add_doctrine_cost_reduction = {
+				name = JAP_carrier_warfare_experiments
+				cost_reduction = 0.5
+				uses = 5
+				category = cat_base_strike
+			}
+			#set_technology = {
+				#ship_lust_aircraft_carrier_tech = 1
+			#}
+		}
+	}
+	focus = {
+		#女皇的骄傲
+		id = SUC_tentacles_battleship
+		icon = GFX_goal_SUC_tentacles_battleship
+		prerequisite = {
+			focus = SUC_ship_optimal_design
+		}
+		relative_position_id = SUC_ship_optimal_design
+		cost = 2
+		x = 2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 2
+				uses = 4
+				category = bb_tech
+			}
+			add_ideas = tentacle_battleship
+			add_doctrine_cost_reduction = {
+				name = ITA_navi_da_battaglia
+				cost_reduction = 0.5
+				uses = 5
+				category = fleet_in_being_tree
+			}
+			#set_technology = {
+				#ship_lust_laser_gunship_tech = 1
+			#}
+		}
+	}
+	focus = {
+		#触手化魅魔
+		id = SUC_tentacles_succubus
+		icon = GFX_focus_SUC_tentacles_succubus
+		prerequisite = {
+			focus = SUC_tentacles_submarine
+			focus = SUC_tentacles_aircraft_carrier
+			focus = SUC_tentacles_battleship
+		}
+		relative_position_id = SUC_tentacles_aircraft_carrier
+		cost = 3
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_navy_1
+				add_idea = succubus_navy_2
+			}
+			custom_effect_tooltip = SUC_add_lust_reserves_factor_5_tip
+			add_naval_commander_role = {
+			character = SUC_Ortyse
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			maneuvering_skill = 2
+			coordination_skill = 3
+			traits={ tentaclefy_suc_navy_leader inshore_fighter ironside superior_tactician }
+			desc = SUC_Ortyse_desc
+			}
+			add_naval_commander_role = {
+			character = SUC_Nessiesh
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 3
+			traits={ tentaclefy_suc_navy_leader arctic_water_expert blockade_runner lancer }
+			desc = SUC_Nessiesh_desc
+			}
+		}
+	}
+	focus = {
+		#触手化人类
+		id = SUC_tentacles_human
+		icon = GFX_focus_SUC_tentacles_human
+		prerequisite = {
+			focus = SUC_tentacles_succubus
+		}
+		relative_position_id = SUC_tentacles_succubus
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_navy_2
+				add_idea = succubus_navy_3
+			}
+			custom_effect_tooltip = SUC_add_lust_reserves_factor_5_tip
+		}
+	}
+	focus = {
+		#触手改造技术
+		id = SUC_tentacles_transform_technology
+		icon = GFX_focus_SUC_tentacles_transform_technology
+		prerequisite = {
+			focus = SUC_tentacles_submarine
+			focus = SUC_tentacles_aircraft_carrier
+			focus = SUC_tentacles_battleship
+		}
+		relative_position_id = SUC_tentacles_aircraft_carrier
+		cost = 3
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ocean_tentacle_2
+				add_idea = ocean_tentacle_3
+			}
+		}
+	}
+	focus = {
+		#全面改造
+		id = SUC_comprehensive_transformation
+		icon = GFX_focus_SUC_comprehensive_transformation
+		prerequisite = {
+			focus = SUC_tentacles_transform_technology
+		}
+		relative_position_id = SUC_tentacles_transform_technology
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ocean_tentacle_3
+				add_idea = ocean_tentacle_4
+			}
+		}
+	}
+	focus = {
+		#海军扩张
+		id = SUC_naval_expansion
+		icon = GFX_goal_generic_build_navy
+		prerequisite = {
+			focus = SUC_tentacles_human
+		}
+		prerequisite = {
+			focus = SUC_comprehensive_transformation
+		}
+		relative_position_id = SUC_tentacles_aircraft_carrier
+		cost = 2
+		x = 0
+		y = 3
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ocean_tentacle_4
+				add_idea = ocean_tentacle_5
+			}
+		}
+	}
+	focus = {
+		#欲望之海
+		id = SUC_ocean_of_lust
+		icon = GFX_focus_SUC_ocean_of_lust
+		prerequisite = {
+			focus = SUC_naval_expansion
+		}
+		relative_position_id = SUC_naval_expansion
+		available = {
+			has_idea = tentacle_submarine
+			has_idea = tentacle_carrier
+			has_idea = tentacle_battleship
+		}
+		cost = 4
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_NAVY_XP}
+		completion_reward = {
+			remove_ideas = tentacle_submarine
+			remove_ideas = tentacle_carrier
+			remove_ideas = tentacle_battleship
+			remove_ideas = succubus_navy_3
+			remove_ideas = ocean_tentacle_5
+			add_ideas = ocean_of_lust
+		}
+	}
+	#这里是空军线
+	focus = {
+		#空军计划
+		id = SUC_air_force_program
+		icon = GFX_focus_SUC_air_force_program
+		available = {
+			has_completed_focus = SUC_rebuild_army
+		}
+		cost = 2
+		x = 93
+		y = 0
+		offset = {
+			x = -25
+			y = 0
+			trigger = {
+				OR = {
+					has_completed_focus = SUC_ellie_seize_power
+					has_completed_focus = SUC_invasion_of_neighbours
+					has_completed_focus = SUC_rebuild_empire
+				}
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			air_experience = 50
+			add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.5
+				uses = 4
+				category = air_doctrine
+			}
+			
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = SUC_lust_aircraft_organization_tt
+				every_military_industrial_organization = {
+					limit = {
+							is_military_industrial_organization = SUC_lust_aircraft_organization
+					}
+					complete_mio_trait = SUC_Lust_mio_trait_succubus_aircraft_planning
+				}
+			}
+
+		}
+	}
+	focus = {
+		#魅魔空军
+		id = SUC_succubus_air_force
+		icon = GFX_focus_SUC_succubus_air_force
+		prerequisite = {
+			focus = SUC_air_force_program
+		}
+		mutually_exclusive = {
+			focus = SUC_mixed_air_force
+			focus = SUC_human_air_force
+		}
+		relative_position_id = SUC_air_force_program
+		available = {
+			NOT = { has_completed_focus = SUC_focus1 }
+		}
+		cost = 2
+		x = -4
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			add_ideas = succubus_air_force_0
+		}
+	}
+	focus = {
+		#适合魅魔的空军设计
+		id = SUC_air_design_for_succubus
+		icon = GFX_focus_SUC_air_design_for_succubus
+		prerequisite = {
+			focus = SUC_succubus_air_force
+		}
+		relative_position_id = SUC_succubus_air_force
+		cost = 3
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 1
+			}
+			add_ideas = succubus_aircraft_0
+		}
+	}
+	focus = {
+		#魅魔飞行经验
+		id = SUC_succubus_fly_experience
+		icon = GFX_focus_SUC_succubus_fly_experience
+		prerequisite = {
+			focus = SUC_air_design_for_succubus
+		}
+		relative_position_id = SUC_air_design_for_succubus
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_aircraft_0
+				add_idea = succubus_aircraft_1
+			}
+		}
+	}
+	focus = {
+		#空中催情气体
+		id = SUC_lust_gas_in_air
+		icon = GFX_focus_SUC_lust_gas_in_air
+		prerequisite = {
+			focus = SUC_succubus_air_force
+		}
+		relative_position_id = SUC_succubus_air_force
+		cost = 3
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_air_force_0
+				add_idea = succubus_air_force_1
+			}
+		}
+	}
+	focus = {
+		#控制敌方驾驶员
+		id = SUC_control_enemy_pilot
+		icon = GFX_focus_SUC_control_enemy_pilot
+		prerequisite = {
+			focus = SUC_lust_gas_in_air
+		}
+		relative_position_id = SUC_lust_gas_in_air
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_air_force_1
+				add_idea = succubus_air_force_2
+			}
+		}
+	}
+	focus = {
+		#欲望空军基地
+		id = SUC_lust_air_base
+		icon = GFX_focus_SUC_lust_air_base
+		prerequisite = {
+			focus = SUC_control_enemy_pilot
+		}
+		relative_position_id = SUC_control_enemy_pilot
+		cost = 4
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_air_force_2
+				add_idea = succubus_air_force_3
+			}
+		}
+	}
+	focus = {
+		#混合空军
+		id = SUC_mixed_air_force
+		icon = GFX_focus_SUC_mixed_air_force
+		prerequisite = {
+			focus = SUC_air_force_program
+		}
+		mutually_exclusive = {
+			focus = SUC_succubus_air_force
+			focus = SUC_human_air_force
+		}
+		available = {
+			Not = { has_completed_focus = SUC_the_new_empire }
+		}
+		relative_position_id = SUC_air_force_program
+		cost = 2
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			add_ideas = mixed_air_force
+		}
+	}
+	focus = {
+		#魔法力量
+		id = SUC_power_of_magic
+		icon = GFX_focus_SUC_power_of_magic
+		prerequisite = {
+			focus = SUC_mixed_air_force
+		}
+		relative_position_id = SUC_mixed_air_force
+		cost = 3
+		x = -1
+		y = 2
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			add_tech_bonus = {
+				name = air_bonus
+				bonus = 2
+				uses = 5
+				category = light_air
+			}
+			swap_ideas = {
+				remove_idea = mixed_air_force
+				add_idea = mixed_air_force_1
+			}
+		}
+	}
+	focus = {
+		#人类力量
+		id = SUC_power_of_human
+		icon = GFX_goal_generic_air_fighter2
+		prerequisite = {
+			focus = SUC_mixed_air_force
+		}
+		relative_position_id = SUC_mixed_air_force
+		cost = 3
+		x = 1
+		y = 2
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			add_tech_bonus = {
+				name = air_bonus
+				bonus = 2
+				uses = 5
+				category = medium_air
+				category = heavy_air
+			}
+			add_ideas = mixed_air_force_human
+		}
+	}
+	focus = {
+		#欲望！欲望！
+		id = SUC_lust_of_lust
+		icon = GFX_focus_SUC_lust_of_lust
+		prerequisite = {
+			focus = SUC_mixed_air_force
+		}
+		relative_position_id = SUC_mixed_air_force
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 1
+			}
+			add_tech_bonus = {
+				name = air_bonus
+				bonus = 1
+				ahead_reduction = 5
+				uses = 10
+				category = air_equipment
+			}
+		}
+	}
+	focus = {
+		#综合经验学说
+		id = SUC_comprehensive_experience_theory
+		icon = GFX_focus_SUC_comprehensive_experience_theory
+		prerequisite = {
+			focus = SUC_power_of_magic
+		}
+		prerequisite = {
+			focus = SUC_power_of_human
+		}
+		relative_position_id = SUC_lust_of_lust
+		cost = 4
+		x = 0
+		y = 2
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.5
+				uses = 4
+				category = air_doctrine
+			}
+			swap_ideas = {
+				remove_idea = mixed_air_force_1
+				add_idea = mixed_air_force_2
+			}
+		}
+	}
+	focus = {
+		#人类空军
+		id = SUC_human_air_force
+		icon = GFX_goal_generic_build_airforce
+		prerequisite = {
+			focus = SUC_air_force_program
+		}
+		mutually_exclusive = {
+			focus = SUC_succubus_air_force
+			focus = SUC_mixed_air_force
+		}
+		available = {
+			Not = { has_completed_focus = SUC_the_new_empire }
+		}
+		relative_position_id = SUC_air_force_program
+		cost = 2
+		x = 4
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			add_ideas = human_air_force_0
+		}
+	}
+	focus = {
+		#人类空军设计
+		id = SUC_air_design_for_human
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = {
+			focus = SUC_human_air_force
+		}
+		relative_position_id = SUC_human_air_force
+		cost = 3
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 1
+			}
+			add_ideas = human_aircraft_0
+		}
+	}
+	focus = {
+		#来自人类的飞行经验
+		id = SUC_experience_from_human
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = {
+			focus = SUC_air_design_for_human
+		}
+		relative_position_id = SUC_air_design_for_human
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = human_aircraft_0
+				add_idea = human_aircraft_1
+			}
+		}
+	}
+	focus = {
+		#纯粹人类驾驶员
+		id = SUC_human_pilot
+		icon = GFX_focus_usa_escort_fighters
+		prerequisite = {
+			focus = SUC_human_air_force
+		}
+		relative_position_id = SUC_human_air_force
+		cost = 3
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = human_air_force_0
+				add_idea = human_air_force_1
+			}
+		}
+	}
+	focus = {
+		#帮助发泄
+		id = SUC_help_let_off
+		icon = GFX_focus_SUC_help_let_off
+		prerequisite = {
+			focus = SUC_human_pilot
+		}
+		relative_position_id = SUC_human_pilot
+		cost = 3
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = human_air_force_1
+				add_idea = human_air_force_2
+			}
+		}
+	}
+	focus = {
+		#空军基地
+		id = SUC_common_air_base
+		icon = GFX_goal_generic_air_production
+		prerequisite = {
+			focus = SUC_help_let_off
+		}
+		relative_position_id = SUC_help_let_off
+		cost = 4
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = human_air_force_2
+				add_idea = human_air_force_3
+			}
+		}
+	}
+	focus = {
+		#欲望之穹
+		id = SUC_air_of_lust
+		icon = GFX_focus_SUC_air_of_lust
+		prerequisite = {
+			focus = SUC_lust_air_base
+			focus = SUC_comprehensive_experience_theory
+			focus = SUC_common_air_base
+		}
+		relative_position_id = SUC_comprehensive_experience_theory
+		cost = 4
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_AIR_XP}
+		completion_reward = {
+			add_ideas = air_of_lust
+		}
+	}
+	#自制传送门国策剧情
+	focus = {
+		#传送门计划
+		id = SUC_open_the_door
+		icon = GFX_focus_SUC_open_the_door
+		allow_branch = {
+			has_global_flag = SUC_open_the_gate_flag
+		}
+		available = {
+			has_completed_focus = SUC_lust_connect_us
+		}
+		cost = 5
+		x = 93
+		y = 12
+		offset = {
+			x = -25
+			y = 0
+			trigger = {
+				OR = {
+					has_completed_focus = SUC_ellie_seize_power
+					has_completed_focus = SUC_invasion_of_neighbours
+					has_completed_focus = SUC_rebuild_empire
+				}
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			country_event = {
+				id = event_succubus_the_gate.01
+			}
+		}
+	}
+	focus = {
+		#与恶魔的交易
+		id = SUC_gate_SS
+		prerequisite = {
+			focus = SUC_open_the_door
+		}
+		relative_position_id = SUC_open_the_door
+		icon = GFX_focus_work_with_brg
+		available = {
+			always = no
+		}
+		cost = 5
+		x = -6
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = {
+			unlock_decision_category_tooltip = trade_with_brg_category
+		}
+	}
+	focus = {
+		#接触动摇者
+		id = SUC_gate_SS_contect_reprobate
+		prerequisite = {
+			focus = SUC_gate_SS
+		}
+		relative_position_id = SUC_gate_SS
+		icon = GFX_focus_find_reprobate
+		available = {
+			has_completed_focus = SUC_gate_SS
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = {
+			add_political_power = 100
+			army_experience = 50
+			country_event = event_succubus_the_gate.003
+		}
+	}
+	focus = {
+		#绿洲计划
+		id = SUC_gate_SS_oasis_project
+		prerequisite = {
+			focus = SUC_gate_SS_contect_reprobate
+		}
+		relative_position_id = SUC_gate_SS_contect_reprobate
+		icon = GFX_focus_oasis_project
+		available = {
+			has_completed_focus = SUC_gate_SS_contect_reprobate
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = {
+			add_manpower = 50000
+			country_event = event_succubus_the_gate_SSstory.001
+		}
+	}
+	focus = {
+		#未来武器
+		id = SUC_gate_SS_future_weapon
+		prerequisite = {
+			focus = SUC_gate_SS
+		}
+		relative_position_id = SUC_gate_SS
+		icon = GFX_SS_future_weapon
+		available = {
+			has_completed_focus = SUC_gate_SS
+		}
+		cost = 5
+		x = -2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_research_slot = 2
+			add_ideas = TheSS_future_tech_0
+			add_tech_bonus = {
+				name = infantry_artillery_bonus
+				bonus = 4
+				ahead_reduction = 4
+				uses = 8
+				category = infantry_weapons
+				category = artillery
+				category = motorized_equipment
+				category = armor
+			}
+		}
+	}
+	focus = {
+		#核武库静默
+		id = SUC_gate_SS_eliminate_nuke
+		prerequisite = {
+			focus = SUC_gate_SS_future_weapon
+		}
+		relative_position_id = SUC_gate_SS_future_weapon
+		icon = GFX_focus_SS_eliminate_nuke
+		available = {
+			has_completed_focus = SUC_gate_SS_future_weapon
+			has_completed_focus = SUC_demo_research
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = TheSS_future_tech_0
+				add_idea = TheSS_future_tech_1
+			}
+			add_tech_bonus = {
+				name = nuclear_bonus
+				bonus = 4
+				ahead_reduction = 5
+				uses = 3
+				category = nuclear
+			}
+		}
+	}
+	focus = {
+		#渗透师团
+		id = SUC_gate_SS_infiltrate_divisions
+		prerequisite = {
+			focus = SUC_gate_SS
+		}
+		relative_position_id = SUC_gate_SS
+		icon = GFX_focus_SS_infiltrate_divisions
+		available = {
+			has_completed_focus = SUC_gate_SS
+		}
+		cost = 5
+		x = 2
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_ARMY_XP}
+		completion_reward = {
+			army_experience = 50
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.5
+				uses = 8
+				category = land_doctrine
+			}
+		}
+	}
+	focus = {
+		#纵容腐败
+		id = SUC_gate_SS_condoning_corruption
+		prerequisite = {
+			focus = SUC_gate_SS_infiltrate_divisions
+		}
+		relative_position_id = SUC_gate_SS_infiltrate_divisions
+		icon = GFX_focus_SS_condoning_corruption
+		available = {
+			custom_trigger_tooltip = {
+				check_variable = {
+					lust_reserves > 3499
+				}
+				tooltip = SUC_need_lust_reserves_3500_tip
+			}
+			has_completed_focus = SUC_gate_SS_infiltrate_divisions
+		}
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = {
+			subtract_from_variable = {
+				lust_reserves = 3500
+			}
+			custom_effect_tooltip = SUC_use_lust_reserves_3500_tip
+			add_political_power = 500
+		}
+	}
+	focus = {
+		#代号：粉太阳
+		id = SUC_gate_SS_pink_solar
+		prerequisite = {
+			focus = SUC_gate_SS_condoning_corruption
+		}
+		prerequisite = {
+			focus = SUC_gate_SS_eliminate_nuke
+		}
+		prerequisite = {
+			focus = SUC_gate_SS_oasis_project
+		}
+		icon = GFX_SS_pink_solar
+		available = {
+			has_army_manpower = {
+				size > 99999
+			}
+		}
+		relative_position_id = SUC_gate_SS_oasis_project
+		cost = 5
+		x = 0
+		y = 2
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			add_manpower = -100000
+			add_political_power = -100
+			country_event = {
+				id = event_succubus_the_gate.005
+				days = 3
+			}
+		}
+	}
+	focus = {
+		#奇怪的宗教
+		id = SUC_gate_USA
+		prerequisite = {
+			focus = SUC_open_the_door
+		}
+		icon = GFX_focus_strange_religion
+		available = {
+			always = no
+		}
+		relative_position_id = SUC_gate_SS
+		cost = 5
+		x = 6
+		y = 0
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			unlock_decision_category_tooltip = trade_with_usa_category
+			country_event = {
+				id = event_succubus_the_gate_COC.01
+				days = 3
+			}
+		}
+	}
+	focus = {
+		#派遣调查员
+		id = SUC_gate_USA_investigator
+		prerequisite = {
+			focus = SUC_gate_USA
+		}
+		icon = GFX_focus_investigator
+		available = {
+			has_completed_focus = SUC_gate_USA
+		}
+		relative_position_id = SUC_gate_USA
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			country_event = {
+				id = event_succubus_the_gate_COC.02
+				days = 3
+			}
+		}
+	}
+	focus = {
+		#SAN值警告
+		id = SUC_gate_USA_SanCheck
+		prerequisite = {
+			focus = SUC_gate_USA_investigator
+		}
+		icon = GFX_focus_sanity
+		available = {
+			has_country_flag = SUC_investigation_complete_flag
+		}
+		relative_position_id = SUC_gate_USA_investigator
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INTERNAL_AFFAIRS}
+		completion_reward = {
+			add_stability = -0.1
+			add_political_power = -100
+			add_doctrine_cost_reduction = {
+				name = submarine_doc_bonus
+				cost_reduction = 0.3
+				uses = 3
+				category = submarine_doctrine
+			}
+			army_experience = 50
+			navy_experience = 50
+			air_experience = 50
+		}
+	}
+	focus = {
+		#分享传说
+		id = SUC_gate_USA_share_tale
+		prerequisite = {
+			focus = SUC_gate_USA
+		}
+		icon = GFX_goal_generic_improve_relations
+		available = {
+			has_country_flag = SUC_investigation_complete_flag
+			has_idea = TheOld_Project_0
+			has_completed_focus = SUC_gate_USA_SanCheck
+		}
+		relative_position_id = SUC_gate_USA_investigator
+		cost = 5
+		x = -2
+		y = 0
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			add_political_power = 300
+			swap_ideas = {
+				remove_idea = TheOld_Project_0
+				add_idea = TheOld_Project_1
+			}
+		}
+	}
+	focus = {
+		#她在呼唤
+		id = SUC_gate_USA_she_is_calling
+		prerequisite = {
+			focus = SUC_gate_USA_share_tale
+		}
+		icon = GFX_focus_she_is_calling
+		available = {
+			has_country_flag = SUC_Project_OldOnes_complete_flag
+		}
+		relative_position_id = SUC_gate_USA_share_tale
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			country_event = {
+				id = event_succubus_the_gate_COC.09
+				days = 3
+			}
+		}
+	}
+	focus = {
+		#化身邪神
+		id = SUC_gate_USA_avatar
+		prerequisite = {
+			focus = SUC_gate_USA
+		}
+		icon = GFX_focus_avatar
+		available = {
+			has_country_flag = SUC_investigation_complete_flag
+			# has_idea = TheOld_Project_0
+			has_completed_focus = SUC_gate_USA_SanCheck
+		}
+		relative_position_id = SUC_gate_USA_investigator
+		cost = 5
+		x = 2
+		y = 0
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_ARMY_XP}
+		completion_reward = {
+			army_experience = 150
+			add_ideas = TheOld_avatar
+		}
+	}
+	focus = {
+		#寻找出路
+		id = SUC_gate_USA_wayOut
+		prerequisite = {
+			focus = SUC_gate_USA_avatar
+		}
+		icon = GFX_focus_find_WayOut
+		available = {
+		}
+		relative_position_id = SUC_gate_USA_avatar
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = -2000
+				producer = SUC
+			}
+			subtract_from_variable = {
+				lust_reserves = 1000
+			}
+			custom_effect_tooltip = SUC_use_lust_reserves_1000_tip
+			country_event = {
+				id = event_succubus_the_gate_COC.07
+				days = 3
+			}
+		}
+	}
+	focus = {
+		#欲望将至拉莱耶
+		id = SUC_gate_USA_lust_to_Rlyeh
+		prerequisite = {
+			focus = SUC_gate_USA_wayOut
+			focus = SUC_gate_USA_she_is_calling
+			focus = SUC_gate_USA_SanCheck
+		}
+		icon = GFX_focus_lust_to_Rlyeh
+		available = {
+			has_country_flag = SUC_Project_OldOnes_complete_flag
+			has_completed_focus = SUC_gate_USA_wayOut
+			has_completed_focus = SUC_gate_USA_she_is_calling
+			has_completed_focus = SUC_gate_USA_SanCheck
+		}
+		relative_position_id = SUC_gate_USA_SanCheck
+		cost = 10
+		x = 0
+		y = 2
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			country_event = {
+				id = event_succubus_the_gate_COC.10
+				days = 3
+			}
+			swap_ideas = {
+				remove_idea = TheOld_Project_5
+				add_idea = TheOld_appeared
+			}
+		}
+	}
+	
+	focus = {
+		#难以置信的世界
+		id = SUC_gate_CG
+		prerequisite = {
+			focus = SUC_open_the_door
+		}
+		icon = GFX_focus_unbelievable_world
+		available = {
+			always = no
+		}
+		relative_position_id = SUC_gate_USA
+		cost = 5
+		x = 6
+		y = 0
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+	}
+	
+	focus = {
+		#欲望新星工程
+		id = SUC_gate_CG_project_lust_nova
+		prerequisite = {
+			focus = SUC_gate_CG
+		}
+		icon = GFX_focus_project_lust_nova
+		available = {
+			has_completed_focus = SUC_gate_CG
+		}
+		relative_position_id = SUC_gate_CG
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			unlock_decision_category_tooltip = project_lust_nova_category
+			add_ideas = lust_nova_project
+			country_event = {
+				id = event_succubus_the_gate_CG.02
+				days = 3
+			}
+		}
+		
+	}
+	
+	focus = {
+		#主动干涉
+		id = SUC_gate_CG_activate_interference
+		prerequisite = {
+			focus = SUC_gate_CG_project_lust_nova
+		}
+		icon = GFX_focus_activate_interference
+		available = {
+			has_completed_focus = SUC_gate_CG_project_lust_nova
+		}
+		relative_position_id = SUC_gate_CG_project_lust_nova
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			set_country_flag = active_interference_initiated
+			country_event = {
+				id = event_succubus_the_gate_CG.03
+				days = 3
+			}
+		}
+	}
+	
+	focus = {
+		#魅魔基因优化
+		id = SUC_gate_CG_gene_refine
+		prerequisite = {
+			focus = SUC_gate_CG
+		}
+		icon = GFX_focus_gene_refine
+		available = {
+			has_completed_focus = SUC_gate_CG_project_lust_nova
+		}
+		relative_position_id = SUC_gate_CG_project_lust_nova
+		cost = 5
+		x = -2
+		y = 0
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			add_ideas = better_gene
+			country_event = {
+				id = event_succubus_the_gate_CG.04
+				days = 3
+			}
+		}
+	}
+	
+	focus = {
+		#新地球，新种族
+		id = SUC_gate_CG_new_type
+		prerequisite = {
+			focus = SUC_gate_CG_gene_refine
+		}
+		icon = GFX_focus_new_type
+		available = {
+			has_completed_focus = SUC_gate_CG_gene_refine
+		}
+		relative_position_id = SUC_gate_CG_gene_refine
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = better_gene
+				add_idea = perfect_gene
+			}
+			set_country_flag = lust_gene_project
+			country_event = {
+				id = event_succubus_the_gate_CG.05
+				days = 3
+			}
+		}
+	}
+	
+	focus = {
+		#真正的量产
+		id = SUC_gate_CG_true_industry
+		prerequisite = {
+			focus = SUC_gate_CG
+		}
+		icon = GFX_focus_true_industry
+		available = {
+			has_completed_focus = SUC_gate_CG_project_lust_nova
+		}
+		relative_position_id = SUC_gate_CG_project_lust_nova
+		cost = 5
+		x = 2
+		y = 0
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			add_ideas = future_industry
+		}
+	}
+	
+	focus = {
+		#更大，更花的银趴！
+		id = SUC_gate_CG_bigger_better_sex
+		prerequisite = {
+			focus = SUC_gate_CG_true_industry
+		}
+		icon = GFX_focus_bigger_better_sex
+		available = {
+			has_completed_focus = SUC_gate_CG_true_industry
+		}
+		relative_position_id = SUC_gate_CG_true_industry
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+				set_country_flag = lust_courses
+				country_event = {
+				id = event_succubus_the_gate_CG.06
+				days = 3
+			}
+		}
+	}
+	
+	focus = {
+		#未来触手可及
+		id = SUC_gate_CG_future_is_close
+		prerequisite = {
+			focus = SUC_gate_CG_activate_interference
+			focus = SUC_gate_CG_bigger_better_sex
+			focus = SUC_gate_CG_new_type
+		}
+		icon = GFX_focus_future_is_close
+		available = {
+			has_completed_focus = SUC_gate_CG_activate_interference
+			has_completed_focus = SUC_gate_CG_bigger_better_sex
+			has_completed_focus = SUC_gate_CG_new_type
+		}
+		relative_position_id = SUC_gate_CG_activate_interference
+		cost = 5
+		x = 0
+		y = 2
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			add_ideas = colorful_world
+			country_event = {
+				id = event_succubus_the_gate_CG.07
+				days = 3
+			}
+			set_country_flag = future_is_coming
+		}
+	}
+
+
+
+
+	#终局剧情
+	focus = {  #圣女之国
+		id = SUC_end_goddess
+		icon = GFX_focus_nation_of_goddess
+		#allow_branch = {
+			#has_country_flag = nation_of_goddess_flag
+		#}
+		available = {
+			has_country_flag = nation_of_goddess_flag
+			NOT = {has_global_flag = SUC_and_God_end_war_over_flag}
+		}
+		bypass = {
+			has_country_flag = SUC_Siant_has_take_war_with_you_flag
+		}
+
+		cost = 5
+		
+		x = 75
+		y = 7
+		
+		offset = {
+			x = -25
+			y = 0
+			trigger = {
+				OR = {
+					has_completed_focus = SUC_ellie_seize_power
+					has_completed_focus = SUC_invasion_of_neighbours
+					has_completed_focus = SUC_rebuild_empire
+				}
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				}
+		}
+
+
+		completion_reward = {
+			set_country_flag = SUC_the_end_war
+			unlock_decision_category_tooltip = the_end_war_category
+			set_variable = {
+				var = the_rest_decison_bar
+				value = 3
+			}
+		}
+	}
+	
+	focus = {  #战斗号角
+		id = SUC_end_war_horn
+		prerequisite = {
+			focus = SUC_end_goddess
+		}
+		bypass = {
+			has_country_flag = SUC_Siant_has_take_war_with_you_flag
+		}
+		relative_position_id = SUC_end_goddess
+		icon = GFX_focus_war_horn
+
+		cost = 5
+		
+		x = -1
+		y = 1
+		
+		completion_reward = {
+			add_war_support = 0.3  
+				country_event = {
+					id = event_succubus_end.01
+					days = 3
+				}
+		}
+	}
+	
+	focus = {  #战时工业准备
+		id = SUC_end_war_industry
+		prerequisite = {
+			focus = SUC_end_war_horn
+		}
+		bypass = {
+			has_country_flag = SUC_Siant_has_take_war_with_you_flag
+		}
+		relative_position_id = SUC_end_goddess
+		icon = GFX_focus_war_industry
+
+		cost = 5
+		
+		x = -1
+		y = 2
+		
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+			}
+			
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+			}
+			
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+			}
+			
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+			}
+			
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 4
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {  #加强欲望影响
+		id = SUC_end_add_lust_influence
+		prerequisite = {
+			focus = SUC_end_goddess
+		}
+		bypass = {
+			has_country_flag = SUC_Siant_has_take_war_with_you_flag
+		}
+		relative_position_id = SUC_end_goddess
+		icon = GFX_focus_add_lust_influence
+
+		cost = 5
+		
+		x = 1
+		y = 1
+		
+		completion_reward = {
+			add_political_power = 500
+			add_stability = 0.3
+			country_event = {
+			id = event_succubus_end.02
+			days = 3
+			}
+		}
+	}
+	
+	focus = { #战时欲望分配
+		id = SUC_end_war_lust
+		prerequisite = {
+			focus = SUC_end_add_lust_influence
+		}
+		bypass = {
+			has_country_flag = SUC_Siant_has_take_war_with_you_flag
+		}
+		relative_position_id = SUC_end_add_lust_influence
+		icon = GFX_focus_war_lust
+		
+		cost = 5
+		
+		x = 0
+		y = 1
+		
+		completion_reward = {
+			add_to_variable = { SUC.lust_reserves = 20000 }
+			custom_effect_tooltip = SUC_add_lust_reserves_20000_tip
+		}
+	}
+	
+	focus = { #欲望必胜，魅魔永存！
+		id = SUC_end_suc_will_win
+		prerequisite = {
+			focus = SUC_end_war_lust
+			focus = SUC_end_war_industry
+		}
+		bypass = {
+			has_country_flag = SUC_Siant_has_take_war_with_you_flag
+		}
+		relative_position_id = SUC_end_war_industry
+		icon = GFX_focus_will_win
+		
+		cost = 5
+		
+		x = 1
+		y = 1
+		
+		completion_reward = {
+			country_event = {
+				id = event_succubus_end.03
+				days = 3
+			}
+		}
+	}
+	
+	focus = { #终局之战
+		id = SUC_end_the_end_war
+		prerequisite = {
+			focus = SUC_end_suc_will_win
+		}
+		bypass = {
+			has_country_flag = SUC_Siant_has_take_war_with_you_flag
+		}
+		relative_position_id = SUC_end_suc_will_win
+		icon = GFX_focus_end_war
+		
+		cost = 5
+		
+		x = 0
+		y = 1
+		
+		completion_reward = {
+			add_timed_idea = {
+				idea = succubus_cruciata_frenzy
+				days = 365
+			}
+			GOD = { 
+				remove_ideas = GOD_holy_defend
+				complete_national_focus = GOD_war_with_the_devil
+			}
+			declare_war_on = {
+				target = GOD
+				type = annex_everything
+			}
+		}
+	}
+
+	#这里是牧场线
+	focus = { #保护艾可！
+		id = SUC_focus1
+		icon = GFX_focus_SUC_build_succubus_empire
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		relative_position_id = SUC_ellie_seize_power
+		prerequisite = {
+			focus = SUC_ellie_seize_power
+		}
+		mutually_exclusive = {
+			focus = SUC_protect_eiko
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SUC_protect_eiko }
+				NOT = { has_completed_focus = SUC_rebuild_empire }
+				NOT = { has_completed_focus = SUC_invasion_of_neighbours }
+		}
+		}
+
+		cost = 5
+		
+		x = 8
+		y = 1
+        offset = {
+			x = -8
+			y = 0
+			trigger = {
+				has_completed_focus = SUC_ellie_seize_power
+				has_completed_focus = SUC_focus1
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = SUC_grey_not_finish_tt
+			mark_focus_tree_layout_dirty = yes
+
+			add_ideas = {
+                succubus_RBQ_army
+				succubus_pasture
+			}
+			remove_dynamic_modifier = {
+				modifier = lust_update_modifier
+			}
+			every_owned_state = {
+				limit = {
+					has_state_flag = SUC_core_state_of_ellie_flag
+				}
+				add_core_of = SUC
+			}
+			set_party_name = {
+				ideology = succubus_system
+				name = SUC_succubus_system_anjing_party
+				long_name = SUC_succubus_system_anjing_party_long
+			}
+			add_country_leader_role = {
+				character = SUC_Grey
+				promote_leader = yes
+				country_leader = {
+					desc = SUC_Grey_desc
+					ideology = succubus_human_ranch
+					traits = {
+						human_rbq
+						human_leader
+					}
+				}
+			}
+			# swap_leader = {
+			#     remove_leader = SUC_Ellie
+			#     add_leader = SUC_Grey
+		    # }
+			country_event = {
+				id = event_succubus.90001
+			}
+			hidden_effect = {
+				set_variable = {
+					SUC_paranoia_add = 0
+				}
+				set_variable = {
+					SUC_paranoia = 0
+				}
+			}
+			add_field_marshal_role = {
+				character = SUC_Grey
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 3
+				traits = { media_personality inspirational_leader organisational_leader urban_assault_specialist organizer }
+				desc = SUC_Grey_desc
+			}
+		}
+	}
+
+	focus = { #清洗爱莉派
+		id = SUC_focus2
+		icon = GFX_focus_SUC_eiko_ellie_choose
+		prerequisite = {
+			focus = SUC_focus1
+		}
+		relative_position_id = SUC_focus1
+
+		cost = 2
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		x = 0
+		y = 1
+
+		completion_reward = {
+			add_ideas = {
+				remove_succubus
+			}
+			hidden_effect = {
+
+			}
+			country_event = {
+				id = event_succubus.90002
+			}
+		}
+	}
+
+	focus = { #和艾可的第一次夜谈
+	    id = SUC_focus3
+	    icon = GFX_focus_SUC_eiko_conversation
+	    prerequisite = {
+		    focus = SUC_focus2
+	    }
+		relative_position_id = SUC_focus2
+
+		cost = 2
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		x = 0
+		y = 1
+
+		completion_reward = {
+			add_country_leader_trait = Our_Power
+			country_event = {
+				id = event_succubus.90003
+			}
+		}
+	}
+
+	focus = { #第一次阅兵
+		id = SUC_focus4
+		icon = GFX_focus_SUC_the_great_purge
+	    prerequisite = {
+		    focus = SUC_focus3
+	    }
+		relative_position_id = SUC_focus3
+
+		cost = 3
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		x = -2
+		y = 1
+
+		completion_reward = {
+	   	    add_ideas = lust_war_0
+		}
+	}
+
+	focus = { #欲望圣教再改造
+		id = SUC_focus5
+		icon = GFX_focus_SUC_conquest_plan
+	    prerequisite = {
+		    focus = SUC_focus3
+	    }
+		relative_position_id = SUC_focus3
+
+		cost = 3
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		x = 0
+		y = 1
+
+		completion_reward = {
+	   	    add_ideas = unificate_lust_church
+		}
+	}
+
+	focus = { #自发情报机构
+		id = SUC_focus6
+		icon = GFX_focus_SUC_eiko_IAB
+	    prerequisite = {
+		    focus = SUC_focus3
+	    }
+		relative_position_id = SUC_focus3
+
+		cost = 3
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		x = 2
+		y = 1
+
+		completion_reward = {
+	   	    create_intelligence_agency = yes
+			add_ideas = succubus_maid_spy_0
+				add_corps_commander_role = {
+					character = SUC_Mariana
+
+					skill = 1
+					attack_skill = 2
+					defense_skill = 4
+					planning_skill = 5
+					logistics_skill = 4
+					traits = { succubus_corp_maid_traits succubus_commander organizer trait_engineer adaptable }
+					desc = SUC_Mariana_desc
+				}
+			hidden_effect = {
+				division_template = {
+					name = "内务女仆团"
+					division_names_group = SUC_MAID_01
+					regiments = {
+						infantry = {
+							x = 0
+							y = 0
+						}
+						infantry = {
+							x = 0
+							y = 1
+						}
+						infantry = {
+							x = 0
+							y = 2
+						}
+						infantry = {
+							x = 1
+							y = 0
+						}
+						infantry = {
+							x = 1
+							y = 1
+						}
+						infantry = {
+							x = 1
+							y = 2
+						}
+					}
+					support = {
+						succubus_squeezer = {
+							x = 0
+							y = 0
+						}
+					}
+					priority = 0
+				}
+			}
+		}		
+	}
+
+	focus = { #和艾可的第二次夜谈
+        id = SUC_focus7
+		icon = GFX_focus_SUC_eiko_conversation
+		prerequisite = {
+		    focus = SUC_focus4
+		}
+		prerequisite = {
+			focus = SUC_focus5
+		}
+		prerequisite = {
+			focus = SUC_focus6
+	    }
+		relative_position_id = SUC_focus5
+
+		cost = 3
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		x = 0
+		y = 1
+
+		completion_reward = {
+	   	    country_event = {
+				id = event_succubus.90004
+			}
+		}
+	}
+
+	focus = { #政府改革
+        id = SUC_focus8
+		icon = GFX_focus_SUC_eiko_to_human
+		prerequisite = {
+		    focus = SUC_focus7
+	    }
+		relative_position_id = SUC_focus7
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		x = 0
+		y = 1
+
+		completion_reward = {
+	   	    add_ideas = succubus_to_the_human
+			set_party_name = {
+				ideology = succubus_system
+				name = SUC_succubus_system_grey_party
+				long_name = SUC_succubus_system_grey_party_long
+			}
+		}
+	}
+
+	focus = { #战前阅兵
+        id = SUC_focus9
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = {
+		    focus = SUC_focus7
+	    }
+		relative_position_id = SUC_focus7
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = -2
+		y = 1
+
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = lust_war_0
+				add_idea = lust_war_1
+			}
+		}
+	}
+
+	focus = { #艾可对外政策的延续
+        id = SUC_focus10
+		icon = GFX_focus_SUC_eiko_to_us
+		prerequisite = {
+		    focus = SUC_focus7
+	    }
+		relative_position_id = SUC_focus7
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = 2
+		y = 1
+
+        completion_reward = {
+			add_ideas = succubus_constitution_1
+		}
+	}
+
+	focus = { #和艾可的第三次夜谈
+        id = SUC_focus11
+		icon = GFX_focus_SUC_eiko_conversation
+		prerequisite = {
+		    focus = SUC_focus8
+		}
+		prerequisite = {
+			focus = SUC_focus9
+		}
+		prerequisite = {
+			focus = SUC_focus10
+	    }
+		relative_position_id = SUC_focus8
+
+		cost = 10
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		x = 0
+		y = 1
+
+		completion_reward = {
+	   	    country_event = {
+				id = event_succubus.90005
+			}
+		}
+	}
+
+	focus = { #女皇归来
+	    id = SUC_focus12
+        icon = GFX_focus_SUC_eiko_uppermost
+        prerequisite = {
+		    focus = SUC_focus11
+		}
+		relative_position_id = SUC_focus11
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		x = -2
+		y = 1
+
+		select_effect = {
+			country_event = {
+				id = event_succubus.90006
+			}
+		}
+
+		completion_reward = {
+			add_country_leader_trait = RBQ_of_Eiko
+			add_ideas = {
+				SUC_frendship
+			}
+		}
+	}
+
+	focus = { #向邻国宣战
+        id = SUC_focus13
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = {
+		    focus = SUC_focus11
+		}
+		relative_position_id = SUC_focus11
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = 2
+		y = 1
+
+		completion_reward = {
+			custom_effect_tooltip = SUC_invade_neighbouring_country_large_tip
+			hidden_effect = {
+				every_neighbor_country = {
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = { #与德国的合作
+	    id = SUC_focus14
+        icon = GFX_goal_support_fascism
+        prerequisite = {
+		    focus = SUC_focus12
+			focus = SUC_focus13
+		}
+		relative_position_id = SUC_focus12
+		mutually_exclusive = {
+			focus = SUC_focus15
+		}
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = -2
+		y = 1
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90007
+			}
+			add_country_leader_trait = valuable_gift
+		}
+	}
+
+    focus = { #与苏联的合作
+	    id = SUC_focus15
+        icon = GFX_goal_support_communism
+        prerequisite = {
+			focus = SUC_focus12
+		    focus = SUC_focus13
+		}
+		relative_position_id = SUC_focus13
+		mutually_exclusive = {
+			focus = SUC_focus14
+		}
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = 2
+		y = 1
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90008
+			}
+			add_country_leader_trait = valuable_gift
+		}
+	}
+
+
+    focus = { #对波兰完全渗透
+	    id = SUC_focus16
+        icon = GFX_goal_anschluss
+        prerequisite = {
+		    focus = SUC_focus14
+		}
+		relative_position_id = SUC_focus14
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = 0
+		y = 1
+
+		bypass = {
+			POL = {
+				exists = no
+			}		
+		}
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90009
+			}
+		}
+	}
+
+	focus = { #对罗马尼亚完全渗透
+	    id = SUC_focus17
+        icon = GFX_goal_anschluss
+        prerequisite = {
+		    focus = SUC_focus14
+		}
+		relative_position_id = SUC_focus14
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = -2
+		y = 1
+
+		bypass = {
+			ROM = {
+				exists = no
+			}		
+		}
+		available = {
+
+		}
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90010
+			}
+		}
+	}
+
+	focus = { #对保加利亚完全渗透
+	    id = SUC_focus18
+        icon = GFX_goal_anschluss
+        prerequisite = {
+		    focus = SUC_focus14
+		}
+		relative_position_id = SUC_focus14
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = -4
+		y = 1
+
+		bypass = {
+			BUL = {
+				exists = no
+			}		
+		}
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90011
+			}
+		}
+	}
+
+	focus = { #对印度完全渗透
+	    id = SUC_focus19
+        icon = GFX_goal_anschluss
+        prerequisite = {
+		    focus = SUC_focus15
+		}
+		relative_position_id = SUC_focus15
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = 0
+		y = 1
+
+		bypass = {
+			RAJ = {
+				exists = no
+			}		
+		}
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90012
+			}
+		}
+	}
+
+	focus = { #对澳大利亚完全渗透
+	    id = SUC_focus20
+        icon = GFX_goal_anschluss
+        prerequisite = {
+		    focus = SUC_focus15
+		}
+		relative_position_id = SUC_focus15
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = 2
+		y = 1
+
+		bypass = {
+			AST = {
+				exists = no
+			}		
+		}
+		available = {
+
+		}
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90013
+			}
+		}
+	}
+
+	focus = { #对新西兰完全渗透
+	    id = SUC_focus21
+        icon = GFX_goal_anschluss
+        prerequisite = {
+		    focus = SUC_focus15
+		}
+		relative_position_id = SUC_focus15
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = 4
+		y = 1
+
+		bypass = {
+			NZL = {
+				exists = no
+			}		
+		}
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90014
+			}
+		}
+	}
+
+	focus = { #对新西兰完全渗透
+	    id = SUC_focus21
+        icon = GFX_goal_anschluss
+        prerequisite = {
+		    focus = SUC_focus15
+		}
+		relative_position_id = SUC_focus15
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = 4
+		y = 1
+
+		bypass = {
+			NZL = {
+				exists = no
+			}		
+		}
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90014
+			}
+		}
+	}
+
+	focus = { #对新西兰完全渗透
+	    id = SUC_focus21
+        icon = GFX_goal_anschluss
+        prerequisite = {
+		    focus = SUC_focus15
+		}
+		relative_position_id = SUC_focus15
+
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		x = 4
+		y = 1
+
+		bypass = {
+			NZL = {
+				exists = no
+			}		
+		}
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90014
+			}
+		}
+	}
+
+	focus = {
+		#格蕾酱的魅力
+		id = SUC_focus22
+		prerequisite = {
+			focus = SUC_focus12
+			focus = SUC_focus13
+		}
+		relative_position_id = SUC_focus14
+		icon = GFX_focus_SUC_eiko_ideologies_share
+
+		cost = 5
+		x = 4
+		y = 1
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			custom_effect_tooltip = SUC_other_ideologies_change_tt
+			set_rule = {
+				can_create_factions = yes
+			}
+			add_country_leader_trait = Xinniang_Grey
+			swap_ideas = {
+				remove_idea = succubus_maid_spy_0
+				add_idea = succubus_maid_spy_1
+			}
+			custom_effect_tooltip = SUC_infiltrate_neighbouring_country_0_tip
+		}
+	}
+
+    focus = {
+		#全球级偶像
+		id = SUC_focus23
+		prerequisite = {
+			focus = SUC_focus22
+		}
+		relative_position_id = SUC_focus22
+		icon = GFX_focus_SUC_eiko_avatar
+		available = {
+		}
+		cost = 5
+		x = 0
+		y = 2
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = succubus_maid_spy_1
+				add_idea = succubus_maid_spy_2
+			}
+			custom_effect_tooltip = SUC_infiltrate_neighbouring_country_1_tip
+		}
+	}
+
+	focus = {
+		#以性欲书写权力
+		id = SUC_focus24
+		icon = GFX_focus_ger_reichskommisariats
+		prerequisite = {
+			focus = SUC_focus16
+		}
+		prerequisite = {
+			focus = SUC_focus17
+		}
+		prerequisite = {
+			focus = SUC_focus18
+		}
+		relative_position_id = SUC_focus17
+
+		cost = 3
+		x = 0
+		y = 2
+
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = lust_war_1
+				add_idea = lust_war_2
+			}
+			custom_effect_tooltip = SUC_invade_major_country_tip
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						is_major = yes
+					}
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		#以情爱表述自由
+		id = SUC_focus25
+		icon = GFX_goal_generic_national_unity
+		prerequisite = {
+			focus = SUC_focus19
+		}
+		prerequisite = {
+			focus = SUC_focus20
+		}
+		prerequisite = {
+			focus = SUC_focus21
+		}
+		relative_position_id = SUC_focus20
+
+		cost = 3
+		x = 0
+		y = 2
+
+		search_filters = {FOCUS_FILTER_PROPAGANDA}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = lust_war_1
+				add_idea = lust_war_2
+			}
+			custom_effect_tooltip = SUC_invade_major_country_tip
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						is_major = yes
+					}
+					PREV = {
+						create_wargoal = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		#与圣女谈判
+		id = SUC_focus26
+		icon = GFX_focus_GOD_common
+		prerequisite = {
+			focus = SUC_focus24
+            focus = SUC_focus23
+			focus = SUC_focus25
+		}
+		relative_position_id = SUC_focus23
+
+		available = {
+			GOD = {
+				exists = yes
+				has_civil_war = no
+			}
+		}
+
+		cost = 5
+		x = 0
+		y = 2
+
+		select_effect = {
+			country_event = {
+				id = event_succubus.90015
+			}
+		}
+
+		completion_reward = {
+			country_event = {
+				id = event_succubus.90016
+			}
+		}
+	}
+
+	focus = {
+		#此生，以艾可之名
+		id = SUC_focus27
+		icon = GFX_focus_SUC_eiko_democracy
+		prerequisite = {
+			focus = SUC_focus26
+		}
+		relative_position_id = SUC_focus26
+
+		cost = 5
+		x = 0
+		y = 2
+
+        completion_reward = {
+		    add_ideas = succubus_constitution_d
+			add_country_leader_trait = Pet_of_Eiko
+			country_event = {
+				id = event_succubus.90017
+			}
+		}
+	}
+}

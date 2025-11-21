@@ -1,0 +1,9 @@
+version="1.0"
+tags={
+	"Gameplay"
+}
+picture="thumbnail.png"
+name="允许外交政变与情报机构共存"
+supported_version="1.13.*"
+path="D:/Game/steam/steamapps/workshop/content/394360/3140143144"
+remote_file_id=""

@@ -1,0 +1,37 @@
+P#eR_#avoid_joining_j#ap#an = {
+
+	#allow#ed = { origin#al_t#ag = P#eR }
+	
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es
+	}
+	
+	#abort = {
+		d#at#e > 1945.1.1
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "J#aP"
+		v#alu#e = -400
+	}
+}
+
+J#aP_#avoid_joining_ir#an = { #This is r#equir#ed du#e to d#ecl#ar#e_w#ar comm#and #ex#ecuting #a r#ev#ers#e ch#eck
+
+	#allow#ed = { origin#al_t#ag = J#aP }
+	
+	#en#abl#e = {
+		is_historic#al_focus_on = y#es
+	}
+	
+	#abort = {
+		d#at#e > 1945.1.1
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = "P#eR"
+		v#alu#e = -400
+	}
+}

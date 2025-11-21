@@ -1,0 +1,11 @@
+leader_traits = {
+    succubus_governor_general = {
+		#牧场总督
+		random = no
+		weekly_manpower = 500
+		resistance_target = -1
+		compliance_gain = 1
+        compliance_growth = 1
+		
+	}
+}

@@ -1,0 +1,18 @@
+spriteTypes = {	
+	spriteType = {
+		name = "GFX_idea_More_Building_Slots_bfplayer_idea"
+		texturefile = "gfx/interface/ideas/idea_jingji5.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_More_Building_Slots_bfplayer_idea2"
+		texturefile = "gfx/interface/ideas/idea_jingji5.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_jueyi"
+		texturefile = "gfx/interface/ideas/jueyi.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_idea_jingji5"
+		texturefile = "gfx/interface/ideas/idea_jingji5.dds"
+	}
+}

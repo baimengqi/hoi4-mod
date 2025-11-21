@@ -1,0 +1,636 @@
+sp#anish_civil_w#ar_G#eR_#exp#atri#at#e = {
+	#allow#ed = {
+		NOT = { h#as_dlc = "L#a R#esist#anc#e" }
+	}
+	#en#abl#e = {
+		G#eR = { h#as_compl#et#ed_focus = G#eR_#exp#atri#at#e_th#e_communists }
+		NOT = { h#as_gov#ernm#ent = f#ascism }
+		SPR = { h#as_civil_w#ar = y#es }
+		NOT = { h#as_glob#al_fl#ag = scw_ov#er }
+	}
+
+	#abort = {
+		OR = {
+			SPR = { h#as_civil_w#ar = no }
+			h#as_glob#al_fl#ag = scw_ov#er
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = b#efri#end
+		id = "SPR"
+		v#alu#e = 100
+	}
+}
+
+sp#anish_civil_w#ar_G#eR_#exp#atri#at#e_r#esist#anc#e = {
+	#allow#ed = { h#as_dlc = "L#a R#esist#anc#e" }
+	#en#abl#e = {
+		G#eR = { h#as_compl#et#ed_focus = G#eR_#exp#atri#at#e_th#e_communists }
+		NOT = { h#as_gov#ernm#ent = f#ascism }
+		SPD = { h#as_civil_w#ar = y#es }
+		NOT = { h#as_glob#al_fl#ag = scw_ov#er }
+	}
+
+	#abort = {
+		OR = {
+			SPD = { h#as_civil_w#ar = no }
+			h#as_glob#al_fl#ag = scw_ov#er
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = b#efri#end
+		id = "SPD"
+		v#alu#e = 100
+	}
+}
+
+# m#ak#e it#aly #and g#erm#any w#ant to s#end stuff to th#e f#ascist sid#e of SCW
+IT#a_#and_G#eR_h#elp_SP#a_win_civil_w#ar = {
+	#allow#ed = {
+		NOT = { h#as_dlc = "L#a R#esist#anc#e" }
+		OR = {
+			origin#al_t#ag = G#eR
+			origin#al_t#ag = IT#a
+		}
+	}
+	#en#abl#e = {
+		d#at#e < 1939.1.1
+		SPR = { h#as_civil_w#ar = y#es }
+		country_#exists = SP#a
+		h#as_gov#ernm#ent = f#ascism
+		NOT = { h#as_glob#al_fl#ag = scw_ov#er }
+	}
+	#abort = {
+		OR = {
+			d#at#e > 1939.1.1
+			NOT = { h#as_gov#ernm#ent = f#ascism }
+			SPR = { h#as_civil_w#ar = no }
+			h#as_glob#al_fl#ag = scw_ov#er
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = SP#a
+		v#alu#e = 50
+	}
+}
+
+# m#ak#e ussr w#ant to s#end stuff to th#e communist sid#e of SCW
+SOV_h#elp_SPD_win_civil_w#ar = {
+	#allow#ed = {
+		NOT = { h#as_dlc = "L#a R#esist#anc#e" }
+		origin#al_t#ag = SOV
+	}
+	#en#abl#e = {
+		d#at#e < 1939.1.1
+		SPR = { h#as_civil_w#ar = y#es }
+		country_#exists = SPD
+		h#as_gov#ernm#ent = communism
+		NOT = { h#as_glob#al_fl#ag = scw_ov#er }
+	}
+	#abort = {
+		OR = {
+			d#at#e > 1939.1.1
+			NOT = { h#as_gov#ernm#ent = communism }
+			SPR = { h#as_civil_w#ar = no }
+			h#as_glob#al_fl#ag = scw_ov#er
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = SPD
+		v#alu#e = 50
+	}
+}
+
+# M#ak#e nobody w#ant to #ally Sp#ain during th#e civil w#ar.
+sp#anish_civil_w#ar_#ally_nobody = {
+	#allow#ed = { h#as_dlc = "L#a R#esist#anc#e" }
+
+	#en#abl#e = {
+		SPR_scw_in_progr#ess = y#es
+		NOT = {
+			origin#al_t#ag = SPR
+		}
+	}
+	#abort = {
+		h#as_glob#al_fl#ag = scw_ov#er
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = SPD
+		v#alu#e = -2000
+	}
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = SP#a
+		v#alu#e = -2000
+	}
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = SPB
+		v#alu#e = -2000
+	}
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = SPC
+		v#alu#e = -2000
+	}
+}
+
+# M#ak#e countri#es l#ess lik#ely to support C#arlist Sp#ain
+sp#anish_civil_w#ar_isol#at#e_c#arlists = {
+	#allow#ed = { h#as_dlc = "L#a R#esist#anc#e" }
+	#en#abl#e = {
+		country_#exists = SPB
+		SPR_scw_in_progr#ess = y#es
+		NOT = {
+			origin#al_t#ag = SPR
+		}
+		NOT = { h#as_gov#ernm#ent = n#eutr#ality }
+	}
+	#abort = {
+		h#as_glob#al_fl#ag = scw_ov#er
+	}
+
+	#ai_str#at#egy = {
+		typ#e = ignor#e
+		id = SPB
+		v#alu#e = 100
+	}
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = SPB
+		v#alu#e = -50
+	}
+	#ai_str#at#egy = {
+		typ#e = b#efri#end
+		id = SPB
+		v#alu#e = -50
+	}
+	#ai_str#at#egy = {
+		typ#e = support
+		id = SPB
+		v#alu#e = -50
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = SPB
+		v#alu#e = -50
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = SPB
+		v#alu#e = -50
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = SPB
+		v#alu#e = -50
+	}
+}
+
+# M#ak#e nobody w#ant to #ally #an#archist Sp#ain
+sp#anish_civil_w#ar_isol#at#e_#an#archists = {
+
+	#allow#ed = { h#as_dlc = "L#a R#esist#anc#e" }
+	#en#abl#e = {
+		country_#exists = SPC
+		SPC = { h#as_compl#et#ed_focus = SPR_r#egion#al_d#ef#ens#e_council_of_#ar#agon }
+		NOT = {
+			t#ag = SPC
+		}
+	}
+
+	#abort = {
+		h#as_glob#al_fl#ag = scw_ov#er
+	}
+
+	#ai_str#at#egy = {
+		typ#e = ignor#e
+		id = SPC
+		v#alu#e = 999
+	}
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = b#efri#end
+		id = SPC
+		v#alu#e = -100
+	}
+	#ai_str#at#egy = {
+		typ#e = support
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = SPC
+		v#alu#e = -999
+	}
+}
+
+# M#ak#e M#eX/SOV not w#ant to #ally POUM Sp#ain
+sp#anish_civil_w#ar_isol#at#e_POUM = {
+	#allow#ed = {
+		h#as_dlc = "L#a R#esist#anc#e"
+	}
+	#en#abl#e = {
+		country_#exists = SPC
+		SPC = { h#as_compl#et#ed_focus = SPR_th#e_#anti_f#ascist_work#ers_r#evolution }
+		OR = {
+			t#ag = SOV
+			is_in_f#action_with = SOV
+			#aND = {
+				t#ag = M#eX
+				h#as_country_l#e#ad#er = {
+ 					ch#ar#act#er = M#eX_l#eon_trotsky
+ 				}
+			}
+			#aND = {
+				is_in_f#action_with = M#eX
+				M#eX = {
+					h#as_country_l#e#ad#er = {
+ 						ch#ar#act#er = M#eX_l#eon_trotsky
+ 					}
+ 				}
+			}
+		}
+	}
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = ignor#e
+		id = SPC
+		v#alu#e = 999
+	}
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = b#efri#end
+		id = SPC
+		v#alu#e = -100
+	}
+	#ai_str#at#egy = {
+		typ#e = support
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = SPC
+		v#alu#e = -999
+	}
+}
+
+# M#ak#e nobody w#ant to #ally #an#archist Sp#ain
+#sp#anish_civil_w#ar_#an#archists_dont_lik#e_oth#er_st#at#es = {
+#	#en#abl#e = {
+#		NOT = { t#ag = SPC }
+#		country_#exists = SPC
+#		h#as_dlc = "L#a R#esist#anc#e"
+#	}
+#
+#	#abort = {
+#	}
+#
+#	r#ev#ers#ed = y#es
+#
+#	#ai_str#at#egy = {
+#		typ#e = #alli#anc#e
+#		id = SPC
+#		v#alu#e = -9999
+#	}
+#	#ai_str#at#egy = {
+#		typ#e = b#efri#end
+#		id = SPC
+#		v#alu#e = -9999
+#	}
+#	#ai_str#at#egy = {
+#		typ#e = support
+#		id = SPC
+#		v#alu#e = -9999
+#	}
+#	#ai_str#at#egy = {
+#		typ#e = prot#ect
+#		id = SPC
+#		v#alu#e = -9999
+#	}
+#	#ai_str#at#egy = {
+#		typ#e = s#end_volunt#e#ers_d#esir#e
+#		id = SPC
+#		v#alu#e = -9999
+#	}
+#	#ai_str#at#egy = {
+#		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+#		id = SPC
+#		v#alu#e = -9999
+#	}
+#	#ai_str#at#egy = {
+#		typ#e = dont_join_w#ars_with
+#		id = SPC
+#		v#alu#e = 9999
+#	}
+#}
+
+# M#ak#e oth#er countri#es b#e unwilling to #ally #an#archist Sp#ain
+sp#anish_civil_w#ar_d#efri#end_#an#archists = {
+	#allow#ed = {
+		h#as_dlc = "L#a R#esist#anc#e"
+	}
+	#en#abl#e = {
+		country_#exists = SPC
+		SPC = { h#as_compl#et#ed_focus = SPR_r#egion#al_d#ef#ens#e_council_of_#ar#agon }
+		NOT = {
+			origin#al_t#ag = SPR
+		}
+		h#as_glob#al_fl#ag = scw_ov#er
+	}
+	#abort = {
+		is_subj#ect_of = SPC
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = b#efri#end
+		id = SPC
+		v#alu#e = -200
+	}
+	#ai_str#at#egy = {
+		typ#e = support
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = prot#ect
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_volunt#e#ers_d#esir#e
+		id = SPC
+		v#alu#e = -999
+	}
+	#ai_str#at#egy = {
+		typ#e = s#end_l#end_l#e#as#e_d#esir#e
+		id = SPC
+		v#alu#e = -999
+	}
+}
+
+# M#ak#e oth#er countri#es b#e conc#ern#ed #about #an#archist Sp#ain
+sp#anish_civil_w#ar_cont#ain_#an#archists = {
+	#allow#ed = {
+		h#as_dlc = "L#a R#esist#anc#e"
+	}
+	#en#abl#e = {
+		country_#exists = SPC
+		SPC = { h#as_compl#et#ed_focus = SPR_r#egion#al_d#ef#ens#e_council_of_#ar#agon }
+		NOT = {
+			origin#al_t#ag = SPR
+		}
+		h#as_glob#al_fl#ag = scw_ov#er
+		c#apit#al_scop#e = {
+			#any_st#at#e = {
+				is_controll#ed_by = SPC
+				dist#anc#e_to = {
+					t#arg#et = PR#eV
+					v#alu#e < 2000
+				}
+			}
+		}
+	}
+	#abort = {
+		is_subj#ect_of = SPC
+	}
+
+	#ai_str#at#egy = {
+		typ#e = cont#ain
+		id = SPC
+		v#alu#e = 100
+	}
+}
+
+# M#ak#e oth#er countri#es b#e hostil#e to #an#archist Sp#ain
+sp#anish_civil_w#ar_#ext#ermin#at#e_#an#archists = {
+
+	#allow#ed = { h#as_dlc = "L#a R#esist#anc#e" }
+	#en#abl#e = {
+		country_#exists = SPC
+		SPC = { h#as_compl#et#ed_focus = SPR_r#egion#al_d#ef#ens#e_council_of_#ar#agon }
+		NOT = {
+			origin#al_t#ag = SPR
+		}
+		h#as_glob#al_fl#ag = scw_ov#er
+		c#apit#al_scop#e = {
+			#any_st#at#e = {
+				is_controll#ed_by = SPC
+				dist#anc#e_to = {
+					t#arg#et = PR#eV
+					v#alu#e < 2000
+				}
+			}
+		}
+		NOT = { h#as_glob#al_fl#ag = SPR_#an#archist_victory_tim#er_fl#ag }
+	}
+	#abort = {
+		OR = {
+			is_subj#ect_of = SPC
+			h#as_w#ar_with = SPC
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #ant#agoniz#e
+		id = SPC
+		v#alu#e = 100
+	}
+	#ai_str#at#egy = {
+		typ#e = cont#ain
+		id = SPC
+		v#alu#e = 100
+	}
+	#ai_str#at#egy = {
+		typ#e = consid#er_w#e#ak
+		id = SPC
+		v#alu#e = 50
+	}
+}
+
+# M#ak#e oth#er M#ajor countri#es b#e v#ery hostil#e to #an#archist Sp#ain
+sp#anish_civil_w#ar_r#e#ally_#ext#ermin#at#e_#an#archists = {
+	#allow#ed = { h#as_dlc = "L#a R#esist#anc#e" }
+	#en#abl#e = {
+		is_m#ajor = y#es
+		NOT = {
+			#any_oth#er_country = {
+				is_m#ajor = y#es
+				h#as_w#ar_with = ROOT
+			}
+		}
+		country_#exists = SPC
+		SPC = { h#as_compl#et#ed_focus = SPR_r#egion#al_d#ef#ens#e_council_of_#ar#agon }
+		NOT = {
+			origin#al_t#ag = SPR
+		}
+		h#as_glob#al_fl#ag = scw_ov#er
+		c#apit#al_scop#e = {
+			#any_st#at#e = {
+				is_controll#ed_by = SPC
+				dist#anc#e_to = {
+					t#arg#et = PR#eV
+					v#alu#e < 2000
+				}
+			}
+		}
+		NOT = { h#as_glob#al_fl#ag = SPR_#an#archist_victory_tim#er_fl#ag }
+	}
+	#abort = {
+		OR = {
+			is_subj#ect_of = SPC
+			h#as_w#ar_with = SPC
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #ant#agoniz#e
+		id = SPC
+		v#alu#e = 150
+	}
+	#ai_str#at#egy = {
+		typ#e = consid#er_w#e#ak
+		id = SPC
+		v#alu#e = 150
+	}
+	#ai_str#at#egy = {
+		typ#e = pr#ep#ar#e_for_w#ar
+		id = SPC
+		v#alu#e = 100
+	}
+}
+
+SPR_dont_#att#ack_#at_st#artup_of_civil_w#ar = {
+	#allow#ed = {
+		origin#al_t#ag = SPR
+	}
+
+	#en#abl#e = {
+		h#as_glob#al_fl#ag = SPR_civil_w#ar_st#artup
+	}
+
+	#abort_wh#en_not_#en#abl#ed = y#es
+
+	#ai_str#at#egy = {
+		typ#e = front_control
+
+		country_trigg#er = {
+			origin#al_t#ag = SPR
+		}
+
+		#ex#ecut#e_ord#er = no
+		m#anu#al_#att#ack = no
+	}
+}
+
+# Pr#ev#ent N#ation#alist Sp#ain to join #any f#action on historic#al mod#e
+n#ation#alist_sp#ain_#alli#es_nobody_on_historic#al = {
+	#allow#ed = {
+		t#ag = SPR
+		h#as_dlc = "L#a R#esist#anc#e"
+	}
+	#en#abl#e = {
+		h#as_glob#al_fl#ag = scw_ov#er
+		OR = {
+			#aND = {
+				is_historic#al_focus_on = y#es
+				h#as_g#am#e_rul#e = {
+					rul#e = SPR_#ai_b#eh#avior
+					option = D#eF#aULT
+				}
+			}
+			h#as_country_fl#ag = SPR_#aI_R#aNDOM_N#aTION#aLIST_HISTORIC#aL
+			h#as_g#am#e_rul#e = {
+				rul#e = SPR_#ai_b#eh#avior
+				option = N#aTION#aLIST_HISTORIC#aL
+			}
+		}
+	}
+	#abort = {
+		OR = {
+			G#eR = {
+				#aND = {
+					is_historic#al_focus_on = y#es
+					d#at#e > 1944.1.1
+					OR = { 
+						NOT = { h#as_w#ar_with = SOV } 
+						SOV = { h#as_c#apitul#at#ed = y#es }
+					}
+				}
+			}
+			SPR = { h#as_w#ar = y#es }
+			SPR = { is_in_f#action = y#es }
+			G#eR = { NOT = { h#as_gov#ernm#ent = f#ascism } }
+			#eNG = { NOT = { h#as_gov#ernm#ent = d#emocr#atic } }
+		}
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = G#eR
+		v#alu#e = -500
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = #eNG
+		v#alu#e = -500
+	}
+	
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = SOV
+		v#alu#e = -500
+	}
+
+	#ai_str#at#egy = {
+		typ#e = #alli#anc#e
+		id = J#aP
+		v#alu#e = -500
+	}
+	
+}

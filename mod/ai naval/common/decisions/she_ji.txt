@@ -1,0 +1,218 @@
+she_ji = {
+105678 = {
+
+		icon = generic_research
+
+		name = "设计航母"
+		allow_without_tech = yes	
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = yes
+
+		modifier = {
+
+		}
+		set_technology = { basic_carrier_Research = 1}
+		cost = 0
+
+		days_remove = 120
+
+		complete_effect  = {
+		create_equipment_variant = {
+			allow_without_tech = yes
+    name = "航母"								
+    type = ship_hull_carrier_1
+    name_group = FIN_SS_HISTORICAL
+    role_icon_index = 1
+    show_position = no
+    modules = {
+            fixed_ship_deck_slot_1 = ship_deck_space
+			
+			
+			
+			fixed_ship_engine_slot = carrier_ship_engine_1
+			
+			
+			
+    }
+}
+        		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+}
+175678 = {
+
+		icon = generic_research
+
+		name = "设计战列"
+		allow_without_tech = yes	
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = yes
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 120
+		set_technology = {  basic_battlecruiser_Research = 1}
+		complete_effect  = {
+		create_equipment_variant = {
+			allow_without_tech = yes
+    name = "战列"								
+    type = ship_hull_heavy_2
+    name_group = FIN_SS_HISTORICAL
+    role_icon_index = 1
+    show_position = no
+    modules = {
+            fixed_ship_battery_slot = ship_heavy_battery_1
+		
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			
+			fixed_ship_engine_slot = heavy_ship_engine_1
+			
+			fixed_ship_armor_slot = ship_armor_bb_1
+			
+    }
+}
+        		}
+ai_will_do = {
+			factor = 1000
+		}
+		
+
+}
+
+2378 = {
+
+		icon = generic_research
+		allow_without_tech = yes
+		name = "设计驱逐"
+			
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = yes
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 120
+		set_technology = {  basic_destroyer_Research = 1}
+		complete_effect  = {
+		create_equipment_variant = {
+			allow_without_tech = yes
+    name = "驱逐"								
+    type = ship_hull_light_2
+    name_group = FIN_SS_HISTORICAL
+    role_icon_index = 1
+    show_position = no
+    modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			
+			fixed_ship_engine_slot = light_ship_engine_1
+			
+    }
+}
+        		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+}
+1756733 = {
+
+		icon = generic_research
+		allow_without_tech = yes
+		name = "设计轻巡"
+			
+		available = {
+
+		}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = yes
+
+		modifier = {
+
+		}
+
+		cost = 0
+
+		days_remove = 120
+		set_technology = {  basic_light_cruiser_Research = 1}
+		complete_effect  = {
+		create_equipment_variant = {
+			allow_without_tech = yes
+    name = "轻巡"								
+    type = ship_hull_cruiser_2
+    name_group = FIN_SS_HISTORICAL
+    role_icon_index = 1
+    show_position = no
+    modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			
+    }
+}
+        		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

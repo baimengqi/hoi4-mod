@@ -1,0 +1,254 @@
+focus_tree = {
+	id = goddess_focus
+
+	country = { 
+		factor = 0
+
+		modifier = {
+			add = 10
+			tag = GOD
+		}
+	}
+	default = no
+
+	focus = { #整合人类政府
+		id = GOD_integrate_government
+		icon = GFX_focus_end_war
+
+		cost = 5
+
+		x = 5
+		y = 0
+
+		completion_reward = {
+			every_state = {
+				add_core_of = GOD
+			}
+			add_ideas = { goddess_united_nations }
+		}
+	}
+
+	focus = { #整合人类科技
+		id = GOD_integrate_technology
+		icon = GFX_focus_end_war
+		prerequisite = {
+			focus = GOD_integrate_government
+		}
+		relative_position_id = GOD_integrate_government
+
+		cost = 5
+
+		x = 0
+		y = 1
+
+		completion_reward = {
+			add_research_slot = 7
+
+			add_ideas = { goddess_technology }
+		}
+	}
+
+	focus = { #整合人类军队
+		id = GOD_integrate_army
+		icon = GFX_focus_end_war
+		prerequisite = {
+			focus = GOD_integrate_technology
+		}
+		relative_position_id = GOD_integrate_technology
+
+		cost = 5
+
+		x = -1
+		y = 1
+
+		completion_reward = {
+			army_experience = 500
+			add_manpower = 100000000
+			add_ideas = { goddess_army }
+		}
+	}
+
+	focus = { #整合人类海空军
+		id = GOD_integrate_air_and_navy
+		icon = GFX_focus_end_war
+		prerequisite = {
+			focus = GOD_integrate_army
+		}
+		relative_position_id = GOD_integrate_army
+
+		cost = 5
+
+		x = 0
+		y = 1
+
+		completion_reward = {
+			navy_experience = 500
+			air_experience = 500
+			add_ideas = { goddess_air_and_navy }
+		}
+	}
+
+	focus = { #整合人类工业
+		id = GOD_integrate_industry
+		icon = GFX_focus_end_war
+		prerequisite = {
+			focus = GOD_integrate_technology
+		}
+		relative_position_id = GOD_integrate_technology
+
+		cost = 5
+
+		x = 1
+		y = 1
+
+		completion_reward = {
+			add_ideas = { goddess_industry }
+
+			add_offsite_building = { type = industrial_complex level = 100 }
+			add_offsite_building = { type = arms_factory level = 50 }
+
+			random_owned_controlled_state = {
+				add_resource = {
+					type = aluminium
+					amount = 500
+				}
+			}
+
+			random_owned_controlled_state = {
+				add_resource = {
+					type = rubber
+					amount = 500
+				}
+			}
+			
+			random_owned_controlled_state = {
+				add_resource = {
+					type = tungsten
+					amount = 500
+				}
+			}
+
+			random_owned_controlled_state = {
+				add_resource = {
+					type = steel
+					amount = 500
+				}
+			}
+
+			random_owned_controlled_state = {
+				add_resource = {
+					type = chromium
+					amount = 500
+				}
+			}
+
+			random_owned_controlled_state = {
+				add_resource = {
+					type = oil
+					amount = 1000
+				}
+			}
+		}
+	}
+
+	focus = { #向魔鬼宣战！
+		id = GOD_war_with_the_devil
+		icon = GFX_focus_end_war
+		prerequisite = {
+			focus = GOD_integrate_air_and_navy
+		}
+		prerequisite = {
+			focus = GOD_integrate_industry
+		}
+		available = {
+			NOT = {has_global_flag = SUC_and_God_end_war_over_flag}
+		}
+		relative_position_id = GOD_integrate_government
+
+		cost = 10
+
+		x = 0
+		y = 4
+
+		completion_reward = {
+			remove_ideas = GOD_holy_defend
+			create_wargoal = {
+				target = SUC
+				type = annex_everything
+			}
+			SUC = {
+				set_country_flag = SUC_Siant_has_take_war_with_you_flag
+			}
+		}
+	}
+
+	focus = { #完成使命
+		id = GOD_complete_the_mission
+		icon = GFX_focus_nation_of_goddess
+		prerequisite = {
+			focus = GOD_war_with_the_devil
+		}
+		relative_position_id = GOD_war_with_the_devil
+
+		cost = 1
+
+		x = 0
+		y = 1
+
+		available = {
+			SUC = {
+				exists = no
+			}
+			all_state = {
+				is_owned_by = GOD
+			}
+		}
+
+		completion_reward = {
+			every_state = {
+				remove_core_of = GOD
+			}
+			every_occupied_country = {
+				GOD = {
+					release = PREV
+				}
+			}
+		}
+	}
+
+	focus = { #解放全世界
+		id = GOD_liberate_the_world
+		icon = GFX_focus_end_war #GFX_focus_GOD_common
+		prerequisite = {
+			focus = GOD_complete_the_mission
+		}
+		relative_position_id = GOD_complete_the_mission
+
+		cost = 10
+
+		x = 0
+		y = 1
+
+		available = {
+			SUC = {
+				exists = no
+			}
+			all_state = {
+				is_owned_by = GOD
+			}
+		}
+
+		completion_reward = {
+			every_country = {
+				limit = {
+					NOT = { tag = SUC }
+					NOT = { tag = GOD }
+					exists = no
+				}
+				GOD = {
+					release = PREV
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,28 @@
+version="1.1.15"
+tags={
+	"Events"
+	"National Focuses"
+}
+dependencies={
+	"Kaiserreich(CN.Ver)"
+	"Kaiserredux(CN.Ver)"
+	"Kaiserreich"
+	"Kaiserredux"
+	"Kaiserredux汉化"
+	"Adorable heart"
+	"The New Order: Last Days of Europe"
+	"Millennium Dawn:Communsim REST"
+	"Dawn of Magia Demo1"
+	"[Touhou project mod] Remnants of the Apocalypse"
+	"BlackICE Historical Immersion Mod"
+	"The Coming Storm"
+	"The Road to 56"
+	"F眉hrerreich: Legacy of The Great War"
+	"Millennium Dawn: Modern Day Mod"
+	"Old World Blues"
+	"The Great War Redux CN"
+}
+name="In the name of Eiko"
+supported_version="1.15.*"
+path="D:/Game/steam/steamapps/workshop/content/394360/2621560608"
+remote_file_id="2621560608"
